@@ -606,13 +606,13 @@ Staging      https://ws-staging.fundermaps.com/v4/...
 <td><code>neighborhoodId</code></td>
 <td>string</td>
 <td>&lt;0.1%</td>
-<td>Internal FunderMaps neighborhood id, not a CBS <code>BU*</code> code. Use <code>neighborhoodCode</code> instead: this id will be retired, with notice in advance</td>
+<td>CBS buurtcode of the building's neighbourhood, <code>BU</code> + 8 digits, e.g. <code>BU05990110</code>. The official code is the id, as <code>buildingId</code> is the BAG pand id. Accepted as <code>{id}</code> by <code>/v4/product/statistics</code>. Until 24 November 2026 this field held an internal FunderMaps id (<code>gfm-…</code>)</td>
 </tr>
 <tr>
 <td><code>neighborhoodCode</code></td>
 <td>string</td>
 <td>&lt;0.1%</td>
-<td>CBS buurtcode of the same neighbourhood, <code>BU</code> + 8 digits, e.g. <code>BU05990110</code>. Accepted as <code>{id}</code> by <code>/v4/product/statistics</code></td>
+<td>The same value as <code>neighborhoodId</code>. Kept for compatibility; it is removed in the next API version, so read <code>neighborhoodId</code></td>
 </tr>
 <tr>
 <td><code>constructionYear</code></td>
