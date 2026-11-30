@@ -32,6 +32,7 @@
       }
     ],
     "@stylistic/string-quotes": "double",
+    "@stylistic/scss/string-quotes": "double",
     "selector-no-qualifying-type": [
       true,
       {
