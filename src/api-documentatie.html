@@ -287,10 +287,10 @@ Staging      https://ws-staging.fundermaps.com/v4/...
 <td>Any of the above, plus CBS neighborhood (<code>BU03630000</code>)</td>
 </tr>
 </tbody></table></div>
-<p>Nummeraanduiding IDs are resolved to their pand before lookup. BAG address-to-building is many-to-one, so two nummeraanduidingen on the same pand return identical analysis and statistics — that&#39;s expected, the model is building-level.</p>
+<p>Nummeraanduiding IDs are resolved to their pand before lookup. BAG address-to-building is many-to-one, so two nummeraanduidingen on the same pand return identical analysis and statistics — that&#39;s expected, the model is building-level. The one field that follows the address is <code>restorationCostsResidence</code> in <code>analysis</code> and <code>risk</code>: the part of the building&#39;s repair costs that falls to the home at the address you asked with (see <a href="#repair-costs-for-one-home">§3</a>).</p>
 <p>Unrecognized or unresolvable IDs return a <code>404</code> with a structured error body — see <a href="#5-error-responses">Error responses</a>.</p>
 <h3 id="v4productrisk-and-v4productlight"><code>/v4/product/risk</code> and <code>/v4/product/light</code></h3>
-<p><strong><code>/v4/product/risk/{id}</code></strong> — a subset of <code>analysis</code> for valuation chains and dashboards. Returns: <code>buildingId</code>, <code>foundationType</code>, <code>foundationTypeReliability</code>, <code>restorationCosts</code>, <code>inquiryType</code>, <code>drystandRisk</code>, <code>drystandReliability</code>, <code>bioInfectionRisk</code>, <code>bioInfectionReliability</code>, <code>dewateringDepthRisk</code>, <code>dewateringDepthReliability</code>, <code>unclassifiedRisk</code>, <code>recoveryType</code>.</p>
+<p><strong><code>/v4/product/risk/{id}</code></strong> — a subset of <code>analysis</code> for valuation chains and dashboards. Returns: <code>buildingId</code>, <code>foundationType</code>, <code>foundationTypeReliability</code>, <code>restorationCosts</code>, <code>restorationCostsResidence</code>, <code>inquiryType</code>, <code>drystandRisk</code>, <code>drystandReliability</code>, <code>bioInfectionRisk</code>, <code>bioInfectionReliability</code>, <code>dewateringDepthRisk</code>, <code>dewateringDepthReliability</code>, <code>unclassifiedRisk</code>, <code>recoveryType</code>.</p>
 <p>Field names and semantics are identical to the corresponding fields in <code>analysis</code> — note that the reliability fields are <code>drystandReliability</code>, <code>bioInfectionReliability</code> and <code>dewateringDepthReliability</code> (not <code>…RiskReliability</code>).</p>
 <p><strong><code>/v4/product/light/{id}</code></strong> — minimal response for fast integrations. Collapses the three component risks plus <code>unclassifiedRisk</code> into a single derived <code>overallRisk</code> + <code>overallRiskReliability</code>. <strong>The worst class wins:</strong> <code>overallRisk</code> is the highest risk class among the four, the same class the map shows for the building, and <code>overallRiskReliability</code> is the reliability of the component that supplied it (the most reliable one when several share that class). <code>unclassifiedRisk</code> has no reliability field of its own; here it counts with the reliability of its source: <code>established</code> when it comes from research, a QuickScan or a recovery on the building itself, <code>cluster</code> when it is carried over from the same block (§6). If a <code>recoveryType</code> is set on the building (i.e. the foundation has been restored), <code>overallRisk</code> is forced to <code>a</code> with <code>established</code> reliability. Earlier releases ranked the components by reliability first, so a more reliable lower class could hide a less reliable higher one; for about 4,000 of 11.3M buildings the answer is now a higher class than before. Returns: <code>overallRisk</code>, <code>overallRiskReliability</code> — nothing else (<code>restorationCosts</code> and <code>drystandRisk</code> were removed from the response).</p>
 <h3 id="research-outcome-endpoints">Research outcome endpoints</h3>
@@ -448,6 +448,12 @@ Staging      https://ws-staging.fundermaps.com/v4/...
 </tr>
 <tr>
 <td><code>restorationCosts</code></td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>restorationCostsResidence</code></td>
 <td>✓</td>
 <td>✓</td>
 <td>—</td>
@@ -642,7 +648,13 @@ Staging      https://ws-staging.fundermaps.com/v4/...
 <td><code>restorationCosts</code></td>
 <td>number</td>
 <td>43%</td>
-<td>Euro estimate for the whole building; divide by <code>addressCount</code> for a per-object figure</td>
+<td>Euro estimate for the whole building</td>
+</tr>
+<tr>
+<td><code>restorationCostsResidence</code></td>
+<td>integer</td>
+<td>see below</td>
+<td>Euro estimate for the one home (verblijfsobject) at the address you asked with: its share of <code>restorationCosts</code> by floor area. <code>null</code> when you asked with a pand id, when <code>restorationCosts</code> is <code>null</code>, or when the share cannot be determined. See <a href="#repair-costs-for-one-home">Repair costs for one home</a></td>
 </tr>
 <tr>
 <td><code>height</code></td>
@@ -756,9 +768,25 @@ Staging      https://ws-staging.fundermaps.com/v4/...
 <td><code>addressCount</code></td>
 <td>integer</td>
 <td>never</td>
-<td>Addresses (nummeraanduidingen) on this pand; divide <code>restorationCosts</code> by it for a per-object figure</td>
+<td>Addresses (nummeraanduidingen) on this pand. For the costs of one home read <code>restorationCostsResidence</code>, which splits by floor area; an even split over <code>addressCount</code> is only a rough stand-in where that field is <code>null</code></td>
 </tr>
 </tbody></table></div>
+<h3 id="repair-costs-for-one-home">Repair costs for one home</h3>
+<p><code>restorationCosts</code> is an estimate for the whole building. <code>restorationCostsResidence</code> is the part of it for one home (BAG verblijfsobject), and it is only filled when the request names that home: ask with the home&#39;s <strong>nummeraanduiding</strong>, not with the pand id.</p>
+<p><code>restorationCostsResidence = restorationCosts × floor area of the home / floor area of all homes in the building</code></p>
+<ul>
+<li><strong>Floor area</strong> is the BAG&#39;s gebruiksoppervlakte of the verblijfsobject, in whole m², as registered in the BAG.</li>
+<li><strong>Rounding:</strong> the result is rounded to whole euros (half up). The values of all homes in a building can therefore add up to a few euros more or less than <code>restorationCosts</code>.</li>
+<li><strong>A building with one home:</strong> the home gets the full <code>restorationCosts</code>.</li>
+<li><strong><code>null</code></strong> when the split cannot be made soundly, rather than a guess:<ul>
+<li>the request used a pand id (no home is named);</li>
+<li><code>restorationCosts</code> itself is <code>null</code>;</li>
+<li>a home in the building has no usable floor area in the BAG (missing, the BAG&#39;s own placeholders 1 and 999999, or 100,000 m² and more);</li>
+<li>a home in the building also belongs to another pand in the BAG, so its one floor area cannot be divided between the two;</li>
+<li>the address is not the main address of a verblijfsobject (a side address, a mooring or a stand).</li>
+</ul></li>
+</ul>
+<p>About 99.5% of the buildings that hold a home have a share for each of their homes. The two risk products carry the field: <code>analysis</code> and <code>risk</code>.</p>
 <p>Note the asymmetry in the reliability field names: <code>constructionYearReliability</code> and <code>foundationTypeReliability</code> are named after their value field, while <code>drystandReliability</code>, <code>bioInfectionReliability</code> and <code>dewateringDepthReliability</code> are <strong>not</strong> <code>…RiskReliability</code>. This matches v3 exactly; it is a quirk we preserved deliberately rather than a v4 change.</p>
 <p>The <code>*Reliability</code> fields have never been <code>null</code> in any model snapshot to date, but treat them as nullable anyway — v3&#39;s non-nullable integer encoding could not express &quot;unknown&quot;, and v4&#39;s can.</p>
 <h2 id="4-statistics-response">4. Statistics response</h2>
