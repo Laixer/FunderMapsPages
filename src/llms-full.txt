@@ -1593,7 +1593,7 @@ Voorbeeldwaarden; geen beoordeling van dit pand.
 
 ### Voor wie
 
-Taxatie- en hypotheekketens, banken en verzekeraars, woningcorporaties, gemeenten en softwarebouwers die funderingsinformatie in hun eigen toepassing willen tonen.
+Taxatie- en hypotheekketens, banken en verzekeraars, woningcorporaties en gemeenten.
 
 ### Iets gezien dat niet klopt? Meld het terug
 
