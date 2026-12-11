@@ -104,6 +104,10 @@ html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 
 .doc section { padding: 56px 0 8px; display: grid; gap: 20px; scroll-margin-top: 16px; }
 .doc .card { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 24px; display: grid; gap: 12px; align-content: start; }
+.doc .shotfig { margin: 20px 0 0; }
+.doc .shot { width: 100%; height: auto; display: block; border-radius: 20px; border: 1px solid var(--line); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.doc .shotfig figcaption { margin-top: 8px; font-size: .9rem; color: var(--muted, #6b7280); }
+.doc .shots { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 20px; }
 .doc .grid2 { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); }
 .doc .grid3 { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
 
@@ -223,6 +227,10 @@ html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
       <p class="muted">Onderzoeken, hersteldata en risicoklassen staan bij het pand. Bij verkoop, onderhoud of een vraag van een huurder ligt de onderbouwing klaar.</p>
     </div>
   </div>
+  <figure class="shotfig">
+    <img src="./resources/images/demo/kaart-risico.webp" alt="FunderMaps-kaart van een buurt, panden gekleurd naar risicoklasse A tot en met E, met de legenda links en de pandinformatie rechts" loading="lazy" class="shot">
+    <figcaption>De kaart: elk pand gekleurd naar risicoklasse, met de gegevens per pand ernaast.</figcaption>
+  </figure>
 </section>
 
 <section aria-labelledby="wat">
@@ -341,6 +349,15 @@ html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
   <div class="prose">
     <span class="eyebrow">Zo werkt u ermee</span>
     <h2 id="werken">Op de kaart en in uw eigen systemen</h2>
+  </div>
+  <figure class="shotfig">
+    <img src="./resources/images/demo/kaart-funderingstype.webp" alt="FunderMaps-kaart van een buurt, panden gekleurd naar funderingstype, met de legenda links en de pandinformatie rechts" loading="lazy" class="shot">
+    <figcaption>De kaart: elk pand gekleurd naar funderingstype, met de gegevens per pand ernaast.</figcaption>
+  </figure>
+  <div class="shots">
+    <img src="./resources/images/demo/zijbalk-pand.webp" alt="Zijbalk met de pandinformatie" loading="lazy" class="shot">
+    <img src="./resources/images/demo/zijbalk-fundering.webp" alt="Zijbalk met funderingstype, betrouwbaarheid, herstelkosten en pandzakking" loading="lazy" class="shot">
+    <img src="./resources/images/demo/zijbalk-risico.webp" alt="Zijbalk met de funderingsrisico's van het pand" loading="lazy" class="shot">
   </div>
   <div class="grid3">
     <div class="card">
