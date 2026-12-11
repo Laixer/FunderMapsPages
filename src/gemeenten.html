@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Funderingsrisico in uw gemeente — FunderMaps voor gemeenten</title>
+<link rel="canonical" href="https://fundermaps.com/gemeenten.html">
+<meta name="description" content="FunderMaps voor gemeenten: het funderingsrisico per pand, buurt en wijk, hotspots in beeld, een funderingsloket voor meldingen van bewoners, gericht onderzoek en een onderbouwing voor uw funderingsbeleid.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FunderMaps">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Funderingsrisico in uw gemeente — FunderMaps voor gemeenten">
+<meta property="og:description" content="FunderMaps voor gemeenten: het funderingsrisico per pand, buurt en wijk, hotspots in beeld, een funderingsloket voor meldingen van bewoners, gericht onderzoek en een onderbouwing voor uw funderingsbeleid.">
+<meta property="og:url" content="https://fundermaps.com/gemeenten.html">
+<meta property="og:image" content="https://fundermaps.com/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="685">
+<meta property="og:image:alt" content="FunderMaps-platform — kaartweergave van het funderingstype per pand">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Funderingsrisico in uw gemeente — FunderMaps voor gemeenten">
+<meta name="twitter:description" content="FunderMaps voor gemeenten: het funderingsrisico per pand, buurt en wijk, hotspots in beeld, een funderingsloket voor meldingen van bewoners, gericht onderzoek en een onderbouwing voor uw funderingsbeleid.">
+<meta name="twitter:image" content="https://fundermaps.com/og-image.jpg">
+<link rel="icon" type="image/x-icon" href="resources/images/fundermaps-favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<link href="./resources/styles/app.scss" rel="stylesheet" />
+<script src="./resources/scripts/app.js" type="module"></script>
+<style>
+/* Site chrome (scripts/add-site-chrome.py): undo what the site base styles and preflight change here. */
+.doc :is(h1, h2, h3, h4, h5, h6) { color: inherit; font-family: inherit; }
+.doc ul { list-style: disc; }
+.doc ol { list-style: decimal; }
+.doc a { display: inline; }
+.doc strong { font-weight: 700; }
+.doc code { background: none; padding: 0; border-radius: 0; font-size: inherit; display: inline; }
+
+:root {
+  --navy: #191e3c;
+  --blue: #0c75a8;
+  --yellow: #ffcc69;
+  --ink: #17192a;
+  --muted: #525c77;
+  --line: #e8eaf1;
+  --paper: #ffffff;
+  --wash: #f6f7f8;
+  --tint: #e7f6fd;
+  --ours: #0c75a8;
+  --ok: #0a8158;
+  --ok-bg: #e9faf3;
+  --note: #94660f;
+  --note-bg: #fffaf0;
+  /* Risk classes A–E: the colours of the FunderMaps information standard. */
+  --cls-a: #2e7d32; --cls-b: #9e9d24; --cls-c: #f9a825; --cls-d: #ef6c00; --cls-e: #c62828;
+  /* Outcome of the verkennend funderingsonderzoek. */
+  --low: #14a46c; --mid: #f29d12; --high: #e8424f;
+  /* Quality from the uitgebreid funderingsonderzoek. */
+  --q1: #8fdc4f; --q2: #cddc4f; --q3: #c8b44a; --q4: #9c5a2e; --q5: #7a2a2a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #e9ebf3; --muted: #a9b0c4; --line: #2c3252; --paper: #121629; --wash: #191e38; --tint: #13304a;
+    --ours: #5bb8e6; --ok: #4fd1a0; --ok-bg: #10291f; --note: #f0c060; --note-bg: #2b2412;
+  }
+}
+:root[data-theme="dark"] {
+  --ink: #e9ebf3; --muted: #a9b0c4; --line: #2c3252; --paper: #121629; --wash: #191e38; --tint: #13304a;
+  --ours: #5bb8e6; --ok: #4fd1a0; --ok-bg: #10291f; --note: #f0c060; --note-bg: #2b2412;
+}
+.doc * { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+.doc {
+  margin: 0; padding: 0 16px; background: var(--wash); color: var(--ink);
+  font: 400 17px/1.6 Figtree, "Segoe UI", system-ui, sans-serif;
+}
+.doc a { color: var(--ours); }
+.doc a:focus-visible, .doc summary:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+.doc .wrap { max-width: 68rem; margin: 0 auto; }
+.doc .prose { max-width: 44rem; display: grid; gap: 12px; }
+.doc h1, .doc h2, .doc h3 { text-wrap: balance; line-height: 1.15; margin: 0; }
+.doc h1 { font-weight: 800; font-size: clamp(2.2rem, 1.6rem + 2.6vw, 3.4rem); letter-spacing: -0.02em; }
+.doc h2 { font-weight: 800; font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem); letter-spacing: -0.01em; }
+.doc h3 { font-weight: 800; font-size: 1.2rem; }
+.doc p { margin: 0; }
+.doc ul, .doc ol { margin: 0; padding-left: 1.2rem; display: grid; gap: 6px; }
+.doc .eyebrow { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.doc .muted { color: var(--muted); }
+.doc .small { font-size: 0.9rem; }
+
+.doc header.hero {
+  margin: 0 -16px; padding: 56px 16px 48px; color: #ced0da;
+  background: linear-gradient(160deg, #0c75a8, #191e3c);
+}
+.doc header.hero .eyebrow { color: #ffcc69; }
+.doc header.hero h1 { color: #fff; margin: 12px 0 16px; }
+.doc header.hero p { font-size: 1.15rem; max-width: 44rem; }
+.doc header.hero nav { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
+.doc header.hero nav a {
+  color: #fff; text-decoration: none; font-weight: 600; font-size: 0.95rem;
+  padding: 8px 14px; border-radius: 99px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+}
+.doc header.hero nav a:hover { background: rgba(255,255,255,0.18); }
+
+.doc section { padding: 56px 0 8px; display: grid; gap: 20px; scroll-margin-top: 16px; }
+.doc .card { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 24px; display: grid; gap: 12px; align-content: start; }
+.doc .grid2 { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); }
+.doc .grid3 { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+
+/* Badges: risk classes, outcomes, reliability. */
+.doc .cls { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 6px; font-weight: 800; font-size: 0.85rem; color: #fff; }
+.doc .cls.a { background: var(--cls-a); } .doc .cls.b { background: var(--cls-b); } .doc .cls.c { background: var(--cls-c); color: #191e3c; }
+.doc .cls.d { background: var(--cls-d); } .doc .cls.e { background: var(--cls-e); }
+.doc .badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.doc .out { display: inline-block; padding: 4px 12px; border-radius: 99px; font-weight: 800; font-size: 0.85rem; color: #fff; white-space: nowrap; }
+.doc .out.low { background: var(--low); } .doc .out.mid { background: var(--mid); } .doc .out.high { background: var(--high); }
+.doc .out.q1 { background: var(--q1); color: #191e3c; } .doc .out.q2 { background: var(--q2); color: #191e3c; } .doc .out.q3 { background: var(--q3); color: #191e3c; }
+.doc .out.q4 { background: var(--q4); } .doc .out.q5 { background: var(--q5); }
+.doc .rel { display: inline-block; padding: 3px 10px; border-radius: 99px; font-weight: 600; font-size: 0.8rem; }
+.doc .rel.ind { background: var(--tint); color: var(--ours); border: 1px solid color-mix(in srgb, var(--ours) 40%, transparent); }
+.doc .rel.der { background: #2196d3; color: #fff; }
+.doc .rel.est { background: #191e3c; color: #fff; }
+
+/* The three-step plan. */
+.doc .plan { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); align-items: stretch; }
+.doc .stage { background: var(--paper); border: 1px solid var(--line); border-radius: 24px; padding: 24px; display: grid; gap: 16px; align-content: start; }
+.doc .stage__head { display: flex; gap: 14px; align-items: center; }
+.doc .stage__no {
+  flex: none; width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--ok);
+  display: grid; place-items: center; color: var(--ok); font-weight: 800; font-size: 0.6rem; letter-spacing: 0.08em; line-height: 1.1; text-align: center;
+}
+.doc .stage__no b { display: block; font-size: 1.05rem; }
+.doc .stage__head p { color: var(--muted); font-size: 0.9rem; }
+.doc .stage__facts { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 14px; padding: 12px; text-align: center; }
+.doc .stage__facts span { display: block; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.doc .stage__facts strong { font-size: 0.95rem; }
+.doc .stage h4 { margin: 0; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.doc .stage ul { color: var(--muted); }
+.doc .stage__next { background: var(--note-bg); border: 1px solid color-mix(in srgb, var(--note) 35%, transparent); border-radius: 14px; padding: 14px 16px; display: grid; gap: 6px; font-size: 0.92rem; }
+.doc .stage__next h4 { color: var(--note); }
+.doc .stage__where { background: var(--ok-bg); border: 1px solid color-mix(in srgb, var(--ok) 35%, transparent); border-radius: 14px; padding: 14px 16px; display: grid; gap: 8px; font-size: 0.92rem; }
+.doc .stage__where h4 { color: var(--ok); }
+.doc .terms { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; text-align: center; font-size: 0.72rem; color: var(--muted); }
+.doc .terms .out { display: block; padding: 4px 2px; font-size: 0.7rem; }
+
+/* Outcome -> class mapping rows. */
+.doc .map { display: grid; gap: 8px; }
+.doc .map__row { display: grid; grid-template-columns: 8.5rem 1.2rem 4.5rem 1fr; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; background: var(--paper); }
+.doc .map__row .out { text-align: center; }
+.doc .map__row .arrow { color: var(--muted); }
+.doc .map__row .what { color: var(--muted); font-size: 0.92rem; }
+@media (max-width: 34rem) {
+  .doc .map__row { grid-template-columns: 8rem 1fr; }
+  .doc .map__row .arrow { display: none; }
+  .doc .map__row .what { grid-column: 1 / -1; }
+}
+
+.doc .callout { border-left: 4px solid var(--yellow); background: var(--paper); border-radius: 0 16px 16px 0; padding: 20px 24px; display: grid; gap: 8px; }
+.doc .pill { justify-self: start; display: inline-block; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 10px; border-radius: 99px; background: var(--tint); color: var(--ours); }
+.doc .pill.ok { background: var(--ok-bg); color: var(--ok); }
+.doc .pill.note { background: var(--note-bg); color: var(--note); }
+
+.doc table { width: 100%; border-collapse: collapse; }
+.doc th, .doc td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.doc thead th { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.doc .scroll { overflow-x: auto; }
+
+.doc details { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; }
+.doc details + details { margin-top: 8px; }
+.doc summary { cursor: pointer; font-weight: 600; }
+.doc details[open] summary { margin-bottom: 8px; }
+.doc details p { color: var(--muted); }
+
+.doc .check { list-style: none; padding: 0; }
+.doc .check li { padding-left: 1.6rem; position: relative; }
+.doc .check li::before { content: "✓"; position: absolute; left: 0; color: var(--ok); font-weight: 800; }
+
+.doc .cta { display: inline-block; justify-self: start; background: var(--ok); color: #fff; text-decoration: none; font-weight: 800; padding: 10px 18px; border-radius: 99px; }
+.doc .cta:hover { filter: brightness(1.08); }
+.doc footer { padding: 48px 0 56px; color: var(--muted); font-size: 0.9rem; display: grid; gap: 8px; }
+</style>
+</head>
+<body>
+<include src="./_partials/header.html" locals='{"active":"producten"}'></include>
+<div class="doc">
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">FunderMaps · voor gemeenten</span>
+    <h1>Funderingsrisico in uw gemeente: van signaal naar aanpak</h1>
+    <p>In welke buurten staan panden op een kwetsbare fundering, waar komen de meldingen vandaan en waar begint u? FunderMaps, de Nationale Database Funderingen, geeft u het beeld per pand, buurt en wijk en helpt u de stap te zetten naar een onderbouwde aanpak: in uw beleid, in de openbare ruimte en in het contact met bewoners.</p>
+    <nav aria-label="Op deze pagina">
+      <a href="#wat">Wat u krijgt</a>
+      <a href="#aanpak">De aanpak</a>
+      <a href="#toepassing">Waar u het gebruikt</a>
+      <a href="#werken">Zo werkt u ermee</a>
+      <a href="#contact">Kennismaken</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section aria-labelledby="kort">
+  <div class="prose">
+    <span class="eyebrow">In het kort</span>
+    <h2 id="kort">Eén beeld van de fundering onder uw gemeente</h2>
+    <p>Bewoners melden scheuren en verzakkingen vaak eerst bij de gemeente. Tegelijk beïnvloeden wegen, riolering en ophogingen de grondwaterstand en de bodemdaling. Wie het funderingsrisico per buurt kent, kan gericht handelen. FunderMaps brengt daarvoor alle beschikbare gegevens over de fundering samen, voor elk pand in uw gemeente.</p>
+  </div>
+  <div class="grid3">
+    <div class="card">
+      <div class="badges"><span class="cls a">A</span><span class="cls b">B</span><span class="cls c">C</span><span class="cls d">D</span><span class="cls e">E</span></div>
+      <h3>Risicoklasse per pand</h3>
+      <p class="muted">Elk pand krijgt een funderingsrisicoklasse van A (geen risico) tot en met E (vastgesteld probleem), met de betrouwbaarheid erbij: indicatief, afgeleid of vastgesteld.</p>
+    </div>
+    <div class="card">
+      <span class="pill note">Hotspots</span>
+      <h3>Het beeld per buurt en wijk</h3>
+      <p class="muted">U ziet waar de risico's en de meldingen zich concentreren. Zo weet u waar een gebiedsaanpak nodig is en waar monitoring volstaat.</p>
+    </div>
+    <div class="card">
+      <span class="pill ok">Loket</span>
+      <h3>Eén ingang voor bewoners</h3>
+      <p class="muted">Bewoners melden via een formulier in uw eigen huisstijl. Elke melding wordt beantwoord met de gegevens die over het pand bekend zijn.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="wat">
+  <div class="prose">
+    <span class="eyebrow">Wat u krijgt</span>
+    <h2 id="wat">De gegevens achter het gebiedsbeeld</h2>
+    <p>Het gebiedsbeeld is opgebouwd uit gegevens per pand. U kunt ze inzien tot op het pand en ze worden steeds aangevuld.</p>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Fundering en ondergrond</h3>
+      <ul class="check">
+        <li>Funderingstype, vastgesteld uit onderzoek en archief of afgeleid door het model</li>
+        <li>Bodemopbouw en grondwater: droogstand, ontwateringsdiepte en bacteriële aantasting</li>
+        <li>Zakkingsmetingen op basis van satellietdata (InSAR)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Onderzoek, herstel en meldingen</h3>
+      <ul class="check">
+        <li>Uitgevoerde funderingsonderzoeken en verkennende funderingsonderzoeken</li>
+        <li>Uitgevoerd funderingsherstel, uit het <a href="nationaal-herstelregister.html">Nationaal Herstelregister</a></li>
+        <li>Meldingen van bewoners, op de kaart en geteld per buurt, wijk en gemeente</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout">
+    <span class="pill note">Een indicatie, geen vaststelling</span>
+    <p>Waar geen onderzoek bekend is, geeft het model een onderbouwde inschatting op basis van bouwjaar, ondergrond en gegevens uit de omgeving. <strong>Onderzoek is altijd leidend</strong>: zodra een onderzoek is aangeleverd, bepaalt dat de risicoklasse van het pand. Hoe het model werkt leest u op <a href="hoe-het-model-werkt.html">Hoe het model werkt</a>. Hoe uw gemeente er nu voor staat, ziet u in de <a href="stand-van-het-land.html">Stand van het land</a>.</p>
+  </div>
+</section>
+
+<section aria-labelledby="aanpak">
+  <div class="prose">
+    <span class="eyebrow">De aanpak</span>
+    <h2 id="aanpak">In drie stappen van signaal naar aanpak</h2>
+    <p>U hoeft niet elke straat te laten onderzoeken. De aanpak werkt van grof naar fijn, zodat capaciteit en onderzoeksbudget terechtkomen waar het nodig is.</p>
+  </div>
+  <div class="plan">
+    <article class="stage" aria-labelledby="stap1">
+      <div class="stage__head">
+        <div class="stage__no" aria-hidden="true">STAP<b>1</b></div>
+        <div><h3 id="stap1">Gebiedsscan</h3><p>de hele gemeente in beeld</p></div>
+      </div>
+      <p>U krijgt voor elk pand in uw gemeente de risicoklasse met betrouwbaarheid, en een hotspotanalyse per buurt en wijk.</p>
+      <div class="badges"><span class="cls a">A</span><span class="cls b">B</span><span class="cls c">C</span><span class="cls d">D</span><span class="cls e">E</span></div>
+      <h4>Waar de analyse op rust</h4>
+      <ul>
+        <li><strong>De database.</strong> Dezelfde database en methodiek die centraal staan bij de <a href="funderingsrisico-aankoop-verkoop.html">aan- en verkoop van woningen</a></li>
+        <li><strong>Satellietdata.</strong> Zakkingsmetingen per pand, over meerdere jaren</li>
+        <li><strong>Uw eigen gegevens.</strong> Bouwdossiers, funderingsonderzoeken en grondwatergegevens uit uw archief verhogen de betrouwbaarheid</li>
+        <li><strong>De FunderMaps-viewer.</strong> Een interactief platform waarin de datalagen samenkomen, de risicomodellen navolgbaar worden uitgelegd en brondata zoals archiefstukken en onderzoeksrapporten beschikbaar zijn</li>
+      </ul>
+    </article>
+    <article class="stage" aria-labelledby="stap2">
+      <div class="stage__head">
+        <div class="stage__no" aria-hidden="true">STAP<b>2</b></div>
+        <div><h3 id="stap2">Loket en onderzoek</h3><p>meldingen opvangen, gericht onderzoeken</p></div>
+      </div>
+      <p>Bewoners krijgen één herkenbare ingang voor hun vragen en meldingen. In de hotspots volgt onderzoek op locatie.</p>
+      <h4>Het funderingsloket</h4>
+      <ul>
+        <li><strong>Meldingsformulier in uw huisstijl.</strong> Meldingen komen op de kaart en tellen mee in het beeld per buurt en wijk</li>
+        <li><strong>Eén beheeromgeving.</strong> Alle meldingen met foto's en documenten bij elkaar, met de opvolging erbij</li>
+        <li><strong>Afhandeling naar keuze.</strong> Door uw eigen medewerkers of, bij beperkte capaciteit, door het team van het KCAF</li>
+      </ul>
+      <h4>Onderzoek op locatie</h4>
+      <ul>
+        <li>Verkennend funderingsonderzoek volgens de richtlijn van het KCAF, door erkende onderzoeksbureaus</li>
+        <li>Waar dat aanleiding geeft: een uitgebreid funderingsonderzoek</li>
+        <li>De uitkomsten worden verwerkt in de database</li>
+      </ul>
+    </article>
+    <article class="stage" aria-labelledby="stap3">
+      <div class="stage__head">
+        <div class="stage__no" aria-hidden="true">STAP<b>3</b></div>
+        <div><h3 id="stap3">Beleid en borging</h3><p>van gebiedsbeeld naar besluit</p></div>
+      </div>
+      <p>De uitkomsten landen in uw funderingsbeleid en in uw plannen voor de openbare ruimte. Elk onderzoek en elk herstel stelt het beeld bij.</p>
+      <h4>Resultaat</h4>
+      <ul>
+        <li>Een onderbouwde prioritering per buurt: gebiedsaanpak, gericht onderzoek of monitoring</li>
+        <li>Funderingsrisico meegewogen in rioleringsplannen, ophogingen, grondwaterbeheer en klimaatadaptatie</li>
+        <li>Uitgevoerd herstel vastgelegd in het <a href="nationaal-herstelregister.html">Nationaal Herstelregister</a></li>
+        <li>Blijvende monitoring van zakking en grondwater</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section aria-labelledby="toepassing">
+  <div class="prose">
+    <span class="eyebrow">Waar u het gebruikt</span>
+    <h2 id="toepassing">Bij de besluiten die ertoe doen</h2>
+  </div>
+  <div class="grid3">
+    <div class="card">
+      <h3>Funderingsbeleid en gebiedsaanpak</h3>
+      <p class="muted">Onderbouw waar u begint en waarom. Het beeld per buurt en wijk maakt de omvang van de opgave zichtbaar, voor het college, de raad en uw partners in de wijk.</p>
+    </div>
+    <div class="card">
+      <h3>Openbare ruimte en grondwater</h3>
+      <p class="muted">Rioolvervanging, ophoging en peilbeheer raken de fundering van de panden erlangs. Toets het risico voordat een project start.</p>
+    </div>
+    <div class="card">
+      <h3>Bewoners informeren</h3>
+      <p class="muted">Heldere informatie over risico's, rollen en mogelijke maatregelen voorkomt onnodige onrust. Uw loket antwoordt met dezelfde gegevens als de rest van de keten.</p>
+    </div>
+  </div>
+  <div class="callout">
+    <span class="pill ok">Landelijk aangesloten</span>
+    <p>U hoeft geen eigen meldsysteem te bouwen of te beheren. Uw gemeente sluit aan op een landelijke werkwijze, zodat gegevens tussen regio's vergelijkbaar blijven en u meeprofiteert van de kennis uit andere gemeenten. Lees ook <a href="artikelen.html">de artikelen voor gemeenten</a>.</p>
+  </div>
+</section>
+
+<section aria-labelledby="werken">
+  <div class="prose">
+    <span class="eyebrow">Zo werkt u ermee</span>
+    <h2 id="werken">Op de kaart, in het loket en in uw eigen systemen</h2>
+  </div>
+  <div class="grid3">
+    <div class="card">
+      <h3>De kaart</h3>
+      <p class="muted">Uw medewerkers bekijken de gemeente op de kaart, met lagen voor funderingstype, risico, onderzoek, herstel en meldingen, tot op het pand.</p>
+    </div>
+    <div class="card">
+      <h3>De API</h3>
+      <p class="muted">Haal de risicoklasse en de onderliggende gegevens per pand op in uw eigen systemen of dashboard. Zie <a href="api.html">de API</a>.</p>
+    </div>
+    <div class="card">
+      <h3>Uw archief erbij</h3>
+      <p class="muted">Lever bouwdossiers, funderingsonderzoeken en herstelgegevens aan. Zij verhogen de betrouwbaarheid voor de panden in uw gemeente en tellen na controle mee in de risicoklasse.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="contact">
+  <div class="prose">
+    <span class="eyebrow">Kennismaken</span>
+    <h2 id="contact">Benieuwd hoe uw gemeente ervoor staat?</h2>
+    <p>In een kennismaking laten wij zien wat er over uw gemeente bekend is en welke aanpak daarbij past.</p>
+    <a class="cta" href="mailto:info@fundermaps.com?subject=FunderMaps%20voor%20gemeenten">Plan een kennismaking →</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p>FunderMaps · Nationale Database Funderingen · december 2026.</p>
+  <p><a href="index.html">fundermaps.com</a> · <a href="woningcorporaties.html">Voor woningcorporaties</a> · <a href="stand-van-het-land.html">Stand van het land</a> · <a href="hoe-het-model-werkt.html">Hoe het model werkt</a> · <a href="nationaal-herstelregister.html">Nationaal Herstelregister</a></p>
+</footer>
+</div>
+<include src="./_partials/footer.html"></include>
+</body>
+</html>

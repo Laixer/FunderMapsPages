@@ -9,6 +9,13 @@
     <!-- Desktop navigation -->
     <nav class="hidden nav:flex items-center" aria-label="Hoofdnavigatie">
       <ul class="menu | ">
+        <li class="menu-item | px-3 2xl:px-4" x-data="{ sub: false }" x-on:mouseenter="sub = true" x-on:mouseleave="sub = false" x-on:focusin="sub = true" x-on:focusout="sub = false" x-on:keydown.escape="sub = false">
+          <a class="no-underline" data-nav-key="producten" title="Producten" href="woningcorporaties.html" aria-haspopup="true" x-bind:aria-expanded="sub">Producten</a>
+          <ul x-cloak x-show="sub" class="menu-dropdown | absolute top-full left-0 min-w-56 py-2 bg-white shadow-nav rounded-b-lg">
+            <li><a class="no-underline" href="woningcorporaties.html">Woningcorporaties</a></li>
+            <li><a class="no-underline" href="gemeenten.html">Gemeenten</a></li>
+          </ul>
+        </li>
         <li class="menu-item | px-3 2xl:px-4">
           <a class="no-underline" data-nav-key="artikelen" title="Artikelen" href="artikelen.html">Artikelen</a>
         </li>
@@ -64,6 +71,13 @@
 
       <nav x-data class="grid pt-16 nav:hidden" aria-label="Mobiele navigatie">
         <ul class="menu-mobile | ">
+          <li class="menu-item menu-item-group">
+            <span class="menu-group-title">Producten</span>
+            <ul class="menu-sub">
+              <li><a class="no-underline" href="woningcorporaties.html" x-on:click="open = false">Woningcorporaties</a></li>
+              <li><a class="no-underline" href="gemeenten.html" x-on:click="open = false">Gemeenten</a></li>
+            </ul>
+          </li>
           <li class="menu-item">
             <a class="no-underline" data-nav-key="artikelen" title="Artikelen" href="artikelen.html" x-on:click="open = false">Artikelen</a>
           </li>
