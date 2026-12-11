@@ -1440,35 +1440,51 @@ Kennisbank
 
 ## Kennisbank
 
-Alles over de gegevens van FunderMaps: hoe ze tot stand komen, wat ze betekenen en hoe u ze gebruikt.
+Hoe FunderMaps werkt, wat de gegevens betekenen en hoe u ze gebruikt: bij aankoop en verkoop, in uw eigen werk en in uw eigen systemen.
 
-Aankoop en verkoop
+### Aankoop, verkoop en taxatie
 
-### Funderingsrisico bij aankoop, verkoop en taxatie
+Voor huiseigenaren, makelaars, taxateurs en financiers.
 
-Wat de risicoklasse A–E betekent, wanneer een verkennend funderingsonderzoek nodig is en hoe een onderzoek de klasse bijstelt.
+Stappenplan
+
+#### Funderingsrisico bij aankoop, verkoop en taxatie
+
+De risicoklasse A–E, het verkennend funderingsonderzoek (QuickScan), de checklist voor het bezoek en hoe een onderzoek de klasse bijstelt.
 
 Lees verder
 
+Herstel
+
+#### Nationaal Herstel Register
+
+Het register van uitgevoerd funderingsherstel, en hoe een herstel meetelt in het risico.
+
+Lees verder
+
+### Model en standaarden
+
+Hoe FunderMaps rekent en wat de gegevens betekenen.
+
 Het model
 
-### Hoe FunderMaps het funderingsrisico bepaalt
+#### Hoe het model werkt
 
 Van funderingstype naar vier funderingsrisico's en een risicoklasse A tot en met E, met de hiërarchie van bewijs en de toetsing.
 
 Lees verder
 
-Cijfers
+Uitleg
 
-### Stand van het land
+#### Funderingstypen en -risico's
 
-De funderingen van Nederland in cijfers: funderingstypen, risicoklassen, herstelkosten, terugmeldingen en overheidsrapporten.
+De funderingstypen in Nederland en wat droogstand, bacteriële aantasting, negatieve kleef en optrekkend vocht betekenen.
 
 Lees verder
 
 Standaard
 
-### Informatiestandaard funderingsgegevens
+#### Informatiestandaard funderingsgegevens
 
 Alle begrippen, eenheden, waardelijsten en kaartkleuren voor funderingsgegevens. Openbaar, onder CC BY 4.0.
 
@@ -1476,49 +1492,29 @@ Lees verder
 
 Standaard
 
-### Begrippen, standaarden en catalogus
+#### Begrippen, standaarden en catalogus
 
 Hoe FunderMaps vastlegt wat gegevens betekenen en waar ze vandaan komen, volgens NL-SBB, MIM en DCAT-AP-NL.
 
 Lees verder
 
+### Koppelen
+
+Funderingsgegevens in uw eigen systemen.
+
+API
+
+#### De FunderMaps API
+
+Wat de API levert, voor wie hij bedoeld is en hoe u toegang krijgt.
+
+Lees verder
+
 Koppelen
 
-### FunderMaps API v4
+#### API-documentatie v4
 
 De actuele documentatie van de API: endpoints, authenticatie, velden, foutmeldingen en limieten.
-
-Lees verder
-
-Uitleg
-
-### Funderingstypen en -risico's
-
-De funderingstypen in Nederland en wat droogstand, bacteriële aantasting, negatieve kleef en optrekkend vocht betekenen.
-
-Lees verder
-
-Herstel
-
-### Nationaal Herstel Register
-
-Het register van uitgevoerd funderingsherstel, en hoe een herstel meetelt in het risico.
-
-Lees verder
-
-Achtergrond
-
-### Artikelen
-
-Achtergrondartikelen over funderingsproblematiek en de aanpak ervan.
-
-Lees verder
-
-Melden
-
-### Een melding doen
-
-Onderzoek, archiefstuk of herstel terugmelden. Elke melding wordt beoordeeld.
 
 Lees verder
 
