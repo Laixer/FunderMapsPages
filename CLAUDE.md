@@ -48,7 +48,7 @@ Flat config in `eslint.config.js`: `@eslint/js` recommended + `eslint-config-pre
 ### Deployment
 - GitHub Actions (`.github/workflows/node.js.yml`): uses `pnpm/action-setup@v4`, runs `pnpm install --frozen-lockfile && pnpm build` on push/PR to `main`. No deploy step — used as a build check only.
 - GitLab CI (`.gitlab-ci.yml`): activates pnpm via `corepack`, builds and publishes to GitLab Pages from the `develop` branch. Caches `node_modules` and `.pnpm-store`.
-- DigitalOcean App Platform: detects `pnpm-lock.yaml` and uses pnpm via the `digitalocean/node` buildpack. Custom build command is `pnpm build`.
+- Production: a merge to `main` is built with `pnpm build` (Node 22) and published as a static site once the checks of that commit are green.
 
 ## Conventions
 
