@@ -438,7 +438,7 @@ Met versie 2026.3 rust de risicoklasse van een pand vaker op feitelijke onderzoe
 
 - Aangetroffen aantasting van de houten palen (schimmel of bacteriën) wordt meegenomen.
 
-- Onderzoek in het bouwblok telt mee voor de buren die zelf geen onderzoek hebben.
+- Funderingsonderzoek in het bouwblok telt mee voor de buren die zelf geen onderzoek hebben. Een Verkennend Funderingsonderzoek beoordeelt de gevels van één pand en geldt alleen voor dat pand.
 
 - Verkennend Funderingsonderzoek (QuickScan) telt drie jaar. Een funderingsonderzoek van maximaal vijf jaar oud gaat ervoor. Een uitgevoerd funderingsherstel gaat voor alles.
 
