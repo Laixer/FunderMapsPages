@@ -22,3 +22,10 @@ jobs:
         cache: 'pnpm'
     - run: pnpm install --frozen-lockfile
     - run: pnpm build
+    - name: llms-full.txt matches the pages
+      run: |
+        python3 scripts/build-llms-full.py
+        if ! git diff --exit-code --stat -- src/llms-full.txt; then
+          echo "::error file=src/llms-full.txt::src/llms-full.txt is out of date: run 'pnpm build && python3 scripts/build-llms-full.py' and commit the result"
+          exit 1
+        fi

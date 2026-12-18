@@ -74,4 +74,5 @@ version of the standard gets its own `informatiestandaard-<x>-<y>.html` and `inf
 
 ## llms-full.txt
 Generated: `pnpm build && python3 scripts/build-llms-full.py` rebuilds `src/llms-full.txt` from the built pages
-(page list inside the script). Run it after copy changes, then build again.
+(page list inside the script). Run it after copy changes, then build again. CI regenerates it after the build and
+fails when the committed file differs, so a copy change without a regenerated `llms-full.txt` does not merge.
