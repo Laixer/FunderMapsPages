@@ -10,6 +10,12 @@ This site is the Dutch-language marketing front for FunderMaps. The product itse
 - [Funderingstypen en -risico's](https://fundermaps.com/media-library.html): Visual reference of foundation types (Rotterdamse fundering, betonpaal, kespen, etc.) and their associated risks.
 - [Artikelen](https://fundermaps.com/artikelen.html): Articles on funderingsproblematiek — causes, repair, municipal policy, practical guidance.
 
+## Products by audience
+
+- [FunderMaps voor woningcorporaties](https://fundermaps.com/woningcorporaties.html): For housing corporations: a foundation risk class A–E per building with its reliability, hotspots in the portfolio, targeted foundation surveys and a documented file for sale, maintenance and sustainability work.
+- [FunderMaps voor gemeenten: de GemeenteScan](https://fundermaps.com/gemeenten.html): For municipalities: the GemeenteScan determines the foundation type per building in detail and with high reliability, and shows the foundation risks for asset management and development.
+- [Funderingsrisico bij aankoop, verkoop en taxatie](https://fundermaps.com/funderingsrisico-aankoop-verkoop.html): What the foundation risk class A–E means when buying, selling or valuing a home, when an exploratory foundation survey (QuickScan) is needed, and how a survey adjusts the risk class.
+
 ## Apps & tools (sub-products)
 
 - [Nationaal Herstel Register](https://fundermaps.com/nationaal-herstelregister.html): Public register for completed foundation-repair work, supporting taxation, transactions and policy.
