@@ -43,10 +43,10 @@
     "tailwindcss": "^4.3.5"
   },
   "dependencies": {
-    "@alpinejs/collapse": "^3.17.5",
-    "@alpinejs/focus": "^3.17.5",
-    "@alpinejs/ui": "^3.17.5",
+    "@alpinejs/collapse": "^3.17.6",
+    "@alpinejs/focus": "^3.17.6",
+    "@alpinejs/ui": "^3.17.6",
     "@glidejs/glide": "^3.7.1",
-    "alpinejs": "^3.17.5"
+    "alpinejs": "^3.17.6"
   }
 }
