@@ -1,3 +1,14 @@
+# Dependabot version updates (weekly npm, monthly GitHub Actions).
+# Security updates are enabled repo-wide and are not controlled by this file.
+# https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+#
+# Security updates for a TRANSITIVE dependency (one only the build tools pull in) often fail with
+# "security_update_not_possible": Dependabot cannot lift it inside pnpm-lock.yaml by itself. Fix those by hand with
+#   pnpm update <package> --depth Infinity
+# (stays inside the ranges the parents allow), check `pnpm audit`, and commit the lockfile.
+#
+# A merge to main deploys the website; there is no staging. Read a bump's build before merging.
+
 version: 2
 updates:
   # JS dependencies — pnpm-lock.yaml is detected automatically.
