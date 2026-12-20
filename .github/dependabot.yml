@@ -31,7 +31,6 @@ updates:
           - "stylelint"
           - "stylelint-*"
           - "globals"
-          - "rimraf"
       runtime:
         patterns:
           - "alpinejs"
