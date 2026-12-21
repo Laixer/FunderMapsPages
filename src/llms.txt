@@ -1,14 +1,16 @@
 # FunderMaps
 
-> FunderMaps is a Dutch geospatial platform for foundation-risk assessment of buildings. It ingests cadastral data (BAG), subsidence measurements and 3DBAG, runs a risk model over ~11.2M Dutch buildings, and surfaces the results to clients (insurers, banks, mortgage lenders, municipalities, surveyors) through a webservice, a customer app and PDF reports.
+> FunderMaps is the National Foundations Database of the Netherlands (Nationale Database Funderingen): foundation types, repair history, building subsidence and foundation risk for all ~11 million buildings in the Netherlands, built on foundation surveys and archive records together with municipalities, housing corporations and survey firms. A risk model (version 2026.3) gives every building a foundation type, four foundation risks and a risk class A–E with its reliability. Municipalities, housing corporations, estate agents and valuers, lenders and survey firms use the results through the map, the API and PDF reports.
 
-This site is the Dutch-language marketing front for FunderMaps. The product itself lives at separate subdomains (see "External product surfaces").
+This site is the Dutch-language public website of FunderMaps. The product itself lives at separate subdomains (see "External product surfaces").
 
 ## Primary pages
 
-- [Home / Eén landelijke database, opgebouwd met de hele keten](https://fundermaps.com/): Hero, services overview, references, partners.
-- [Funderingstypen en -risico's](https://fundermaps.com/media-library.html): Visual reference of foundation types (Rotterdamse fundering, betonpaal, kespen, etc.) and their associated risks.
-- [Artikelen](https://fundermaps.com/artikelen.html): Articles on funderingsproblematiek — causes, repair, municipal policy, practical guidance.
+- [Home / Eén landelijke database, opgebouwd met de hele keten](https://fundermaps.com/): What FunderMaps is and delivers (map, risk analysis, subsidence, repair register, archive processing, API), who uses it, references and partners.
+- [Stand van het land](https://fundermaps.com/stand-van-het-land.html): National foundation figures from the FunderMaps database: foundation types, risk classes A–E, construction periods and restoration costs.
+- [Nationaal Herstel Register](https://fundermaps.com/nationaal-herstelregister.html): Public register for completed foundation-repair work, supporting taxation, transactions and policy.
+- [Kennisbank](https://fundermaps.com/kennisbank.html): Index of the FunderMaps knowledge pages: buying and selling, the repair register, the model, foundation types, the information standard, terms and standards, and the API.
+- [Artikelen](https://fundermaps.com/artikelen.html): Articles on funderingsproblematiek: causes, repair, legal considerations, municipal policy and technique.
 
 ## Products by audience
 
@@ -16,27 +18,32 @@ This site is the Dutch-language marketing front for FunderMaps. The product itse
 - [FunderMaps voor gemeenten: de GemeenteScan](https://fundermaps.com/gemeenten.html): For municipalities: the GemeenteScan determines the foundation type per building in detail and with high reliability, and shows the foundation risks for asset management and development.
 - [Funderingsrisico bij aankoop, verkoop en taxatie](https://fundermaps.com/funderingsrisico-aankoop-verkoop.html): What the foundation risk class A–E means when buying, selling or valuing a home, when an exploratory foundation survey (QuickScan) is needed, and how a survey adjusts the risk class.
 
-## Apps & tools (sub-products)
+## Model and standards
 
-- [Nationaal Herstel Register](https://fundermaps.com/nationaal-herstelregister.html): Public register for completed foundation-repair work, supporting taxation, transactions and policy.
-- [Stand van het land](https://fundermaps.com/stand-van-het-land.html): National foundation figures from the FunderMaps database: foundation types, risk classes A–E, construction periods and restoration costs.
 - [Hoe FunderMaps het funderingsrisico bepaalt](https://fundermaps.com/hoe-het-model-werkt.html): How the FunderMaps model determines foundation type and risk class A–E, the four foundation risks, the hierarchy of evidence and the data behind it (model version 2026.3).
 - [Modelversie 2024.1](https://fundermaps.com/hoe-het-model-werkt-2024-1.html): The description of the previous risk model, 2024.1, kept for reference.
-- [Informatiestandaard funderingsgegevens](https://fundermaps.com/informatiestandaard.html): The FunderMaps information standard 1.2 for foundation data: terms, units, value lists and map colours (CC BY 4.0).
-- [Begrippen, standaarden en catalogus](https://fundermaps.com/begrippen-en-standaarden.html): How FunderMaps defines its terms (NL-SBB), information model (MIM 1.2), data catalogue (DCAT-AP-NL) and calculation rules, and which datasets it uses.
-- [Kennisbank](https://fundermaps.com/kennisbank.html): Index of the FunderMaps knowledge pages.
-- [FunderMaps API](https://fundermaps.com/api.html): What the API delivers (light, risk, analysis, statistics), how access and billing work, and who it is for.
-- [FunderMaps API v4](https://fundermaps.com/api-documentatie.html): The current FunderMaps product API reference (endpoints, authentication, fields, errors, rate limits).
+- [Funderingstypen en -risico's](https://fundermaps.com/media-library.html): Visual reference of foundation types (Rotterdamse fundering, betonpaal, kespen, ondiepe fundering, etc.) and their typical risks.
+- [Informatiestandaard funderingsgegevens](https://fundermaps.com/informatiestandaard.html): The FunderMaps information standard for foundation data, version 1.2: terms, units, value lists and map colours (CC BY 4.0). Each version also keeps its own fixed URL.
+- [Begrippen, standaarden en catalogus](https://fundermaps.com/begrippen-en-standaarden.html): How FunderMaps defines its terms (NL-SBB), information model (MIM 1.2), data catalogue (DCAT-AP-NL 3.0) and calculation rules, and which datasets it uses.
+
+## API
+
+- [FunderMaps API](https://fundermaps.com/api.html): What the API delivers per building (the products light, risk, analysis and statistics, plus the outcome of recent research: facade scan and foundation research), how access with an API key and billing per building per 24 hours work, and who it is for.
+- [FunderMaps API v4](https://fundermaps.com/api-documentatie.html): The current reference of the product API on ws.fundermaps.com/v4: six product endpoints (analysis, risk, light, statistics, facade_scan, foundation-research), your usage (GET /v4/usage), change notices and closing a watch (DELETE /v4/watch/{id}), the health check, authentication, fields, errors and rate limits.
 
 ## External product surfaces
 
-- [FunderMaps Maps](https://maps.fundermaps.com/): Interactive map viewer for customers (login required).
-- [Funderingsinformatie doorgeven](https://melden.fundermaps.com/): Public form to report that the foundation information of a building is wrong, or to submit a foundation survey or proof of repair.
+- [FunderMaps kaart](https://maps.fundermaps.com/): The interactive map: every building in the Netherlands in 3D with foundation type, repair, subsidence and foundation risk. Customers log in for their own map layers; visitors see the public ones.
+- [Funderingsinformatie doorgeven](https://melden.fundermaps.com/): Public form to report that the foundation information of a building is wrong, or to submit a foundation survey or proof of repair. Every report is reviewed.
 
-## Legal
+## Legal and data
 
-- [Privacyverklaring](https://fundermaps.com/privacy-statement.html)
-- [Algemene voorwaarden](https://fundermaps.com/terms-conditions.html)
+- [Privacyverklaring](https://fundermaps.com/privacy-statement.html): How FunderMaps processes personal data.
+- [Dataverwerking funderingsdata](https://fundermaps.com/dataverwerking.html): How FunderMaps handles foundation data per building, kept separate from personal data.
+- [Algemene voorwaarden](https://fundermaps.com/terms-conditions.html): Terms and conditions for data, software, APIs and services.
+- [Disclaimer](https://fundermaps.com/disclaimer.html): Conditions for using the information on fundermaps.com and in the FunderMaps applications.
+- [Cookieverklaring](https://fundermaps.com/cookieverklaring.html): Which cookies and similar techniques FunderMaps uses.
+- [Toegankelijkheidsverklaring](https://fundermaps.com/toegankelijkheid.html): How FunderMaps makes the website and applications usable for everyone.
 
 ## Contact
 
