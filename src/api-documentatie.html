@@ -249,11 +249,6 @@ Staging      https://ws-staging.fundermaps.com/v4/...
 <td>Availability probe, unauthenticated — <a href="#7-health-check">details</a></td>
 <td>free</td>
 </tr>
-<tr>
-<td><code>POST /v4/mcp</code></td>
-<td>The same products as an MCP server for AI agents — <a href="#mcp-endpoint-for-ai-agents">details</a></td>
-<td>per tool</td>
-</tr>
 </tbody></table></div>
 <p>Billing counts <strong>billable events</strong>: one event per (product, building) per 24 hours, regardless of how often you request it. Per-product usage limits may apply to your key; see <a href="#5-error-responses">rate limits</a>.</p>
 <h3 id="accepted-id-formats">Accepted <code>{id}</code> formats</h3>
@@ -325,70 +320,6 @@ Staging      https://ws-staging.fundermaps.com/v4/...
 </li>
 </ul>
 <p>Same authentication, ID formats, and error responses as <code>analysis</code>.</p>
-<h3 id="mcp-endpoint-for-ai-agents">MCP endpoint for AI agents</h3>
-<p><code>POST /v4/mcp</code> exposes the same products as an <a href="https://modelcontextprotocol.io">MCP</a> server (Streamable HTTP, stateless, JSON responses), so an AI agent — Claude, ChatGPT, an in-house LLM tool — can call FunderMaps directly with your existing API key. Nothing else changes: the same <code>Authorization: Bearer fmsk.…</code> header, the same billing (a tool call is recorded as the corresponding product, with the same 24-hour deduplication), the same rate limits and the same error codes.</p>
-<p>Tools:</p>
-<div class="tbl"><table>
-<thead>
-<tr>
-<th>Tool</th>
-<th>Equivalent REST call</th>
-<th>Billed as</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>find_building</code> (<code>postalCode</code>, <code>houseNumber</code>)</td>
-<td>— (address → BAG id lookup)</td>
-<td>free</td>
-</tr>
-<tr>
-<td><code>get_analysis</code> (<code>id</code>)</td>
-<td><code>GET /v4/product/analysis/{id}</code></td>
-<td><code>analysis3</code></td>
-</tr>
-<tr>
-<td><code>get_risk</code> (<code>id</code>)</td>
-<td><code>GET /v4/product/risk/{id}</code></td>
-<td><code>risk3</code></td>
-</tr>
-<tr>
-<td><code>get_light</code> (<code>id</code>)</td>
-<td><code>GET /v4/product/light/{id}</code></td>
-<td><code>light3</code></td>
-</tr>
-<tr>
-<td><code>get_facade_scan</code> (<code>id</code>)</td>
-<td><code>GET /v4/product/facade_scan/{id}</code></td>
-<td><code>facade_scan4</code></td>
-</tr>
-<tr>
-<td><code>get_foundation_research</code> (<code>id</code>)</td>
-<td><code>GET /v4/product/foundation-research/{id}</code></td>
-<td><code>foundation_research4</code></td>
-</tr>
-<tr>
-<td><code>get_statistics</code> (<code>id</code>)</td>
-<td><code>GET /v4/product/statistics/{id}</code></td>
-<td><code>statistics3</code></td>
-</tr>
-<tr>
-<td><code>get_usage</code></td>
-<td><code>GET /v4/usage</code></td>
-<td>free</td>
-</tr>
-</tbody></table></div>
-<p>Connecting (Claude Desktop / Claude Code / any Streamable-HTTP client):</p>
-<pre><code class="language-json">{
-  &quot;mcpServers&quot;: {
-    &quot;fundermaps&quot;: {
-      &quot;type&quot;: &quot;http&quot;,
-      &quot;url&quot;: &quot;https://ws.fundermaps.com/v4/mcp&quot;,
-      &quot;headers&quot;: { &quot;Authorization&quot;: &quot;Bearer fmsk.your-key&quot; }
-    }
-  }
-}
-</code></pre>
-<p>Tool results carry the REST JSON body both as text and as <code>structuredContent</code>; a non-200 REST response becomes a tool error whose text starts with the REST <code>code</code> (<code>no_data_available</code>, <code>rate_limit_exceeded</code>, …) so the agent can pick the same follow-up a REST consumer would. The endpoint is POST-only: <code>GET</code>/<code>DELETE</code> return <code>405</code> because there are no sessions to resume or terminate.</p>
 <h2 id="2-authentication">2. Authentication</h2>
 <p>Every product call carries your API key as a standard Bearer token:</p>
 <pre><code>Authorization: Bearer fmsk.your_api_key
@@ -1319,7 +1250,7 @@ Staging      https://ws-staging.fundermaps.com/v4/...
 <h2 id="appendix-coming-from-v3">Appendix: coming from v3</h2>
 <p><code>/api/v3</code> was retired on 2026-08-29. The data and its meaning did not change between v3 and v4 — the same building returns the same assessment — but the wire format did. This appendix exists so historical v3 output can be reconciled with v4; nothing in it is needed for a new integration.</p>
 <ul>
-<li><strong>Paths:</strong> <code>/api/v3/product/{analysis|statistics}/{id}</code> → <code>/v4/product/…/{id}</code>. <code>risk</code>, <code>light</code>, <code>facade_scan</code>, <code>foundation-research</code>, <code>usage</code>, <code>health</code> and <code>mcp</code> have no v3 equivalent.</li>
+<li><strong>Paths:</strong> <code>/api/v3/product/{analysis|statistics}/{id}</code> → <code>/v4/product/…/{id}</code>. <code>risk</code>, <code>light</code>, <code>facade_scan</code>, <code>foundation-research</code>, <code>usage</code> and <code>health</code> have no v3 equivalent.</li>
 <li><strong>Authentication:</strong> only <code>Authorization: Bearer fmsk.…</code>; <code>X-API-Key</code>, <code>Authorization: authkey</code> and <code>?authkey=</code> are gone.</li>
 <li><strong>Enums are strings, not integers</strong> — mapping tables below. Do not derive the mapping from the position of a value in the <a href="#enum-reference">enum reference</a>; that table follows the database ordering, which is not the v3 ordering.</li>
 <li><strong>Analysis:</strong> <code>enforcementTerm</code> and <code>overallQuality</code> were removed (source column had drifted from the documented semantics); <code>addressCount</code> was added.</li>
