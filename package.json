@@ -10,7 +10,7 @@
   "engines": {
     "node": ">= 22.13.0"
   },
-  "packageManager": "pnpm@11.0.9",
+  "packageManager": "pnpm@11.29.1",
   "scripts": {
     "clean:output": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
     "start": "pnpm clean:output && parcel src/artikelen.html src/index.html src/media-library.html src/nationaal-herstelregister.html src/stand-van-het-land.html src/hoe-het-model-werkt.html src/hoe-het-model-werkt-2024-1.html src/informatiestandaard.html src/informatiestandaard-1-0.html src/informatiestandaard-1-1.html src/informatiestandaard-1-2.html src/begrippen-en-standaarden.html src/funderingsrisico-aankoop-verkoop.html src/woningcorporaties.html src/gemeenten.html src/documentatie.html src/kennisbank.html src/api-documentatie.html src/api.html src/terms-conditions.html src/privacy-statement.html src/dataverwerking.html src/cookieverklaring.html src/disclaimer.html src/toegankelijkheid.html src/demo.html src/404.html src/og-image.jpg src/logo.png src/llms.txt src/llms-full.txt src/robots.txt src/sitemap.xml -p 8000",
