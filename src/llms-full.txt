@@ -2381,8 +2381,6 @@ Daarnaast levert de API de uitkomst van recent uitgevoerd onderzoek aan het pand
 
 - Afrekening per pand per 24 uur: vaker opvragen binnen een dag telt één keer.
 
-- Een testomgeving met dezelfde gegevens, om uw koppeling te proberen.
-
 - Een overzicht van uw eigen gebruik, per dag en per maand.
 
 ### Voorbeeld
