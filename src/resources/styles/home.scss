@@ -1,0 +1,26 @@
+// The home page's own stylesheet, which the build puts inside the page (see ../../index.html): the shared styles plus
+// _home.scss, and of Tailwind only the classes the home page uses.
+$fontpath: "/src/resources/fonts";
+
+@import url("tailwindcss") source(none);
+
+// Seen from index.html, where this ends up.
+@source "./index.html";
+@source "./_partials";
+
+@import "theme";
+
+@layer base {
+  @import "base";
+}
+
+@layer components {
+  @import "components/button";
+  @import "components/risk";
+  @import "components/home";
+  @import "components/menu";
+}
+
+@layer utilities {
+  @import "utilities";
+}

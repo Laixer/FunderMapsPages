@@ -2,11 +2,17 @@
 
 > FunderMaps is the National Foundations Database of the Netherlands (Nationale Database Funderingen): foundation types, repair history, building subsidence and foundation risk for all ~11 million buildings in the Netherlands, built on foundation surveys and archive records together with municipalities, housing corporations and survey firms. A risk model (version 2026.3) gives every building a foundation type, four foundation risks and a risk class A–E with its reliability. Municipalities, housing corporations, estate agents and valuers, lenders and survey firms use the results through the map, the API and PDF reports.
 
+What works today and what is direction:
+
+- Today, for every building: foundation type, repair, subsidence where it is measured by satellite, four foundation risks and a risk class with its reliability, on the map, through the API and in PDF reports.
+- Today, on the map only: where quay walls and bridges are, and a schematic "Wat als" view of lower groundwater, subsidence and heavy rain.
+- Direction, not available yet: what is under quay walls and bridges, and sewers and the ground around them, in one picture with the buildings.
+
 This site is the Dutch-language public website of FunderMaps. The product itself lives at separate subdomains (see "External product surfaces").
 
 ## Primary pages
 
-- [Home / Eén landelijke database, opgebouwd met de hele keten](https://fundermaps.com/): What FunderMaps is and delivers (map, risk analysis, subsidence, repair register, archive processing, API), who uses it, references and partners.
+- [Home / Weten waar Nederland op staat](https://fundermaps.com/): What FunderMaps is, told through one building in five steps: the archive drawing is read by AI and checked by a person, surveys outweigh estimates, the model gives a risk class A–E with its reliability, the building is seen on the map or through the API, and municipalities, housing corporations, banks, valuers and engineers decide. Also the key figures, the direction, and who works with FunderMaps.
 - [Stand van het land](https://fundermaps.com/stand-van-het-land.html): National foundation figures from the FunderMaps database: foundation types, risk classes A–E, construction periods and restoration costs.
 - [Nationaal Herstel Register](https://fundermaps.com/nationaal-herstelregister.html): Public register for completed foundation-repair work, supporting taxation, transactions and policy.
 - [Kennisbank](https://fundermaps.com/kennisbank.html): Index of the FunderMaps knowledge pages: buying and selling, the repair register, the model, foundation types, the information standard, terms and standards, and the API.

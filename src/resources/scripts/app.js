@@ -6,10 +6,9 @@ import focus from "@alpinejs/focus"
 
 // Import Component specific JS
 import mobileMenu from "./components/mobileMenu.js"
-import referencesCarousel from "./components/referencesCarousel.js"
-import quotesCarousel from "./components/quotesCarousel.js"
 import navScrollSpy from "./components/navScrollSpy.js"
 import scrollRegions from "./components/scrollRegions.js"
+import storyFinder from "./components/storyFinder.js"
 
 (async () => {
   // Make alpine easier to use from the DevTools
@@ -26,8 +25,6 @@ import scrollRegions from "./components/scrollRegions.js"
   // Alpine Data
   // https://alpinejs.dev/globals/alpine-data
   Alpine.data("mobileMenu", mobileMenu)
-  Alpine.data("references_carousel", referencesCarousel);
-  Alpine.data("quotes_carousel", quotesCarousel);
 
   Alpine.start()
 
@@ -36,4 +33,7 @@ import scrollRegions from "./components/scrollRegions.js"
 
   // Give sideways-scrolling boxes a tab stop.
   scrollRegions()
+
+  // The home page: the viewfinder of the story.
+  storyFinder()
 })();

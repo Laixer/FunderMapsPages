@@ -1,0 +1,62 @@
+@theme {
+  --font-sans: "Greycliff CF", "Greycliff stand-in", sans-serif;
+
+  // The width at which the full desktop menu fits on one line (eight items plus
+  // "Direct contact"); below it the header shows the hamburger menu.
+  --breakpoint-nav: 85rem;
+
+  --color-grey-100: #f6f7f8;
+  --color-grey-200: #e8eaf1;
+  --color-grey-300: #ced0da;
+  --color-grey-400: #525c77;
+  --color-grey-900: #17192a;
+
+  --color-yellow-100: #fffaf0;
+  --color-yellow-300: #ffcc69;
+
+  --color-green-100: #e9faf3;
+  --color-green-300: #0a8158;
+  --color-green-400: #076b48;
+
+  --color-red-500: #dc3545;
+
+  --color-blue-100: #e7f6fd;
+  --color-blue-300: #0c75a8;
+  --color-blue-400: #3d5372;
+  --color-blue-900: #191e3c;
+
+  --text-4xl: clamp(2.5rem, 2.1479rem + 1.5023vw, 3.5rem);
+  --text-4xl--line-height: 2.75rem;
+  --text-4xl--letter-spacing: -0.4px;
+
+  --text-3xl: clamp(2.25rem, 2.0299rem + 0.939vw, 2.875rem);
+  --text-3xl--line-height: 2.75rem;
+  --text-3xl--letter-spacing: -1px;
+
+  --text-2xl: clamp(1.875rem, 1.743rem + 0.5634vw, 2.25rem);
+  --text-2xl--letter-spacing: -1px;
+
+  --text-xl: clamp(1.125rem, 1.081rem + 0.1878vw, 1.25rem);
+  --text-xl--letter-spacing: -1px;
+
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.625rem;
+
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5rem;
+
+  // Layered, navy-tinted shadows for softer, more premium depth.
+  --shadow-button: 0 8px 20px -6px rgba(25, 30, 60, 0.35);
+  --shadow-hero-img: 0 18px 40px -12px rgba(25, 30, 60, 0.22), 0 6px 14px -8px rgba(25, 30, 60, 0.12);
+  --shadow-hero-img-overlay-1: 0 14px 29px 0 rgba(25, 30, 60, 0.12);
+  --shadow-hero-img-overlay-2: 0 17px 35px 0 rgba(25, 30, 60, 0.12);
+  --shadow-quote: 0 24px 48px -16px rgba(25, 30, 60, 0.3);
+  --shadow-slider-arrow: 0 0 20px 0 rgba(25, 30, 60, 0.18);
+
+  --shadow-card: 0 1px 2px 0 rgba(25, 30, 60, 0.04), 0 10px 24px -14px rgba(25, 30, 60, 0.16);
+  --shadow-card-hover: 0 28px 48px -20px rgba(25, 30, 60, 0.32), 0 6px 14px -8px rgba(25, 30, 60, 0.14);
+  --shadow-nav: 0 6px 24px -10px rgba(25, 30, 60, 0.16);
+}

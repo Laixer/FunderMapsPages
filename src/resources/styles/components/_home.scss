@@ -1,0 +1,980 @@
+// The home page (index.html), in the house style: the blue to navy surface with contour lines, Greycliff in the
+// headings, white cards with two-colour icons, the viewfinder and the golden corners. The page goes down through the
+// ground: sections meet in a soft edge, like soil layers. The hero's picture returns at "De richting" with labels in three
+// kinds: green = today per building, white = on the map today, dashed = the direction.
+
+@import "shapes";
+
+.home {
+  @apply text-grey-400;
+
+  font-family: Figtree, "Figtree stand-in", "Segoe UI", system-ui, sans-serif;
+  overflow-x: clip;
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(2.625rem, 1.75rem + 3.3vw, 4.75rem);
+    letter-spacing: -0.025em;
+    line-height: 1.02;
+  }
+
+  h2 {
+    font-size: clamp(2rem, 1.5rem + 2.1vw, 3.5rem);
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+  }
+
+  h3 {
+    font-size: clamp(1.375rem, 1.25rem + 0.5vw, 1.75rem);
+    letter-spacing: -0.012em;
+    line-height: 1.15;
+  }
+
+  p {
+    @apply leading-relaxed tracking-normal;
+
+    text-wrap: pretty;
+  }
+
+  p a,
+  dt a {
+    @apply inline text-green-400;
+  }
+
+  // An anchor of the old page, without a box of its own.
+  > span {
+    @apply block h-0;
+  }
+
+  .button {
+    @apply font-sans;
+  }
+}
+
+// The soft edge of a ground layer on top of a section; it lies over the section before it.
+.home-edge {
+  --edge: clamp(1.25rem, 4vw, 3.75rem);
+
+  @apply relative;
+
+  margin-top: calc(var(--edge) * -1);
+  mask:
+    url("#{$edge}") top / 100% var(--edge) no-repeat,
+    linear-gradient(#000, #000) 0 calc(var(--edge) - 1px) / 100% 100% no-repeat;
+
+  &--2 {
+    mask-image: url("#{$edge-2}"), linear-gradient(#000, #000);
+  }
+}
+
+// The blue to navy surface with the height map.
+.home-gradient {
+  @apply relative isolate text-grey-200;
+
+  background: linear-gradient(165deg, var(--color-blue-300), #14507d 38%, var(--color-blue-900));
+
+  h2 {
+    @apply text-white;
+  }
+
+  &::before {
+    @apply pointer-events-none absolute inset-0 -z-10;
+
+    background: url("#{$contour}") right -9rem top -5rem / 62rem no-repeat;
+    content: "";
+    opacity: 0.17;
+  }
+}
+
+.home-actions {
+  @apply flex flex-wrap items-center gap-3;
+}
+
+.home-button-outline {
+  @apply border-2 border-white/60 bg-blue-900/20 text-white;
+
+  &:hover {
+    @apply border-white bg-white/10 text-white;
+  }
+}
+
+// The house arrow: up and to the right, and straight on under the pointer.
+@mixin home-arrow($size) {
+  @apply shrink-0 bg-current transition-transform duration-200;
+
+  content: "";
+  height: $size;
+  mask: url("#{$arrow}") center / contain no-repeat;
+  width: $size;
+}
+
+.home a.home-link {
+  @apply inline-flex min-h-11 items-center gap-2 font-sans leading-tight font-extrabold text-green-400 no-underline;
+
+  &::after {
+    @include home-arrow(0.8rem);
+  }
+
+  &:hover {
+    @apply underline;
+
+    &::after {
+      transform: rotate(45deg);
+    }
+  }
+}
+
+.home-source {
+  @apply mt-6 text-sm;
+}
+
+.home-gradient .home-source {
+  @apply text-grey-300;
+}
+
+// ---- hero ----
+.home-hero {
+  @apply relative isolate;
+
+  background: linear-gradient(205deg, var(--color-blue-900), #134a75 17rem, #0a6693 34rem);
+
+  &::before {
+    @apply pointer-events-none absolute inset-x-0 top-0 -z-10;
+
+    background: url("#{$contour}") right -11rem top -7rem / 58rem no-repeat;
+    content: "";
+    height: 44rem;
+    opacity: 0.14;
+
+    @media (max-width: 40rem) {
+      background-position: right -13rem top -5rem;
+      background-size: 34rem;
+    }
+  }
+
+  &__text {
+    @apply relative z-10 grid gap-5 pt-12 pb-10 lg:grid-cols-[1.4fr_1fr] lg:items-center lg:gap-14 lg:pt-16 lg:pb-3;
+  }
+
+  h1 {
+    @apply text-white;
+  }
+
+  &__lead {
+    @apply text-lg text-white lg:text-xl;
+
+    letter-spacing: 0;
+    max-width: 36rem;
+  }
+
+  .home-actions {
+    @apply mt-6;
+  }
+}
+
+// The street cut open. Everything on it is placed in shares of the picture, so it stays there at every width.
+.street {
+  --street-sand: #d6ad78;
+
+  &__view {
+    @apply relative;
+  }
+
+  picture {
+    @apply relative block;
+
+    // The bottom of the picture goes over into the sand below it.
+    &::after {
+      @apply pointer-events-none absolute inset-x-0 bottom-0;
+
+      background: linear-gradient(transparent, var(--street-sand));
+      content: "";
+      height: 14%;
+    }
+  }
+
+  img {
+    @apply block h-auto w-full;
+
+    mask-image: linear-gradient(transparent, #000 20%);
+  }
+
+  // Each label is placed on a point of the picture, in shares of it, so it stays there at every width.
+  &__labels {
+    @apply absolute inset-0 z-10;
+  }
+
+  &__label {
+    @apply absolute rounded-full border-2 border-blue-900 font-semibold whitespace-nowrap text-blue-900;
+
+    font-size: clamp(0.75rem, 0.55rem + 0.75vw, 1.125rem);
+    left: var(--x);
+    line-height: 1.2;
+    padding: 0.35em 0.85em;
+    top: var(--y);
+    translate: -50% 0;
+
+    // From the label to the thing it names.
+    &::before {
+      @apply absolute w-0.5 bg-white;
+
+      content: "";
+      height: var(--stem, 0);
+      left: var(--stem-x, 50%);
+    }
+
+    &--today {
+      background: #28cc8b;
+      border-color: #28cc8b;
+    }
+
+    &--map {
+      @apply bg-white;
+    }
+
+    &--next {
+      @apply border-dashed border-white bg-blue-900 text-white;
+    }
+
+    &--building {
+      --x: 16%;
+      --y: 73%;
+    }
+
+    &--bridge {
+      --stem: 2.6vw;
+      --x: 69%;
+      --y: 43%;
+
+      &::before {
+        top: 100%;
+      }
+    }
+
+    &--sewer {
+      --stem: 1.2vw;
+      --stem-x: 1.4em;
+      --x: calc(44.6% - 1.4em);
+      --y: 71%;
+
+      translate: 0 0;
+
+      &::before {
+        bottom: 100%;
+      }
+    }
+
+    &--quay {
+      --x: 86.7%;
+      --y: 78%;
+    }
+
+    @media (max-width: 39.99rem) {
+      padding: 0.3em 0.7em;
+
+      &--building {
+        --x: 34.5%;
+        --y: 81%;
+      }
+
+      &--bridge {
+        --stem: 6vw;
+        --x: 54%;
+        --y: 41%;
+      }
+
+      &--sewer {
+        --stem: 2.5vw;
+        --stem-x: 0.8em;
+        --x: calc(3.9% - 0.8em);
+        --y: 71.5%;
+      }
+
+      &--quay {
+        --x: 98%;
+        --y: 72%;
+
+        translate: -100% 0;
+      }
+    }
+  }
+
+  // "De richting": the same picture without most of its sky.
+  &--next {
+    .street__crop {
+      @apply relative overflow-hidden;
+
+      aspect-ratio: 2000 / 800;
+
+      @media (max-width: 39.99rem) {
+        aspect-ratio: 980 / 960;
+      }
+    }
+
+    .street__view {
+      @apply absolute inset-x-0 bottom-0;
+    }
+
+    img {
+      mask-image: linear-gradient(transparent 29%, #000 52%);
+
+      @media (max-width: 39.99rem) {
+        mask-image: linear-gradient(transparent 15%, #000 36%);
+      }
+    }
+  }
+
+  &__key {
+    @apply px-0 pt-2 text-blue-900 opacity-100;
+
+    background: var(--street-sand);
+    padding-bottom: calc(clamp(1.25rem, 4vw, 3.75rem) + 1.75rem);
+
+    ul {
+      @apply grid gap-x-10 gap-y-3 lg:grid-cols-[auto_auto_1fr];
+    }
+
+    li {
+      @apply flex items-start gap-3 leading-snug;
+    }
+
+    b {
+      @apply font-extrabold;
+    }
+  }
+
+  &__mark {
+    @apply mt-0.5 inline-block h-4 w-8 shrink-0 rounded-full border-2 border-blue-900;
+
+    &--today {
+      background: #28cc8b;
+    }
+
+    &--map {
+      @apply bg-white;
+    }
+
+    &--next {
+      @apply border-dashed;
+    }
+  }
+}
+
+.home-hero .street__view {
+  // The picture's sky runs up behind the text above it.
+  margin-top: -14vw;
+
+  @media (min-width: 40rem) {
+    margin-top: -7vw;
+  }
+
+  @media (min-width: 64rem) {
+    margin-top: -9vw;
+  }
+}
+
+// A small piece of the product, floating over a picture.
+.product-card {
+  @apply flex items-center gap-3 rounded-xl bg-white p-4 text-sm leading-snug text-grey-400 shadow-hero-img-overlay-1;
+
+  b {
+    @apply block font-sans text-lg font-extrabold text-blue-900;
+  }
+
+  span {
+    @apply block;
+  }
+
+  &__tick {
+    @apply h-7 w-7 shrink-0 self-start rounded-full;
+
+    background: #28cc8b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 10.500l2.700 2.700L14 7.500'/%3E%3C/svg%3E");
+  }
+}
+
+// ---- the story: one building, from its drawing to the decision ----
+.story {
+  @apply pt-20 pb-24 lg:pt-32 lg:pb-36;
+
+  h3 {
+    @apply text-white;
+  }
+
+  p {
+    @apply text-lg;
+  }
+
+  a.home-link,
+  p a {
+    @apply text-white;
+  }
+
+  &__grid,
+  &__maptext {
+    @apply lg:grid lg:grid-cols-[17rem_1fr] lg:gap-12 xl:grid-cols-[22rem_1fr] xl:gap-20;
+  }
+
+  // The building stays beside its story, and the viewfinder goes down its pile.
+  &__side h2 {
+    @apply mb-10 lg:mb-8;
+  }
+
+  &__picture {
+    @apply relative hidden overflow-hidden rounded-2xl lg:block;
+
+    height: min(33rem, 56vh);
+
+    // The picture goes down with the steps: the house, the pile heads, the toes in the sand.
+    img {
+      @apply h-full w-full object-cover transition-all duration-1000;
+
+      object-position: 50% var(--look, 4%);
+    }
+
+    picture {
+      @apply block h-full;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    &__side {
+      @apply sticky top-28 self-start;
+    }
+  }
+
+  &__finder {
+    @apply absolute w-32;
+
+    left: 60%;
+    top: 50%;
+    translate: -50% -50%;
+  }
+
+  // One pile runs through the steps.
+  &__steps {
+    counter-reset: step;
+
+    > li {
+      @apply relative grid gap-6 pb-14 pl-14 sm:pl-20 md:grid-cols-[1fr_1.1fr] md:items-center lg:pb-24 xl:gap-12;
+
+      counter-increment: step;
+
+      &::before {
+        @apply absolute top-0 left-0 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white font-sans text-lg font-extrabold text-blue-900 sm:h-12 sm:w-12;
+
+        content: counter(step);
+      }
+
+      &:last-child {
+        @apply lg:pb-16;
+      }
+
+      &::after {
+        @apply absolute top-4 -bottom-4 left-4 w-2 sm:left-5;
+
+        background: linear-gradient(90deg, #8d6238, #d9ac74 45%, #8d6238);
+        content: "";
+      }
+    }
+
+    p {
+      @apply mt-2;
+    }
+  }
+
+  &__map {
+    @apply relative;
+  }
+
+  &__maptext > div {
+    @apply relative mb-9 pl-14 sm:pl-20 lg:col-start-2 lg:mb-14;
+
+    &::before {
+      @apply absolute top-0 left-0 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white font-sans text-lg font-extrabold text-blue-900 sm:h-12 sm:w-12;
+
+      content: "4";
+    }
+
+    p {
+      @apply mt-2;
+    }
+  }
+
+  &__api {
+    @apply absolute z-10 rounded-2xl border border-white/20 bg-blue-900 p-4 font-mono text-[0.6875rem] leading-relaxed whitespace-pre text-white shadow-card-hover sm:p-5 sm:text-xs lg:p-7 lg:text-base;
+
+    b {
+      color: #28cc8b;
+    }
+
+    i {
+      @apply text-yellow-300 not-italic;
+    }
+  }
+}
+
+.exhibit {
+  @apply relative rounded-2xl shadow-card-hover;
+
+  // A picture in a card stands free of the card's edges, with round corners.
+  &--drawing {
+    @apply bg-white p-6 lg:p-8;
+
+    > svg {
+      @apply block aspect-[4/3] h-auto w-full rounded-xl bg-[#f3efe2];
+
+      overflow: hidden;
+    }
+
+    .product-card {
+      @apply absolute -bottom-5 -left-3 sm:-left-8;
+    }
+  }
+}
+
+// Four ground layers, the strongest evidence on top.
+.layers {
+  @apply overflow-hidden font-sans text-lg font-extrabold text-white;
+
+  li {
+    --edge: 1rem;
+
+    @apply px-6 pt-6 pb-8;
+
+    &:not(:first-child) {
+      margin-top: calc(var(--edge) * -1);
+      mask:
+        url("#{$edge}") top / 100% var(--edge) no-repeat,
+        linear-gradient(#000, #000) 0 calc(var(--edge) - 1px) / 100% 100% no-repeat;
+    }
+
+    &:nth-child(1) {
+      @apply pt-8 text-xl tracking-normal text-blue-900 lg:pt-10;
+
+      background: #28cc8b;
+    }
+
+    &:nth-child(2) {
+      background: #1787bd;
+    }
+
+    &:nth-child(3) {
+      background: #1c4a72;
+    }
+
+    &:nth-child(4) {
+      @apply bg-blue-900 pb-6;
+    }
+  }
+}
+
+.verdict {
+  @apply grid gap-4 bg-white p-6 text-grey-400 lg:p-8;
+
+  > span:last-child {
+    @apply flex items-baseline justify-between;
+  }
+
+  b {
+    @apply font-sans text-xl font-extrabold tracking-normal text-blue-900;
+  }
+
+  &__scale {
+    @apply flex items-center gap-1.5;
+
+    i {
+      @apply flex h-11 flex-1 items-center justify-center rounded-lg font-sans text-xl font-extrabold text-blue-900 not-italic opacity-35;
+    }
+
+    @each $c in A, B, C, D, E {
+      i:nth-child(#{index((A, B, C, D, E), $c)}) {
+        background: var(--svl-risk-#{$c});
+      }
+    }
+
+    i:nth-child(3) {
+      @apply h-20 flex-[1.7] text-5xl opacity-100 ring-4 ring-blue-900;
+    }
+  }
+}
+
+// The application's own screen, with the golden corners behind it.
+.home-frame {
+  @apply relative;
+
+  &::before,
+  &::after {
+    @apply absolute -z-10 rounded-lg bg-yellow-300;
+
+    aspect-ratio: 1;
+    content: "";
+    rotate: 45deg;
+    width: clamp(3.5rem, 8vw, 7.5rem);
+  }
+
+  &::before {
+    right: -1rem;
+    top: -1rem;
+  }
+
+  &::after {
+    bottom: 12%;
+    left: -1rem;
+  }
+
+  @media (min-width: 64rem) {
+    &::before {
+      right: -2.2rem;
+      top: -2.2rem;
+    }
+
+    &::after {
+      left: -2.6rem;
+    }
+  }
+
+  img {
+    @apply block h-auto w-full;
+  }
+
+  &__screen {
+    @apply overflow-hidden rounded-2xl border border-white/20 shadow-card-hover max-sm:hidden sm:block;
+  }
+
+  .story__api {
+    @apply -bottom-8 max-sm:left-1/2 max-sm:-translate-x-1/2 sm:right-3 sm:-bottom-10 lg:right-12;
+  }
+
+  // The wide screen is too small to read on a phone: the top of a phone's screen stands in for it.
+  @media (max-width: 39.99rem) {
+    @apply mx-auto;
+
+    width: 82%;
+  }
+}
+
+.home-phone {
+  @apply overflow-hidden border-blue-900 bg-blue-900 shadow-card-hover max-sm:block sm:hidden;
+
+  aspect-ratio: 390 / 560;
+  border-radius: 1.9rem;
+  border-width: 0.4rem;
+  outline: 1px solid rgba(255, 255, 255, 0.35);
+
+  img {
+    @apply rounded-3xl;
+  }
+}
+
+.story .home-source {
+  @apply mt-14 text-xs;
+}
+
+// ---- the decision, on the sand that carries the piles ----
+.decide {
+  @apply bg-yellow-300 pt-16 pb-20 text-blue-900 lg:pt-24 lg:pb-32;
+
+  h2 {
+    @apply mb-6 flex items-center gap-4 sm:gap-8 lg:mb-10;
+
+    &::before {
+      @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-900 text-lg tracking-normal text-white sm:h-12 sm:w-12;
+
+      content: "5";
+    }
+  }
+
+  li {
+    @apply relative grid grid-cols-[1fr_auto] items-center gap-x-5 border-t-2 border-blue-900/20 py-4 lg:grid-cols-[22rem_1fr_auto] lg:py-5;
+  }
+
+  b {
+    @apply font-sans text-xl leading-tight font-extrabold tracking-normal;
+
+    @media (min-width: 64rem) {
+      font-size: 1.75rem;
+    }
+  }
+
+  p {
+    @apply leading-snug tracking-normal max-lg:col-start-1 lg:text-xl;
+  }
+
+  // The whole row is the link's target; its words are for who cannot see the row.
+  a.home-link {
+    @apply text-blue-900 max-lg:col-start-2 max-lg:row-span-2 max-lg:row-start-1;
+
+    @media (max-width: 63.99rem) {
+      font-size: 0;
+    }
+
+    &::before {
+      @apply absolute inset-0;
+
+      content: "";
+    }
+  }
+}
+
+// ---- the figures ----
+.numbers {
+  @apply bg-white pt-20 pb-20 lg:pt-28 lg:pb-32;
+
+  .wrapper {
+    @apply grid gap-x-16 gap-y-8 lg:grid-cols-[1.5fr_1fr] lg:items-end;
+  }
+
+  h2 {
+    @apply text-2xl lg:text-4xl;
+
+    b {
+      @apply block whitespace-nowrap;
+
+      font-size: clamp(3.75rem, 15vw, 11rem);
+      letter-spacing: -0.045em;
+      line-height: 0.95;
+      margin-bottom: 0.12em;
+      margin-left: -0.03em;
+    }
+  }
+
+  dl {
+    @apply grid grid-cols-2 gap-5 lg:grid-cols-1;
+  }
+
+  dl div {
+    @apply flex flex-col-reverse justify-end border-t-4 border-blue-300 pt-3;
+  }
+
+  dt {
+    @apply leading-snug font-normal;
+  }
+
+  dd {
+    @apply ml-0 font-sans text-2xl font-extrabold tracking-normal whitespace-nowrap text-blue-900 max-lg:text-xl lg:text-3xl;
+  }
+}
+
+// ---- the direction ----
+.next {
+  @apply pt-20 lg:pt-28;
+
+  // The surface goes to the colour of the picture's sky.
+  background: linear-gradient(200deg, var(--color-blue-900), #14507d 45%, #1f86ba);
+
+  &__text {
+    @apply relative z-10 grid gap-x-12 gap-y-4 lg:grid-cols-2 lg:items-end;
+
+    p {
+      @apply text-lg;
+    }
+  }
+
+  .street__crop {
+    margin-top: -1rem;
+  }
+}
+
+// ---- who works with it ----
+.parties {
+  @apply bg-grey-100 pt-20 pb-20 lg:pt-28 lg:pb-32;
+
+  h2 {
+    @apply mb-8 lg:mb-12;
+  }
+
+  &__via {
+    @apply grid gap-6 lg:grid-cols-[1fr_1.6fr] lg:gap-x-14;
+
+    p {
+      @apply mt-2;
+    }
+
+    ul {
+      @apply grid grid-cols-6 gap-2.5 lg:gap-4;
+    }
+
+    li {
+      @apply col-span-2 flex h-20 items-center justify-center rounded-xl border border-grey-200 bg-white p-3 lg:h-28 lg:p-5;
+
+      &:nth-child(n + 4) {
+        @apply col-span-3;
+      }
+    }
+
+    img {
+      @apply max-h-full max-w-full object-contain;
+    }
+  }
+
+  &__only.parties__only {
+    @apply mt-0 text-sm lg:col-start-2;
+  }
+
+  &__head {
+    @apply mb-5 flex items-center justify-between px-[var(--pad)];
+
+    h3 {
+      @apply text-white;
+    }
+  }
+
+  &__with {
+    @apply mt-10 grid gap-x-14 gap-y-4 lg:grid-cols-[auto_1fr] lg:items-center;
+
+    ul {
+      @apply grid grid-cols-3 gap-4 lg:gap-10;
+    }
+
+    li {
+      @apply flex flex-col gap-2 text-sm leading-snug lg:flex-row lg:items-center lg:gap-4;
+    }
+
+    a {
+      @apply h-14 shrink-0 lg:h-16;
+    }
+
+    img {
+      @apply h-full w-auto max-w-full object-contain object-left lg:max-w-36;
+    }
+  }
+}
+
+// The round green arrow.
+@mixin home-round {
+  @apply flex h-11 w-11 shrink-0 rounded-full bg-green-300;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 22h16M23.500 15.500L30 22l-6.500 6.500'/%3E%3C/svg%3E");
+}
+
+.home a.home-link--round::after {
+  @include home-round;
+
+  mask: none;
+  rotate: -45deg;
+}
+
+.home a.home-link--round:hover::after,
+.decide li:hover .home-link--round::after {
+  transform: rotate(45deg);
+}
+
+.home-round {
+  @include home-round;
+
+  @apply transition hover:bg-green-400;
+
+  &:not(.home-round--next) {
+    rotate: 180deg;
+  }
+}
+
+.home-panel {
+  @apply mt-10 overflow-hidden rounded-3xl py-8 lg:mt-14 lg:py-10;
+
+  --pad: clamp(1.25rem, 4vw, 3rem);
+
+  margin-inline: auto;
+  width: min(100% - 1.5rem, 76rem);
+
+  &__arrows {
+    @apply flex gap-3;
+  }
+}
+
+.home-logos {
+  @apply overflow-x-auto px-[var(--pad)] pb-3;
+
+  scrollbar-color: rgba(255, 255, 255, 0.45) transparent;
+  scrollbar-width: thin;
+
+  ul {
+    @apply grid w-max grid-flow-col grid-rows-2 gap-2.5 lg:gap-3;
+  }
+
+  li {
+    @apply flex h-18 w-32 items-center justify-center rounded-lg bg-white p-3 lg:h-24 lg:w-44 lg:p-5;
+  }
+
+  img {
+    @apply max-h-full max-w-full object-contain grayscale transition duration-200 hover:grayscale-0;
+  }
+}
+
+// ---- the one action, running on into the footer ----
+.close {
+  @apply pt-24 pb-20 lg:pt-40 lg:pb-32;
+
+  h2 {
+    @apply max-w-4xl;
+
+    font-size: clamp(2.5rem, 1.6rem + 3.4vw, 4.75rem);
+    line-height: 1.02;
+  }
+
+  p {
+    @apply mt-5 text-lg lg:text-xl;
+  }
+
+  .home-actions {
+    @apply mt-8 gap-6;
+  }
+
+  p a,
+  &__mail {
+    @apply text-white;
+  }
+
+  .close__more {
+    @apply mt-14 border-t border-white/25 pt-6 text-base;
+  }
+}
+
+// ---- movement: small, and off on request ----
+@media (prefers-reduced-motion: no-preference) {
+  .home-logos {
+    scroll-behavior: smooth;
+  }
+
+  @supports (animation-timeline: view()) {
+    .exhibit,
+    .numbers dl div {
+      animation: home-settle linear backwards;
+      animation-range: entry 0% entry 85%;
+      animation-timeline: view();
+    }
+
+    .home-frame::before,
+    .home-frame::after {
+      animation: home-turn linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story__finder {
+    transition: none;
+  }
+}
+
+@keyframes home-settle {
+  from {
+    translate: 0 2.5rem;
+  }
+}
+
+@keyframes home-turn {
+  from {
+    rotate: 25deg;
+  }
+
+  to {
+    rotate: 65deg;
+  }
+}

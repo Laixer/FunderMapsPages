@@ -45,7 +45,6 @@
     "@alpinejs/collapse": "^3.17.6",
     "@alpinejs/focus": "^3.17.6",
     "@alpinejs/ui": "^3.17.6",
-    "@glidejs/glide": "^3.7.1",
     "alpinejs": "^3.17.6"
   }
 }
