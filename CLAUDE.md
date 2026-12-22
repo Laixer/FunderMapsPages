@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Static marketing site for FunderMaps (Dutch foundation-risk / asset-management product). A multi-page Parcel build of plain HTML pages enhanced with AlpineJS, Tailwind v4, SCSS, and Glide.js carousels.
+Static marketing site for FunderMaps (Dutch foundation-risk / asset-management product). A multi-page Parcel build of plain HTML pages enhanced with AlpineJS, Tailwind v4, and SCSS.
 
 ## Commands
 
@@ -29,15 +29,15 @@ Parcel 2 drives everything. Three transformer/plugin layers matter:
    - `posthtml-include` resolves `<include src="...">` tags from `./src/` (used to share fragments across pages).
    - `posthtml-inline-svg` inlines SVGs from `./src/resources/svg/` referenced via `<include>`. SVGO runs but `cleanupIDs` is disabled so referenced gradient/clip IDs survive.
 2. **SCSS → PostCSS → Tailwind v4** — `src/resources/styles/app.scss` is compiled by `@parcel/transformer-sass` first, then PostCSS (`.postcssrc.json`) runs `postcss-import` followed by `@tailwindcss/postcss`.
-3. **Tailwind v4 CSS-first config** — there is no `tailwind.config.js`. The theme lives in a `@theme {}` block at the top of `app.scss` (custom palette, `Greycliff CF` sans, clamp-based `--text-{size}` ramp with paired `--text-*--line-height` / `--text-*--letter-spacing`, and a set of named `--shadow-*` tokens). Tailwind v4's automatic source detection picks up classes from HTML and JS — no `content` array, no `safelist`. **Dynamically composed class names (string-built `bg-{color}-{shade}` etc.) won't survive purge unless they appear as literal substrings somewhere Tailwind scans.** Use `@source inline("...")` in CSS to safelist if needed.
+3. **Tailwind v4 CSS-first config** — there is no `tailwind.config.js`. The theme lives in a `@theme {}` block in `styles/_theme.scss` (custom palette, `Greycliff CF` sans, clamp-based `--text-{size}` ramp with paired `--text-*--line-height` / `--text-*--letter-spacing`, and a set of named `--shadow-*` tokens). Tailwind v4's automatic source detection picks up classes from HTML and JS — no `content` array, no `safelist`. **Dynamically composed class names (string-built `bg-{color}-{shade}` etc.) won't survive purge unless they appear as literal substrings somewhere Tailwind scans.** Use `@source inline("...")` in CSS to safelist if needed.
 
 ### SCSS / Tailwind interop notes
 - `app.scss` uses `@import url("tailwindcss")` (the `url(...)` form forces Sass to pass it through to PostCSS rather than try to resolve as a Sass partial).
 - `@apply` works inside SCSS partials. The legacy v3 helpers `theme(spacing.X)` and `@screen md` are removed in v4 — use literal values (`0.75rem`) and plain `@media (min-width: 48rem)` instead. The codebase has been migrated.
-- Stylelint enforces sass-guidelines + a BEM class pattern; `theme`/`source`/`utility`/`variant`/`reference` are added to the `scss/at-rule-no-unknown` allow-list. Note: there are pre-existing `selector-no-qualifying-type` and BEM-pattern errors in `_menu.scss` / `_quote.scss` / `_section.scss` that the old `parcel-validator-stylelint` (peer-pinned to Stylelint 6, effectively broken) never surfaced. They aren't blocking; clean up when touching those files.
+- Stylelint enforces sass-guidelines + a BEM class pattern; `theme`/`source`/`utility`/`variant`/`reference` are added to the `scss/at-rule-no-unknown` allow-list. Note: there are pre-existing `selector-no-qualifying-type` and BEM-pattern errors in `_menu.scss` / `_section.scss` that the old `parcel-validator-stylelint` (peer-pinned to Stylelint 6, effectively broken) never surfaced. They aren't blocking; clean up when touching those files.
 
 ### Frontend runtime
-Single JS entry `src/resources/scripts/app.js` boots Alpine with the `ui`, `collapse`, and `focus` plugins, then registers four `Alpine.data` components from `scripts/components/`: `mobileMenu`, `references_carousel`, `quotes_carousel`, `articles_carousel`. Carousels wrap Glide.js. New interactive widgets should follow the same pattern: a file under `scripts/components/` exporting a function, registered in `app.js` via `Alpine.data(...)`, then referenced in HTML with `x-data="..."`.
+Single JS entry `src/resources/scripts/app.js` boots Alpine with the `ui`, `collapse`, and `focus` plugins, then registers the `Alpine.data` component `mobileMenu` from `scripts/components/`. New interactive widgets should follow the same pattern: a file under `scripts/components/` exporting a function, registered in `app.js` via `Alpine.data(...)`, then referenced in HTML with `x-data="..."`.
 
 ### Pages
 Each top-level file in `src/` is a standalone HTML page. There is no router — navigation between pages is plain `<a href="page.html">`. Shared chunks (header, footer, partials) are pulled in via `<include src="...">` PostHTML tags rather than a templating engine, so identical markup is often duplicated when an include hasn't been factored out.
@@ -55,6 +55,19 @@ Flat config in `eslint.config.js`: `@eslint/js` recommended + `eslint-config-pre
 - **Quotes**: ESLint warns on single-quote JS; Stylelint requires double-quote SCSS.
 - **Class naming in SCSS**: BEM (`block__element_modifier_value`). Tailwind utility classes in HTML are unconstrained.
 - **Language**: page copy is Dutch; code identifiers and comments are English.
+
+## Home page (`index.html`)
+Styles in `components/_home.scss`: the house style (blue to navy with contour lines, Greycliff headings, Figtree text, viewfinder,
+golden corners); sections meet in a soft edge (`home-edge`), like ground layers. One building runs through the page: the story follows
+it in five steps, and the hero's picture returns at "De richting". The labels there are placed in shares of the picture, for two crops:
+wide, and `straat-smal` below 40rem. They carry a meaning: green = today per building, white = on the map today, dashed = the direction,
+not available yet. Keep what works today and the direction apart. The picture is an illustration, not a real street; the map screens are
+real, from the public map as a guest sees it. A picture in a card stands free of the card's edges, with round corners.
+**Speed:** the page has a stylesheet of its own, `styles/home.scss`, which the build puts inside the page (other pages use `app.scss`, which
+does not hold the home styles). The hero's picture is preloaded: keep the phone crop under 35 KB, and the preload and the `<source>` the
+same. The fonts are asked for in the body, since a preload in the head holds up the first paint. The script starts after `load`, from a
+`<template>`. The shapes of the first screen are data URLs in `components/_shapes.scss`.
+`data-illustration` keeps made-up examples out of llms-full.txt.
 
 ## Stand van het Land (`stand-van-het-land.html`)
 

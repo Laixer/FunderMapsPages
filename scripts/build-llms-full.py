@@ -41,7 +41,7 @@ LIVE_FIGURES = "De actuele cijfers staan op de pagina Stand van het land: https:
 
 
 class Cuts(HTMLParser):
-    """Finds what is not text a visitor reads: elements with the `hidden` attribute, and the blocks that
+    """Finds what is not text a visitor reads: elements with the `hidden` or `data-illustration` attribute, and the blocks that
     show a figure the browser fills in (`data-svl`, other than the scope name, and `data-svl-chart`)."""
 
     def __init__(self, src):
@@ -63,7 +63,7 @@ class Cuts(HTMLParser):
         if tag in VOID:
             return
         block = tag == "p" or "svl-figure" in (a.get("class") or "").split()
-        self.stack.append({"tag": tag, "start": self.here(), "hidden": "hidden" in a, "live": "data-svl-chart" in a, "block": block})
+        self.stack.append({"tag": tag, "start": self.here(), "hidden": "hidden" in a or "data-illustration" in a, "live": "data-svl-chart" in a, "block": block})
 
     def handle_endtag(self, tag):
         if not any(e["tag"] == tag for e in self.stack):

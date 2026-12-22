@@ -8,131 +8,110 @@
 
 URL: https://fundermaps.com/
 
-Nationale Database Funderingen
+## Weten waar Nederland op staat
 
-## Eén landelijke database, opgebouwd met de hele keten
-
-Funderingstypen, herstel, pandzakking en funderingsrisico voor alle 11 miljoen panden in Nederland. Onderbouwd met funderingsonderzoek en archiefstukken, samen met gemeenten, woningcorporaties en onderzoeksbureaus.
+FunderMaps brengt de fundering onder elk pand in beeld en groeit uit tot één beeld van de hele gebouwde omgeving: ook de kades, bruggen, riolen en de grond eromheen.
 
 Plan een demo
 
+Bekijk de rondleiding
+
+### Eén pand, van tekening tot besluit
+
+#### De oude tekening telt weer mee
+
+AI leest het archiefstuk en wijst aan waar het staat. Een mens controleert elk gegeven.
+
+Zo leggen we archief vast
+
+#### Wat is gezien, gaat voor
+
+Onderzoek ter plaatse weegt het zwaarst. Uitgevoerd herstel gaat altijd voor.
+
+Nationaal Herstel Register
+
+- Onderzoek ter plaatse
+
+- Archiefstukken
+
+- Afleiding uit onderzochte panden
+
+- Schatting
+
+#### U krijgt een klasse, en hoe zeker die is
+
+Van A tot en met E, uit onder meer het funderingstype, het grondwater en de gemeten pandzakking.
+
+Hoe het model werkt
+
+#### U ziet het pand in zijn straat
+
+Op de kaart, met de lagen die u nodig hebt. Of via de API, in uw eigen systeem.
+
+Kaartbeeld: OpenFreeMap, © OpenMapTiles, © OpenStreetMap; 3D Basisvoorziening (Kadaster, CC BY 4.0); BGT.
+
+### En dan besluit u
+
+- Gemeente Wat geven we mee bij rioolvervanging en peilbeheer?
+Voor gemeenten
+
+- Woningcorporatie Welk complex eerst, en wat kan wachten?
+Voor corporaties
+
+- Bank Welk risico zit er in dit onderpand, en in de portefeuille?
+Koppelen via de API
+
+- Taxateur en makelaar Welke klasse hoort in het rapport?
+Aankoop, verkoop en taxatie
+
+- Ingenieursbureau Wat is al bekend, voordat de grond opengaat?
+De informatiestandaard
+
+### 11 miljoen panden met funderingstype en funderingsrisico
+
+waarden uit onderzoek en archief ruim 1,4 miljoen
+
+herstelde panden 30.122
+
 Stand van het land
 
-### Gebouwd op onderzoek, niet op aannames
+### De richting: van het pand naar de hele straat
 
-FunderMaps is meer dan een kaart. Het is de Nationale Database Funderingen: funderingstypen uit onderzoek, herstelhistorie, pandzakking uit satellietmetingen en een risicoanalyse voor elk pand.
+Een pand deelt zijn grond en grondwater met de kade, de brug en het riool ernaast. Daarom groeit FunderMaps naar één beeld, boven en onder de grond.
 
-Panden
-11 miljoen
-elk pand in Nederland, met funderingstype en funderingsrisico
+- Fundering en risico
 
-Vastgelegde waarden
-ruim 1,3 miljoen
-over funderingstypen, kwaliteit, schade en herstel, uit onderzoek en archief
+- Kades en bruggen
 
-Herstelde panden
-30.122
-in het Nationaal Herstel Register
+- Riolering
 
-#### Archiefverwerking
+- Wat eronder zit
 
-Een invoerteam ontsluit historische archiefstukken: bouwtekeningen, bestekken en funderingsonderzoeken. Zo gaan eerder vastgestelde feiten niet verloren.
+- Vandaag, per pand
 
-#### Onderzoek in het veld
+- Vandaag, op de kaart: waar ze liggen
 
-Resultaten van funderingsonderzoek en Verkennend Funderingsonderzoek stromen terug naar de database.
+- De richting: hier werken we naartoe, nog niet te gebruiken
 
-#### Terugmelding door de keten
+### Wie met FunderMaps werkt
 
-Makelaars, taxateurs, gemeenten en eigenaren melden onderzoek, herstel en correcties via melden.fundermaps.com. Elke melding wordt beoordeeld.
+#### Levering via deskundigen
 
-Niet elk pand is onderzocht. FunderMaps combineert onderzoeksgegevens met afgeleide gegevens en modeluitkomsten, en toont bij elk gegeven hoe het is vastgesteld. De actuele cijfers staan op de Stand van het land; hoe het risico wordt bepaald op Hoe het model werkt.
+Een funderingsrisico vraagt uitleg. Daarom leveren wij via partijen die de uitkomst in context plaatsen.
 
-Cijfers
+- NWWI
 
-### Stand van het land
+- NRVT
 
-De funderingen van Nederland in cijfers: funderingstypen, risicoklassen per bouwperiode, herstelkosten en terugmeldingen. Rechtstreeks uit de Nationale Database Funderingen.
+- VastgoedNED
 
-Bekijk de cijfers
+- NVM
 
-Melden
+- Calcasa
 
-### Weet u meer over een fundering?
+Geen andere partijen of producten gebruiken de data van FunderMaps, ongeacht wat er wordt beweerd.
 
-Heeft u een funderingsonderzoek, een archiefstuk of een bewijs van herstel? Meld het. Elke melding wordt beoordeeld, en waar het risico verandert, rekent FunderMaps het pand opnieuw door. U krijgt bericht over de uitkomst.
-
-Doe een melding
-
-### Wat FunderMaps levert
-
-Van de landelijke kaart tot een koppeling met uw eigen systemen: één databron, voor de hele keten. Bij elk onderdeel vindt u de uitleg in de kennisbank.
-
-#### Kaart en kaartlagen
-
-Zoek op adres en zie per pand het funderingstype, de vier funderingsrisico's, de risicoklasse, onderzoekshistorie en herstel. Risicoprofielen per wijk, buurt of pand, voor beleid, onderzoek en taxatie.
-
-#### Risicoanalyse
-
-Het model bepaalt het funderingstype uit vergelijkbare onderzochte panden en berekent vier funderingsrisico's met de risicoklassen van het KCAF. Wat ter plaatse is vastgesteld, gaat altijd voor.
-
-Kennisbank: Hoe het model werkt
-
-#### Pandzakking
-
-Hoe snel een pand zelf zakt, gemeten met satellietmetingen (InSAR). Een verhoogde zakkingssnelheid weegt mee als signaal in de funderingsrisico's.
-
-Kennisbank: Pandzakking in het model
-
-#### Nationaal Herstel Register
-
-Hét register van uitgevoerd funderingsherstel. Een geregistreerd herstel gaat boven de modelschatting en is zichtbaar voor taxatie en transactie.
-
-Kennisbank: Nationaal Herstel Register
-
-#### Archiefverwerking met AI
-
-Een AI-leeslaag stelt velden voor uit archiefdocumenten, met citaat en paginaverwijzing. Elk voorstel wordt door een mens gecontroleerd; er wordt niets automatisch overgenomen.
-
-Kennisbank: Archiefstuk in de standaard
-
-#### API
-
-Funderingsdata rechtstreeks in uw eigen systemen, met het BAG-pand als sleutel: van één risicoklasse met betrouwbaarheid tot pandgegevens, funderingsrisico's, herstelkostenindicatie en buurtcijfers.
-
-Meer over de API
-
-### Voor de hele keten
-
-Publieke en private partijen gebruiken FunderMaps, elk vanuit een eigen vraag. Samen versterken zij de database en de kwaliteit van besluiten.
-
-#### Gemeenten
-
-Gebiedsgerichte aanpak, beleid en monitoring van risicogebieden.
-
-#### Woningcorporaties
-
-Assetmanagement en onderhoudsopgaven op portefeuilleniveau.
-
-#### Onderzoeksbureaus
-
-Een betere uitgangspositie voor funderingsonderzoek: archief- en omgevingsdata in één klik.
-
-#### Makelaars en taxateurs
-
-Funderingsrisico in het taxatierapport, met de risicoklassen van het KCAF. Hun controlerende rol versterkt de database.
-
-#### Financiers
-
-Risicobeoordeling op pand- en portefeuilleniveau, en ESG-rapportage.
-
-#### Onderzoek en overheid
-
-Onder meer de AFM en ministeries gebruiken de database voor landelijk onderzoek naar funderingsproblematiek.
-
-### Referenties
-
-Deze organisaties werken met de gegevens van FunderMaps:
+#### Referenties
 
 - Aalsmeer
 
@@ -218,79 +197,23 @@ Deze organisaties werken met de gegevens van FunderMaps:
 
 - Zwijndrecht
 
-### Partners
+#### Partners
 
-Kenniscentrum Aanpak Funderingsproblematiek. FunderMaps volgt de KCAF-richtlijn en de risicoklassen A tot en met E, en sluit aan op de ambitie van het KCAF: eigenaren en kopers helpen funderingsproblemen te signaleren en aan te pakken.
+- Richtlijn en risicoklassen
 
-Meer info
+- Zakking per satelliet
 
-Bodem- en pandzakking uit InSAR-satellietmetingen. Verwerkt in FunderMaps voor onderbouwde risicoprofielen.
+- Zakking per satelliet
 
-Meer info
+### Zien wat er onder uw gebied of portefeuille zit?
 
-Satellietgegevens over de zakking van bodem en panden: een aanvulling op de actuele staat en een belangrijk onderdeel van de risicobeoordeling.
+We lopen samen door de kaart, aan de hand van uw eigen vraag.
 
-Meer info
+Plan een demo
 
-### Levering via deskundigen
+info@fundermaps.com
 
-Funderingsproblematiek gaat over hoge kosten en ingrijpende beslissingen. Daarom levert FunderMaps zijn data via deskundigen, die de uitkomst in context kunnen plaatsen: bouwkundigen, makelaars, taxateurs en andere vastgoedprofessionals. Dit zijn de partijen via wie wij leveren:
-
-- NWWI
-
-- NRVT
-
-- VastgoedNED
-
-- NVM
-
-- Calcasa
-
-Geen andere partijen of producten gebruiken de data van FunderMaps, ongeacht wat er wordt beweerd.
-
-Dankzij FunderMaps kregen we snel inzicht in risicogebieden. Hierdoor konden we tijdig ingrijpen en erger voorkomen. De kaartlagen en analyses zijn van hoge kwaliteit en makkelijk bruikbaar in ons interne systeem.
-
-Gemeente
-Beleidsmedewerker Openbare Ruimte
-
-Met de informatie van FunderMaps konden we gerichter communiceren met bewoners over funderingsrisico’s. Dat gaf vertrouwen en hielp ons bij het prioriteren van onderhoud.
-
-Woningcorporatie
-Projectleider Vastgoedbeheer
-
-Door de kaarten en modellen van FunderMaps weten wij precies waar de risico’s liggen. Dat maakt onze inspecties sneller én effectiever.
-
-Ingenieursbureau
-Adviseur Geotechniek
-
-Als taxateur zie ik direct of er sprake is van funderingsrisico’s. Dat scheelt enorm veel tijd en geeft duidelijkheid naar mijn opdrachtgevers.
-
-Taxatiebureau
-Taxateur
-
-Dankzij de data van FunderMaps kunnen we hypotheekaanvragen sneller en beter beoordelen. Funderingsrisico's zijn direct inzichtelijk.
-
-Bank
-Hypotheekadviseur
-
-Voor onze funderingsaanpak gebruiken we de kaarten van FunderMaps als basis. Ze zijn nauwkeurig, up-to-date en sluiten goed aan op onze eigen registraties.
-
-Gemeente
-Coördinator Gebiedsbeheer
-
-### Open over wat we doen
-
-Stand van het land
-
-Hoe het model werkt
-
-Informatiestandaard
-
-Begrippen en standaarden
-
-Nationaal Herstel Register
-
-Melding doen
+Weet u zelf meer over een fundering? Doe een melding. Meer lezen? Kijk in de kennisbank.
 
 ---
 

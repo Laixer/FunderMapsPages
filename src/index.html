@@ -1,578 +1,295 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="nl" class="scroll-smooth">
 
 <head>
-  <include src="./_partials/meta.html" locals='{"title":"FunderMaps — De Nationale Database Funderingen","description":"FunderMaps is de Nationale Database Funderingen: funderingstypen, herstel, pandzakking en funderingsrisico voor elk pand in Nederland. Voor gemeenten, corporaties, taxateurs, financiers en onderzoeksbureaus.","slug":"","ogType":"website"}'></include>
+  <include src="./_partials/meta.html" locals='{"title":"FunderMaps — De Nationale Database Funderingen","description":"Weten waar Nederland op staat. FunderMaps is de Nationale Database Funderingen: funderingstype, herstel, pandzakking en funderingsrisico voor elk pand. Voor gemeenten, corporaties, banken, taxateurs en ingenieurs.","slug":"","ogType":"website"}'></include>
+  <!-- The first screen in as few steps as possible: the picture is asked for at once and the styles are in the page itself.
+       Nothing here may hold up the first paint, so the fonts are asked for in the body (a browser waits for them in the head). -->
+  <link rel="preload" as="image" fetchpriority="high" type="image/avif" media="(max-width: 39.99rem)" imagesrcset="./resources/images/home/straat-smal-480.avif 480w, ./resources/images/home/straat-smal-720.avif 720w" imagesizes="100vw">
+  <link rel="preload" as="image" fetchpriority="high" type="image/avif" media="(min-width: 40rem)" imagesrcset="./resources/images/home/straat-960.avif 960w, ./resources/images/home/straat-1440.avif 1440w, ./resources/images/home/straat-1920.avif 1920w, ./resources/images/home/straat-2560.avif 2560w" imagesizes="100vw">
+  <style type="text/scss">@import "./resources/styles/home";</style>
 </head>
 
 <body>
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="./resources/fonts/greycliffcf-extrabold.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="./resources/fonts/figtree/figtree-latin.woff2">
   <include src="./_partials/header.html" locals='{"active":"intro"}'></include>
 
-  <main class="relative overflow-hidden">
-    <section id="hero" class="section section--feature-blue | relative overflow-hidden py-16 lg:py-24">
-      <div class="absolute -top-11 right-[-625px] w-[863px] opacity-20 pointer-events-none lg:w-[1233px] lg:-top-16 lg:right-[-565px]">
-        <include src="./resources/svg/hero-bg.svg"></include>
+  <main class="home">
+    <section id="hero" class="home-hero">
+      <div class="home-hero__text wrapper">
+        <div>
+          <h1>Weten waar Nederland op staat</h1>
+        </div>
+        <div>
+          <p class="home-hero__lead">FunderMaps brengt de fundering onder elk pand in beeld en groeit uit tot één beeld van de hele gebouwde omgeving: ook de kades, bruggen, riolen en de grond eromheen.</p>
+          <div class="home-actions">
+            <a class="button button-primary" href="mailto:info@fundermaps.com?subject=Demo%20FunderMaps">
+              Plan een demo
+              <span class="button-arrow"><include src="./resources/svg/arrow-right-icon.svg"></include></span>
+            </a>
+            <a class="button home-button-outline" href="demo.html">Bekijk de rondleiding</a>
+          </div>
+        </div>
       </div>
-      <div class="wrapper relative z-10 lg:grid lg:grid-cols-12">
-      <div class="lg:flex lg:flex-col lg:justify-center lg:col-span-5">
-        <span class="inline-flex items-center gap-2 self-start mb-4 px-3 py-1 rounded-full bg-white/10 text-white font-extrabold text-xs uppercase tracking-widest lg:mb-5">
-          <span class="w-1.5 h-1.5 rounded-full bg-yellow-300"></span>
-          Nationale Database Funderingen
-        </span>
+      <figure class="street">
+        <div class="street__view">
+          <picture>
+            <source media="(max-width: 39.99rem)" type="image/avif" srcset="./resources/images/home/straat-smal-480.avif 480w, ./resources/images/home/straat-smal-720.avif 720w" sizes="100vw" width="800" height="918">
+            <source media="(max-width: 39.99rem)" type="image/webp" srcset="./resources/images/home/straat-smal-800.webp 800w" sizes="100vw" width="800" height="918">
+            <source type="image/avif" srcset="./resources/images/home/straat-960.avif 960w, ./resources/images/home/straat-1440.avif 1440w, ./resources/images/home/straat-1920.avif 1920w, ./resources/images/home/straat-2560.avif 2560w" sizes="100vw" width="1920" height="1080">
+            <img src="./resources/images/home/straat-1440.webp" srcset="./resources/images/home/straat-1440.webp 1440w, ./resources/images/home/straat-1920.webp 1920w" sizes="100vw" width="1920" height="1080" fetchpriority="high" alt="Illustratie: doorsnede van een oude straat aan een gracht, grachtenpanden op houten palen die tot in het zand reiken, een rioolbuis onder de straat, een brug, en een kademuur die ook op palen staat">
+          </picture>
+        </div>
+      </figure>
+    </section>
 
-        <h1 class="mb-3 lg:mb-5 text-white">Eén landelijke database, opgebouwd met de hele keten</h1>
-
-        <p class="mb-6 lg:mb-7 text-lg text-grey-300">Funderingstypen, herstel, pandzakking en funderingsrisico voor alle 11&nbsp;miljoen panden in Nederland. Onderbouwd met funderingsonderzoek en archiefstukken, samen met gemeenten, woningcorporaties en onderzoeksbureaus.</p>
-
-        <div class="flex flex-wrap gap-3">
-          <a href="mailto:info@fundermaps.com?subject=Demo%20FunderMaps" class="button button-primary">
-            Plan een demo
-            <div class="button-arrow">
-              <include src="./resources/svg/arrow-right-icon.svg"></include>
+    <!-- Back-compat: legacy anchors -->
+    <span id="preview"></span>
+    <span id="demo"></span>
+    <section id="services" class="story home-gradient home-edge">
+      <div class="wrapper story__grid">
+        <div class="story__side">
+          <h2>Eén pand, van tekening tot besluit</h2>
+          <div class="story__picture">
+            <picture>
+              <source type="image/avif" srcset="./resources/images/home/voorbeeldpand-400.avif">
+              <img src="./resources/images/home/voorbeeldpand-400.webp" width="400" height="1150" loading="lazy" alt="Het voorbeeldpand: een smal huis aan de gracht op vier houten palen, die door veen en klei tot in het zand reiken">
+            </picture>
+            <span class="story__finder" aria-hidden="true"><include src="./resources/svg/home/viewfinder.svg"></include></span>
+          </div>
+        </div>
+        <ol class="story__steps">
+          <li data-look="4%">
+            <div>
+              <h3>De oude tekening telt weer mee</h3>
+              <p>AI leest het archiefstuk en wijst aan waar het staat. Een mens controleert elk gegeven.</p>
+              <a class="home-link" href="informatiestandaard.html#archief">Zo leggen we archief vast</a>
             </div>
-          </a>
-          <a href="stand-van-het-land.html" class="button border-2 border-white/40 text-white hover:bg-white/10 hover:border-white">Stand van het land</a>
-        </div>
+            <div class="exhibit exhibit--drawing" aria-hidden="true" data-illustration>
+              <include src="./resources/svg/home/bouwtekening.svg"></include>
+              <div class="product-card">
+                <span class="product-card__tick"></span>
+                <div><span>‘houten palen’, blad 2</span><b>Houten paal</b><span>Gecontroleerd</span></div>
+              </div>
+            </div>
+          </li>
+          <li data-look="62%">
+            <div>
+              <h3>Wat is gezien, gaat voor</h3>
+              <p>Onderzoek ter plaatse weegt het zwaarst. Uitgevoerd herstel gaat altijd voor.</p>
+              <a class="home-link" href="nationaal-herstelregister.html">Nationaal Herstel Register</a>
+            </div>
+            <ol class="exhibit layers" aria-label="Volgorde van bewijs, het sterkste eerst">
+              <li>Onderzoek ter plaatse</li>
+              <li>Archiefstukken</li>
+              <li>Afleiding uit onderzochte panden</li>
+              <li>Schatting</li>
+            </ol>
+          </li>
+          <li data-look="100%">
+            <div>
+              <h3>U krijgt een klasse, en hoe zeker die is</h3>
+              <p>Van A tot en met E, uit onder meer het funderingstype, het grondwater en de gemeten pandzakking.</p>
+              <a class="home-link" href="hoe-het-model-werkt.html">Hoe het model werkt</a>
+            </div>
+            <div class="exhibit verdict" aria-hidden="true" data-illustration>
+              <span>Voorbeeldpand</span>
+              <span class="verdict__scale"><i>A</i><i>B</i><i>C</i><i>D</i><i>E</i></span>
+              <span><b>Houten paal</b>Vastgesteld</span>
+            </div>
+          </li>
+        </ol>
       </div>
-
-      <div class="lg:col-span-6">
-        <div class="hero-image | lg:ml-8">
-          <div class="hero-image__document">
-            <include src="./resources/svg/document-example.svg"></include>
-          </div>
-          <div class="hero-image__cracks">
-            <include src="./resources/svg/cracks-example.svg"></include>
-          </div>
-          <img src="./resources/images/foundation-example.webp" height="692" width="670"
-            alt="Voorbeeld van een aangetaste fundering">
+      <div class="wrapper story__map">
+        <div class="story__maptext">
+          <div>
+            <h3>U ziet het pand in zijn straat</h3>
+            <p>Op de kaart, met de lagen die u nodig hebt. Of via de <a href="api.html">API</a>, in uw eigen systeem.</p>
+            </div>
         </div>
-      </div>
+        <div class="home-frame">
+          <picture class="home-frame__screen">
+            <source type="image/avif" srcset="./resources/images/home/app-1180.avif 1180w, ./resources/images/home/app-1770.avif 1770w, ./resources/images/home/app-2360.avif 2360w" sizes="(min-width: 76rem) 73.75rem, 95vw">
+            <img src="./resources/images/home/app-1180.webp" srcset="./resources/images/home/app-1180.webp 1180w, ./resources/images/home/app-1770.webp 1770w" sizes="(min-width: 76rem) 73.75rem, 95vw" width="1440" height="860" loading="lazy" alt="De kaart van FunderMaps in de donkere weergave: een stad in 3D met grachten en bomen, elk pand gekleurd naar funderingstype of herstel, met links de legenda en de aantallen per klasse">
+          </picture>
+          <picture class="home-phone home-phone--map">
+            <source type="image/avif" srcset="./resources/images/home/app-telefoon-520.avif 520w, ./resources/images/home/app-telefoon-780.avif 780w" sizes="18rem">
+            <img src="./resources/images/home/app-telefoon-780.webp" width="780" height="1688" loading="lazy" alt="De kaart op een telefoon: panden in 3D, gekleurd naar funderingstype, langs een gracht">
+          </picture>
+          <pre class="story__api" aria-hidden="true" data-illustration><b>GET</b> /v4/product/light/…
+{
+  "overallRisk": <i>"c"</i>,
+  "overallRiskReliability": <i>"established"</i>
+}</pre>
+        </div>
+        <p class="home-source">Kaartbeeld: OpenFreeMap, © OpenMapTiles, © OpenStreetMap; 3D Basisvoorziening (Kadaster, CC BY 4.0); BGT.</p>
       </div>
     </section>
 
-    <section id="kerncijfers" class="section | wrapper mt-16 mb-14 space-y-6 lg:mt-24 lg:mb-24">
-      <div class="max-w-3xl space-y-2">
-        <h2>Gebouwd op onderzoek, niet op aannames</h2>
-        <p>FunderMaps is meer dan een kaart. Het is de Nationale Database Funderingen: funderingstypen uit onderzoek, herstelhistorie, pandzakking uit satellietmetingen en een risicoanalyse voor elk pand.</p>
-      </div>
-      <div class="grid gap-4 [--svl-fit:14cqi] max-lg:[--svl-label-lines:1] lg:grid-cols-3">
-        <div class="svl-figure svl-figure--lead">
-          <span class="svl-figure__label">Panden</span>
-          <span class="svl-figure__value">11 miljoen</span>
-          <span class="svl-figure__note">elk pand in Nederland, met funderingstype en funderingsrisico</span>
-        </div>
-        <div class="svl-figure">
-          <span class="svl-figure__label">Vastgelegde waarden</span>
-          <span class="svl-figure__value">ruim 1,3 miljoen</span>
-          <span class="svl-figure__note">over funderingstypen, kwaliteit, schade en herstel, uit onderzoek en archief</span>
-        </div>
-        <div class="svl-figure">
-          <span class="svl-figure__label">Herstelde panden</span>
-          <span class="svl-figure__value">30.122</span>
-          <span class="svl-figure__note">in het <a href="nationaal-herstelregister.html">Nationaal Herstel Register</a></span>
-        </div>
-      </div>
-      <div class="grid gap-6 lg:grid-cols-3">
-        <div class="space-y-2">
-          <h3>Archiefverwerking</h3>
-          <p class="text-grey-400">Een invoerteam ontsluit historische archiefstukken: bouwtekeningen, bestekken en funderingsonderzoeken. Zo gaan eerder vastgestelde feiten niet verloren.</p>
-        </div>
-        <div class="space-y-2">
-          <h3>Onderzoek in het veld</h3>
-          <p class="text-grey-400">Resultaten van funderingsonderzoek en Verkennend Funderingsonderzoek stromen terug naar de database.</p>
-        </div>
-        <div class="space-y-2">
-          <h3>Terugmelding door de keten</h3>
-          <p class="text-grey-400">Makelaars, taxateurs, gemeenten en eigenaren melden onderzoek, herstel en correcties via <a href="https://melden.fundermaps.com">melden.fundermaps.com</a>. Elke melding wordt beoordeeld.</p>
-        </div>
-      </div>
-      <p class="text-sm text-grey-400">Niet elk pand is onderzocht. FunderMaps combineert onderzoeksgegevens met afgeleide gegevens en modeluitkomsten, en toont bij elk gegeven hoe het is vastgesteld. De actuele cijfers staan op de <a href="stand-van-het-land.html">Stand van het land</a>; hoe het risico wordt bepaald op <a href="hoe-het-model-werkt.html">Hoe het model werkt</a>.</p>
-    </section>
-
-    <section id="doe-mee" class="section | wrapper mb-16 grid gap-6 lg:mb-24 lg:grid-cols-2">
-      <article class="card | rounded-2xl border border-grey-300 bg-white px-7 py-10 space-y-3">
-        <span class="text-xs font-extrabold uppercase tracking-widest text-grey-400">Cijfers</span>
-        <h2 class="text-3xl">Stand van het land</h2>
-        <p class="text-grey-400">De funderingen van Nederland in cijfers: funderingstypen, risicoklassen per bouwperiode, herstelkosten en terugmeldingen. Rechtstreeks uit de Nationale Database Funderingen.</p>
-        <a href="stand-van-het-land.html" class="button button-primary">
-          Bekijk de cijfers
-          <div class="button-arrow"><include src="./resources/svg/arrow-right-icon.svg"></include></div>
-        </a>
-      </article>
-      <article class="card | rounded-2xl border border-grey-300 bg-white px-7 py-10 space-y-3">
-        <span class="text-xs font-extrabold uppercase tracking-widest text-grey-400">Melden</span>
-        <h2 class="text-3xl">Weet u meer over een fundering?</h2>
-        <p class="text-grey-400">Heeft u een funderingsonderzoek, een archiefstuk of een bewijs van herstel? Meld het. Elke melding wordt beoordeeld, en waar het risico verandert, rekent FunderMaps het pand opnieuw door. U krijgt bericht over de uitkomst.</p>
-        <a href="https://melden.fundermaps.com" class="button button-primary">
-          Doe een melding
-          <div class="button-arrow"><include src="./resources/svg/arrow-right-icon.svg"></include></div>
-        </a>
-      </article>
-    </section>
-
-    <section id="services" class="section section--feature-blue | py-16 lg:py-24">
+    <section id="keten" class="decide home-edge home-edge--2">
       <div class="wrapper">
-      <div class="lg:mb-9 lg:grid lg:grid-cols-12">
-        <h2 class="mb-3 lg:mb-0 lg:col-span-5 text-white">Wat FunderMaps levert</h2>
-
-        <p class="mb-7 lg:mb-0 lg:col-span-7 text-grey-300">
-          Van de landelijke kaart tot een koppeling met uw eigen systemen: één databron, voor de hele keten. Bij elk onderdeel vindt u de uitleg in de kennisbank.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 gap-x-6 gap-y-6 lg:grid-cols-2">
-        <article class="card | bg-white rounded-2xl px-7 pt-14 pb-12 flex flex-col">
-          <div class="inline-flex items-center lg:block">
-            <span class="inline-flex align-middle lg:h-14 lg:items-end"><include src="./resources/svg/card-viewer-icon.svg"></include></span>
-            <h3 class="ml-6 lg:ml-0 lg:mt-6 lg:mb-2">Kaart en kaartlagen</h3>
-          </div>
-          <p class="text-grey-400 mb-6">Zoek op adres en zie per pand het <b>funderingstype, de vier funderingsrisico's, de risicoklasse, onderzoekshistorie en herstel</b>. Risicoprofielen per wijk, buurt of pand, voor beleid, onderzoek en taxatie.</p>
-        </article>
-        <article class="card | bg-white rounded-2xl px-7 pt-14 pb-12 flex flex-col">
-          <div class="inline-flex items-center lg:block">
-            <span class="inline-flex align-middle lg:h-14 lg:items-end"><include src="./resources/svg/ai-model-icon.svg"></include></span>
-            <h3 class="ml-6 lg:ml-0 lg:mt-6 lg:mb-2">Risico&shy;analyse</h3>
-          </div>
-          <p class="text-grey-400 mb-6">Het model bepaalt het funderingstype uit <b>vergelijkbare onderzochte panden</b> en berekent vier funderingsrisico's met de risicoklassen van het KCAF. Wat ter plaatse is vastgesteld, gaat altijd voor.</p>
-          <a class="card__link | mt-auto block font-extrabold text-green-300 no-underline max-sm:leading-snug" href="hoe-het-model-werkt.html">
-            <span>Kennisbank: Hoe het model <span class="whitespace-nowrap">werkt<include src="./resources/svg/arrow-right-icon-green.svg"></include></span></span>
-          </a>
-        </article>
-        <article class="card | bg-white rounded-2xl px-7 pt-14 pb-12 flex flex-col">
-          <div class="inline-flex items-center lg:block">
-            <span class="inline-block w-10 h-10 text-blue-400 [&_svg]:w-full [&_svg]:h-full"><include src="./resources/svg/usp-live.svg"></include></span>
-            <h3 class="ml-6 lg:ml-0 lg:mt-6 lg:mb-2">Pandzakking</h3>
-          </div>
-          <p class="text-grey-400 mb-6">Hoe snel een pand zelf zakt, gemeten met <b>satellietmetingen (InSAR)</b>. Een verhoogde zakkingssnelheid weegt mee als signaal in de funderingsrisico's.</p>
-          <a class="card__link | mt-auto block font-extrabold text-green-300 no-underline max-sm:leading-snug" href="hoe-het-model-werkt.html#risicos">
-            <span>Kennisbank: Pandzakking in het <span class="whitespace-nowrap">model<include src="./resources/svg/arrow-right-icon-green.svg"></include></span></span>
-          </a>
-        </article>
-        <article class="card | bg-white rounded-2xl px-7 pt-14 pb-12 flex flex-col">
-          <div class="inline-flex items-center lg:block">
-            <span class="inline-block w-10 h-10 text-blue-400 [&_svg]:w-full [&_svg]:h-full"><include src="./resources/svg/usp-register.svg"></include></span>
-            <h3 class="ml-6 lg:ml-0 lg:mt-6 lg:mb-2">Nationaal Herstel Register</h3>
-          </div>
-          <p class="text-grey-400 mb-6">Hét register van <b>uitgevoerd funderingsherstel</b>. Een geregistreerd herstel gaat boven de modelschatting en is zichtbaar voor taxatie en transactie.</p>
-          <a class="card__link | mt-auto block font-extrabold text-green-300 no-underline max-sm:leading-snug" href="nationaal-herstelregister.html">
-            <span>Kennisbank: Nationaal Herstel <span class="whitespace-nowrap">Register<include src="./resources/svg/arrow-right-icon-green.svg"></include></span></span>
-          </a>
-        </article>
-        <article class="card | bg-white rounded-2xl px-7 pt-14 pb-12 flex flex-col">
-          <div class="inline-flex items-center lg:block">
-            <span class="inline-flex align-middle lg:h-14 lg:items-end"><include src="./resources/svg/application-icon.svg"></include></span>
-            <h3 class="ml-6 lg:ml-0 lg:mt-6 lg:mb-2">Archief&shy;verwerking met AI</h3>
-          </div>
-          <p class="text-grey-400 mb-6">Een AI-leeslaag stelt velden voor uit archiefdocumenten, <b>met citaat en paginaverwijzing</b>. Elk voorstel wordt door een mens gecontroleerd; er wordt niets automatisch overgenomen.</p>
-          <a class="card__link | mt-auto block font-extrabold text-green-300 no-underline max-sm:leading-snug" href="informatiestandaard.html#archief">
-            <span>Kennisbank: Archiefstuk in de <span class="whitespace-nowrap">standaard<include src="./resources/svg/arrow-right-icon-green.svg"></include></span></span>
-          </a>
-        </article>
-        <article class="card | bg-white rounded-2xl px-7 pt-14 pb-12 flex flex-col">
-          <div class="inline-flex items-center lg:block">
-            <span class="inline-flex align-middle lg:h-14 lg:items-end"><include src="./resources/svg/api-icon.svg"></include></span>
-            <h3 class="ml-6 lg:ml-0 lg:mt-6 lg:mb-2">API</h3>
-          </div>
-          <p class="text-grey-400 mb-6">Funderingsdata rechtstreeks in uw eigen systemen, met het <b>BAG-pand als sleutel</b>: van één risicoklasse met betrouwbaarheid tot pandgegevens, funderingsrisico's, herstelkostenindicatie en buurtcijfers.</p>
-          <a class="card__link | mt-auto block font-extrabold text-green-300 no-underline max-sm:leading-snug" href="api.html">
-            <span>Meer over de <span class="whitespace-nowrap">API<include src="./resources/svg/arrow-right-icon-green.svg"></include></span></span>
-          </a>
-        </article>
-        <div id="references-anchor"></div>
-      </div>
-      </div>
-    </section>
-
-    <section id="keten" class="section | wrapper py-16 lg:py-24 space-y-8">
-      <div class="max-w-3xl space-y-2">
-        <h2>Voor de hele keten</h2>
-        <p>Publieke en private partijen gebruiken FunderMaps, elk vanuit een eigen vraag. Samen versterken zij de database en de kwaliteit van besluiten.</p>
-      </div>
-      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        <div class="space-y-1"><h3>Gemeenten</h3><p class="text-grey-400">Gebiedsgerichte aanpak, beleid en monitoring van risicogebieden.</p></div>
-        <div class="space-y-1"><h3>Woningcorporaties</h3><p class="text-grey-400">Assetmanagement en onderhoudsopgaven op portefeuilleniveau.</p></div>
-        <div class="space-y-1"><h3>Onderzoeksbureaus</h3><p class="text-grey-400">Een betere uitgangspositie voor funderingsonderzoek: archief- en omgevingsdata in één klik.</p></div>
-        <div class="space-y-1"><h3>Makelaars en taxateurs</h3><p class="text-grey-400">Funderingsrisico in het taxatierapport, met de risicoklassen van het KCAF. Hun controlerende rol versterkt de database.</p></div>
-        <div class="space-y-1"><h3>Financiers</h3><p class="text-grey-400">Risicobeoordeling op pand- en portefeuilleniveau, en ESG-rapportage.</p></div>
-        <div class="space-y-1"><h3>Onderzoek en overheid</h3><p class="text-grey-400">Onder meer de AFM en ministeries gebruiken de database voor landelijk onderzoek naar funderingsproblematiek.</p></div>
-      </div>
-    </section>
-
-    <span id="preview" class="sr-only" aria-hidden="true"></span>
-    <!-- Back-compat: legacy #demo anchor -->
-    <span id="demo" class="sr-only" aria-hidden="true"></span>
-
-    <section id="references"
-      class="section section--feature-blue | relative pt-12 pb-14 lg:max-w-[73.75rem] lg:w-[calc(100%-2.5rem)] lg:mx-auto lg:rounded-2xl lg:mb-32">
-      <div class="lg:overflow-hidden">
-        <div class="absolute w-[469px] -top-8 -right-[264px] lg:w-[670px] lg:-top-[37px] lg:-right-[105px]">
-          <include src="./resources/svg/reference-bg.svg"></include>
-        </div>
-         
-        <div class="lg:grid lg:grid-cols-12">
-          <div class="px-5 lg:px-0 lg:col-span-10 lg:col-start-2">
-            <h2 class="text-white mb-3">Referenties</h2>
-
-            <p class="mb-8">
-              Deze organisaties werken met de gegevens van FunderMaps:
-            </p>
-
-            <div x-data="references_carousel" class="carousel carousel--references"
-              data-references-carousel="true">
-              <div x-ref="glide" class="">
-                <div class="glide__track" data-glide-el="track">
-                  <ul class="glide__slides">
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/aalsmeer.svg" alt="Aalsmeer" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/abn.svg" alt="ABN AMRO" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/accolade.png" alt="Accolade" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/aedes.png" alt="Aedes" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/amstelveen.webp" alt="Amstelveen" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/bodegraven-reeuwijk.svg" alt="Bodegraven-Reeuwijk" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/calcasa.png" alt="Calcasa" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/delft.jpg" alt="Delft" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/den-haag.jpg" alt="Den Haag" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/elkien.webp" alt="Elkien" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/feangreide-frysland.webp" alt="Feangreide Fryslân" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/gemeente-dordrecht.png" alt="Gemeente Dordrecht" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/gemeente-rotterdam.svg" alt="Gemeente Rotterdam" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/gemeente-schiedam.svg" alt="Gemeente Schiedam" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/gouda.svg" alt="Gouda" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/ing.jpg" alt="ING" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/kbf.svg" alt="KBF" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/lansingerland.svg" alt="Lansingerland" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/lloyds.svg" alt="Lloyds Bank" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/logo-gemeente-amsterdam.png" alt="Gemeente Amsterdam" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/logo-wetland-wonen.svg" alt="Wetland Wonen" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/nhg.svg" alt="NHG" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/nieuwkoop.svg" alt="Nieuwkoop" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/nrvt.svg" alt="NRVT" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/nvm.png" alt="NVM" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/nwwi.svg" alt="NWWI" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/obvion.svg" alt="Obvion" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/oude-water.png" alt="Oudewater" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/quawonen.png" alt="QuaWonen" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/rabobank.png" alt="Rabobank" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/regiodeal-loket.jpeg" alt="Regio Deal Bodemdaling Groene Hart" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/stadgenoot.webp" alt="Stadgenoot" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/trivire.png" alt="Trivire" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/utrecht.svg" alt="Utrecht" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/vastgoedned.svg" alt="VastgoedNED" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/westland.svg" alt="Westland" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/woerden.png" alt="Woerden" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/woonbron.svg" alt="Woonbron" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/woonkracht10.svg" alt="Woonkracht10" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/woonstad.jpg" alt="Woonstad" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/wsw.webp" alt="WSW" loading="lazy"></li>
-                    <li class="glide__slide glide__slide--logo"><img src="./resources/images/references/zwijndrecht.png" alt="Zwijndrecht" loading="lazy"></li>
-                  </ul>
-                </div>
-
-                <div class="flex justify-center">
-                  <div class="glide__arrows" data-glide-el="controls">
-                    <!-- Previous Button -->
-                    <button type="button" class="glide__arrow glide__arrow--left" data-glide-dir="<" aria-label="Vorige">
-                      <include src="./resources/svg/chevron-white-icon.svg"></include>
-                    </button>
-                    <!-- Next Button -->
-                    <button type="button" class="glide__arrow glide__arrow--right" data-glide-dir=">" aria-label="Volgende">
-                      <include src="./resources/svg/chevron-white-icon.svg"></include>
-                    </button>
-                  </div>
-                </div>
-
-                <!-- Bullets -->
-                <div class="glide__bullets | flex w-full items-center" data-glide-el="controls[nav]">
-                  <button type="button" class="glide__bullet" data-glide-dir="=0" aria-label="Naar referentie 1"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=1" aria-label="Naar referentie 2"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=2" aria-label="Naar referentie 3"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=3" aria-label="Naar referentie 4"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=4" aria-label="Naar referentie 5"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=5" aria-label="Naar referentie 6"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=6" aria-label="Naar referentie 7"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=7" aria-label="Naar referentie 8"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=8" aria-label="Naar referentie 9"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=9" aria-label="Naar referentie 10"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=10" aria-label="Naar referentie 11"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=11" aria-label="Naar referentie 12"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=12" aria-label="Naar referentie 13"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=13" aria-label="Naar referentie 14"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=14" aria-label="Naar referentie 15"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=15" aria-label="Naar referentie 16"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=16" aria-label="Naar referentie 17"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=17" aria-label="Naar referentie 18"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=18" aria-label="Naar referentie 19"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=19" aria-label="Naar referentie 20"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=20" aria-label="Naar referentie 21"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=21" aria-label="Naar referentie 22"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=22" aria-label="Naar referentie 23"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=23" aria-label="Naar referentie 24"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=24" aria-label="Naar referentie 25"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=25" aria-label="Naar referentie 26"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=26" aria-label="Naar referentie 27"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=27" aria-label="Naar referentie 28"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=28" aria-label="Naar referentie 29"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=29" aria-label="Naar referentie 30"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=30" aria-label="Naar referentie 31"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=31" aria-label="Naar referentie 32"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=32" aria-label="Naar referentie 33"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=33" aria-label="Naar referentie 34"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=34" aria-label="Naar referentie 35"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=35" aria-label="Naar referentie 36"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=36" aria-label="Naar referentie 37"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=37" aria-label="Naar referentie 38"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=38" aria-label="Naar referentie 39"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=39" aria-label="Naar referentie 40"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=40" aria-label="Naar referentie 41"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=41" aria-label="Naar referentie 42"></button>
-                  <button type="button" class="glide__bullet" data-glide-dir="=42" aria-label="Naar referentie 43"></button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="partners" class="section bg-grey-100 | py-16 lg:py-24 lg:relative lg:z-10">
-      <div class="wrapper lg:grid lg:grid-cols-12">
-      <h2 class="mb-3 lg:col-span-10 lg:col-start-2 lg:mb-11">Partners</h2>
-
-      <div class="grid gap-x-6 gap-y-5 lg:grid-cols-3 lg:col-start-2 lg:col-span-10">
-        <!-- Partner 1 -->
-        <a href="https://kcaf.nl"
-          class="card | inline-block border border-grey-300 bg-white rounded-2xl w-full px-7 pt-14 pb-12 no-underline h-full">
-          <div class="h-32 flex items-start justify-start mb-4">
-            <img class="h-full object-contain" src="./resources/images/kcaf-logo.webp" width="160" height="198" loading="lazy" alt="KCAF logo">
-          </div>
-          <p class="text-grey-400 mb-7">
-            Kenniscentrum Aanpak Funderingsproblematiek. FunderMaps volgt de KCAF-richtlijn en de risicoklassen A tot en met E, en sluit aan op de ambitie van het KCAF: eigenaren en kopers helpen funderingsproblemen te signaleren en aan te pakken.
-          </p>
-          <span class="card__link | flex items-center font-extrabold text-green-300">
-            <span>Meer info</span>
-            <include src="./resources/svg/arrow-right-icon-green.svg"></include>
-          </span>
-        </a>
-
-        <!-- Partner 2 -->
-        <a href="https://www.sensar.nl/"
-          class="card | inline-block border border-grey-300 bg-white rounded-2xl w-full px-7 pt-14 pb-12 no-underline h-full">
-          <div class="h-32 flex items-start justify-start mb-4">
-            <img class="h-full object-contain" src="./resources/images/sensar-logo.webp" width="309" height="125" loading="lazy" alt="Sensar logo">
-          </div>
-          <p class="text-grey-400 mb-7">
-            Bodem- en pandzakking uit InSAR-satellietmetingen. Verwerkt in FunderMaps voor onderbouwde risicoprofielen.
-          </p>
-          <span class="card__link | flex items-center font-extrabold text-green-300">
-            <span>Meer info</span>
-            <include src="./resources/svg/arrow-right-icon-green.svg"></include>
-          </span>
-        </a>
-
-        <!-- Partner 3 -->
-        <a href="https://www.skygeo.com/"
-          class="card | inline-block border border-grey-300 bg-white rounded-2xl w-full px-7 pt-14 pb-12 no-underline h-full">
-          <div class="h-32 flex items-start justify-start mb-4">
-            <img class="h-full object-contain" src="./resources/images/skygeo-logo.webp" width="1858" height="558" loading="lazy" alt="SkyGeo logo">
-          </div>
-          <p class="text-grey-400 mb-7">
-            Satellietgegevens over de zakking van bodem en panden: een aanvulling op de actuele staat en een belangrijk onderdeel van de risicobeoordeling.
-          </p>
-          <span class="card__link | flex items-center font-extrabold text-green-300">
-            <span>Meer info</span>
-            <include src="./resources/svg/arrow-right-icon-green.svg"></include>
-          </span>
-        </a>
-      </div>
-
-      <div class="mt-14 lg:col-span-10 lg:col-start-2 space-y-5">
-        <h2 class="mb-3">Levering via deskundigen</h2>
-        <p class="max-w-3xl">Funderingsproblematiek gaat over hoge kosten en ingrijpende beslissingen. Daarom levert FunderMaps zijn data via deskundigen, die de uitkomst in context kunnen plaatsen: bouwkundigen, makelaars, taxateurs en andere vastgoedprofessionals. Dit zijn de partijen via wie wij leveren:</p>
-        <ul class="grid grid-cols-2 gap-4 p-0 m-0 list-none sm:grid-cols-3 lg:grid-cols-5">
-          <li class="flex h-24 items-center justify-center rounded-2xl border border-grey-300 bg-white p-4"><img class="max-h-full max-w-full object-contain" src="./resources/images/partners/nwwi.svg" alt="NWWI" loading="lazy"></li>
-          <li class="flex h-24 items-center justify-center rounded-2xl border border-grey-300 bg-white p-4"><img class="max-h-full max-w-full object-contain" src="./resources/images/partners/nrvt.svg" alt="NRVT" loading="lazy"></li>
-          <li class="flex h-24 items-center justify-center rounded-2xl border border-grey-300 bg-white p-4"><img class="max-h-full max-w-full object-contain" src="./resources/images/partners/vastgoedned.svg" alt="VastgoedNED" loading="lazy"></li>
-          <li class="flex h-24 items-center justify-center rounded-2xl border border-grey-300 bg-white p-4"><img class="max-h-full max-w-full object-contain" src="./resources/images/partners/nvm.png" alt="NVM" loading="lazy"></li>
-          <li class="flex h-24 items-center justify-center rounded-2xl border border-grey-300 bg-white p-4"><img class="max-h-full max-w-full object-contain" src="./resources/images/partners/calcasa.png" alt="Calcasa" loading="lazy"></li>
+        <h2>En dan besluit u</h2>
+        <ul>
+            <li><b>Gemeente</b><p>Wat geven we mee bij rioolvervanging en peilbeheer?</p><a class="home-link home-link--round" href="gemeenten.html">Voor gemeenten</a></li>
+            <li><b>Woningcorporatie</b><p>Welk complex eerst, en wat kan wachten?</p><a class="home-link home-link--round" href="woningcorporaties.html">Voor corporaties</a></li>
+            <li><b>Bank</b><p>Welk risico zit er in dit onderpand, en in de portefeuille?</p><a class="home-link home-link--round" href="api.html">Koppelen via de API</a></li>
+            <li><b>Taxateur en makelaar</b><p>Welke klasse hoort in het rapport?</p><a class="home-link home-link--round" href="funderingsrisico-aankoop-verkoop.html">Aankoop, verkoop en taxatie</a></li>
+            <li><b>Ingenieursbureau</b><p>Wat is al bekend, voordat de grond opengaat?</p><a class="home-link home-link--round" href="informatiestandaard.html">De informatiestandaard</a></li>
         </ul>
-        <p class="max-w-3xl text-sm text-grey-400">Geen andere partijen of producten gebruiken de data van FunderMaps, ongeacht wat er wordt beweerd.</p>
-      </div>
       </div>
     </section>
 
+    <section id="kerncijfers" class="numbers home-edge">
+      <div class="wrapper">
+        <h2><b>11 miljoen</b> panden met funderingstype en funderingsrisico</h2>
+        <dl>
+          <div><dt>waarden uit onderzoek en archief</dt><dd>ruim 1,4 miljoen</dd></div>
+          <div><dt>herstelde panden</dt><dd>30.122</dd></div>
+        </dl>
+        <a class="home-link" href="stand-van-het-land.html">Stand van het land</a>
+      </div>
+    </section>
 
-      <section id="quotes" class="section | bg-grey-100 pt-60 pb-14 -mt-60 lg:pb-24">
-        <div class="wrapper lg:grid lg:grid-cols-12">
-          <div x-data="quotes_carousel" class="carousel carousel--quotes lg:col-start-4 lg:col-span-6" data-quote_carousel="true">
-            <div x-ref="glide">
-              <div class="glide__track" data-glide-el="track">
-                <ul class="glide__slides">
-                  <!-- Slide 1 -->
-                  <li class="glide__slide">
-                    <figure>
-                      <blockquote class="quote | bg-blue-300 text-white p-8 rounded-xl mb-9 shadow-quote lg:pb-12">
-                        <include src="./resources/svg/quote-icon.svg"></include>
-                        <p class="text-lg mt-4 lg:text-xl lg:mr-6">
-                          Dankzij FunderMaps kregen we snel inzicht in risicogebieden. Hierdoor konden we tijdig ingrijpen en erger voorkomen. De kaartlagen en analyses zijn van hoge kwaliteit en makkelijk bruikbaar in ons interne systeem.
-                        </p>
-                      </blockquote>
-                      <figcaption class="text-center">
-                        <span class="font-extrabold text-blue-900">Gemeente</span>
-                        <span class="block leading-none font-light text-blue-900">Beleidsmedewerker Openbare Ruimte</span>
-                      </figcaption>
-                    </figure>
-                  </li>
+    <section id="richting" class="next home-gradient home-edge home-edge--2">
+      <div class="wrapper next__text">
+        <h2>De richting: van het pand naar de hele straat</h2>
+        <p>Een pand deelt zijn grond en grondwater met de kade, de brug en het riool ernaast. Daarom groeit FunderMaps naar één beeld, boven en onder de grond.</p>
+      </div>
+      <!-- The labels carry the meaning: green = today per building, white = on the map today, dashed = the direction. -->
+      <figure class="street street--next">
+        <div class="street__crop"><div class="street__view">
+          <picture>
+            <source media="(max-width: 39.99rem)" type="image/avif" srcset="./resources/images/home/straat-smal-480.avif 480w, ./resources/images/home/straat-smal-720.avif 720w" sizes="100vw" width="800" height="918">
+            <source media="(max-width: 39.99rem)" type="image/webp" srcset="./resources/images/home/straat-smal-800.webp 800w" sizes="100vw" width="800" height="918">
+            <source type="image/avif" srcset="./resources/images/home/straat-960.avif 960w, ./resources/images/home/straat-1440.avif 1440w, ./resources/images/home/straat-1920.avif 1920w, ./resources/images/home/straat-2560.avif 2560w" sizes="100vw" width="1920" height="1080">
+            <img src="./resources/images/home/straat-1440.webp" srcset="./resources/images/home/straat-1440.webp 1440w, ./resources/images/home/straat-1920.webp 1920w" sizes="100vw" width="1920" height="1080" loading="lazy" alt="Illustratie: doorsnede van een oude straat aan een gracht, grachtenpanden op houten palen die tot in het zand reiken, een rioolbuis onder de straat, een brug, en een kademuur die ook op palen staat">
+          </picture>
+          <ul class="street__labels">
+            <li class="street__label street__label--today street__label--building">Fundering en risico</li>
+            <li class="street__label street__label--map street__label--bridge">Kades en bruggen</li>
+            <li class="street__label street__label--next street__label--sewer">Riolering</li>
+            <li class="street__label street__label--next street__label--quay">Wat eronder zit</li>
+          </ul>
+        </div></div>
+        <figcaption class="street__key">
+          <ul class="wrapper">
+            <li><i class="street__mark street__mark--today" aria-hidden="true"></i><span><b>Vandaag, per pand</b></span></li>
+            <li><i class="street__mark street__mark--map" aria-hidden="true"></i><span><b>Vandaag, op de kaart:</b> waar ze liggen</span></li>
+            <li><i class="street__mark street__mark--next" aria-hidden="true"></i><span><b>De richting:</b> hier werken we naartoe, nog niet te gebruiken</span></li>
+          </ul>
+        </figcaption>
+      </figure>
+    </section>
 
-                  <!-- Slide 2 -->
-                  <li class="glide__slide">
-                    <figure>
-                      <blockquote class="quote | bg-blue-300 text-white p-8 rounded-xl mb-9 shadow-quote lg:pb-12">
-                        <include src="./resources/svg/quote-icon.svg"></include>
-                        <p class="text-lg mt-4 lg:text-xl lg:mr-6">
-                          Met de informatie van FunderMaps konden we gerichter communiceren met bewoners over funderingsrisico’s. Dat gaf vertrouwen en hielp ons bij het prioriteren van onderhoud.
-                        </p>
-                      </blockquote>
-                      <figcaption class="text-center">
-                        <span class="font-extrabold text-blue-900">Woningcorporatie</span>
-                        <span class="block leading-none font-light text-blue-900">Projectleider Vastgoedbeheer</span>
-                      </figcaption>
-                    </figure>
-                  </li>
-
-                  <!-- Slide 3 -->
-                  <li class="glide__slide">
-                    <figure>
-                      <blockquote class="quote | bg-blue-300 text-white p-8 rounded-xl mb-9 shadow-quote lg:pb-12">
-                        <include src="./resources/svg/quote-icon.svg"></include>
-                        <p class="text-lg mt-4 lg:text-xl lg:mr-6">
-                          Door de kaarten en modellen van FunderMaps weten wij precies waar de risico’s liggen. Dat maakt onze inspecties sneller én effectiever.
-                        </p>
-                      </blockquote>
-                      <figcaption class="text-center">
-                        <span class="font-extrabold text-blue-900">Ingenieursbureau</span>
-                        <span class="block leading-none font-light text-blue-900">Adviseur Geotechniek</span>
-                      </figcaption>
-                    </figure>
-                  </li>
-
-                  <!-- Slide 4 -->
-                  <li class="glide__slide">
-                    <figure>
-                      <blockquote class="quote | bg-blue-300 text-white p-8 rounded-xl mb-9 shadow-quote lg:pb-12">
-                        <include src="./resources/svg/quote-icon.svg"></include>
-                        <p class="text-lg mt-4 lg:text-xl lg:mr-6">
-                          Als taxateur zie ik direct of er sprake is van funderingsrisico’s. Dat scheelt enorm veel tijd en geeft duidelijkheid naar mijn opdrachtgevers.
-                        </p>
-                      </blockquote>
-                      <figcaption class="text-center">
-                        <span class="font-extrabold text-blue-900">Taxatiebureau</span>
-                        <span class="block leading-none font-light text-blue-900">Taxateur</span>
-                      </figcaption>
-                    </figure>
-                  </li>
-
-                  <!-- Slide 5 -->
-                  <li class="glide__slide">
-                    <figure>
-                      <blockquote class="quote | bg-blue-300 text-white p-8 rounded-xl mb-9 shadow-quote lg:pb-12">
-                        <include src="./resources/svg/quote-icon.svg"></include>
-                        <p class="text-lg mt-4 lg:text-xl lg:mr-6">
-                          Dankzij de data van FunderMaps kunnen we hypotheekaanvragen sneller en beter beoordelen. Funderingsrisico's zijn direct inzichtelijk.
-                        </p>
-                      </blockquote>
-                      <figcaption class="text-center">
-                        <span class="font-extrabold text-blue-900">Bank</span>
-                        <span class="block leading-none font-light text-blue-900">Hypotheekadviseur</span>
-                      </figcaption>
-                    </figure>
-                  </li>
-
-                  <!-- Slide 6 -->
-                  <li class="glide__slide">
-                    <figure>
-                      <blockquote class="quote | bg-blue-300 text-white p-8 rounded-xl mb-9 shadow-quote lg:pb-12">
-                        <include src="./resources/svg/quote-icon.svg"></include>
-                        <p class="text-lg mt-4 lg:text-xl lg:mr-6">
-                          Voor onze funderingsaanpak gebruiken we de kaarten van FunderMaps als basis. Ze zijn nauwkeurig, up-to-date en sluiten goed aan op onze eigen registraties.
-                        </p>
-                      </blockquote>
-                      <figcaption class="text-center">
-                        <span class="font-extrabold text-blue-900">Gemeente</span>
-                        <span class="block leading-none font-light text-blue-900">Coördinator Gebiedsbeheer</span>
-                      </figcaption>
-                    </figure>
-                  </li>
-                </ul>
-              </div> <!-- sluit glide__track -->
-              
-              <div class="glide__arrows" data-glide-el="controls">
-                <button type="button" class="glide__arrow glide__arrow--left" data-glide-dir="<" aria-label="Vorige">
-                  <include src="./resources/svg/arrow-right-icon-green.svg"></include>
-                </button>
-                <button type="button" class="glide__arrow glide__arrow--right" data-glide-dir=">" aria-label="Volgende">
-                  <include src="./resources/svg/arrow-right-icon-green.svg"></include>
-                </button>
-              </div>
-            </div> <!-- sluit x-ref="glide" -->
+    <section id="partners" class="parties home-edge">
+      <span id="references-anchor"></span>
+      <div class="wrapper">
+        <h2>Wie met FunderMaps werkt</h2>
+        <div class="parties__via">
+          <div>
+            <h3>Levering via deskundigen</h3>
+            <p>Een funderingsrisico vraagt uitleg. Daarom leveren wij via partijen die de uitkomst in context plaatsen.</p>
+          </div>
+          <ul>
+          <li><img src="./resources/images/partners/nwwi.svg" alt="NWWI" loading="lazy"></li>
+          <li><img src="./resources/images/partners/nrvt.svg" alt="NRVT" loading="lazy"></li>
+          <li><img src="./resources/images/partners/vastgoedned.svg" alt="VastgoedNED" loading="lazy"></li>
+          <li><img src="./resources/images/partners/nvm.png" alt="NVM" loading="lazy"></li>
+          <li><img src="./resources/images/partners/calcasa.png" alt="Calcasa" loading="lazy"></li>
+          </ul>
+          <p class="parties__only">Geen andere partijen of producten gebruiken de data van FunderMaps, ongeacht wat er wordt beweerd.</p>
+        </div>
+      </div>
+      <div id="references" class="home-panel home-gradient" x-data>
+        <div class="parties__head">
+          <h3>Referenties</h3>
+          <div class="home-panel__arrows">
+            <button type="button" class="home-round" aria-label="Vorige referenties" x-on:click="$refs.logos.scrollBy({ left: -$refs.logos.clientWidth * 0.8 })"></button>
+            <button type="button" class="home-round home-round--next" aria-label="Volgende referenties" x-on:click="$refs.logos.scrollBy({ left: $refs.logos.clientWidth * 0.8 })"></button>
           </div>
         </div>
-      </section>
+        <div class="home-logos" x-ref="logos" role="region" aria-label="Referenties, schuift opzij" tabindex="0">
+          <ul>
+          <li><img src="./resources/images/references/aalsmeer.svg" alt="Aalsmeer" loading="lazy"></li>
+          <li><img src="./resources/images/references/abn.svg" alt="ABN AMRO" loading="lazy"></li>
+          <li><img src="./resources/images/references/accolade.png" alt="Accolade" loading="lazy"></li>
+          <li><img src="./resources/images/references/aedes.png" alt="Aedes" loading="lazy"></li>
+          <li><img src="./resources/images/references/amstelveen.webp" alt="Amstelveen" loading="lazy"></li>
+          <li><img src="./resources/images/references/bodegraven-reeuwijk.svg" alt="Bodegraven-Reeuwijk" loading="lazy"></li>
+          <li><img src="./resources/images/references/calcasa.png" alt="Calcasa" loading="lazy"></li>
+          <li><img src="./resources/images/references/delft.jpg" alt="Delft" loading="lazy"></li>
+          <li><img src="./resources/images/references/den-haag.jpg" alt="Den Haag" loading="lazy"></li>
+          <li><img src="./resources/images/references/elkien.webp" alt="Elkien" loading="lazy"></li>
+          <li><img src="./resources/images/references/feangreide-frysland.webp" alt="Feangreide Fryslân" loading="lazy"></li>
+          <li><img src="./resources/images/references/gemeente-dordrecht.png" alt="Gemeente Dordrecht" loading="lazy"></li>
+          <li><img src="./resources/images/references/gemeente-rotterdam.svg" alt="Gemeente Rotterdam" loading="lazy"></li>
+          <li><img src="./resources/images/references/gemeente-schiedam.svg" alt="Gemeente Schiedam" loading="lazy"></li>
+          <li><img src="./resources/images/references/gouda.svg" alt="Gouda" loading="lazy"></li>
+          <li><img src="./resources/images/references/ing.jpg" alt="ING" loading="lazy"></li>
+          <li><img src="./resources/images/references/kbf.svg" alt="KBF" loading="lazy"></li>
+          <li><img src="./resources/images/references/lansingerland.svg" alt="Lansingerland" loading="lazy"></li>
+          <li><img src="./resources/images/references/lloyds.svg" alt="Lloyds Bank" loading="lazy"></li>
+          <li><img src="./resources/images/references/logo-gemeente-amsterdam.png" alt="Gemeente Amsterdam" loading="lazy"></li>
+          <li><img src="./resources/images/references/logo-wetland-wonen.svg" alt="Wetland Wonen" loading="lazy"></li>
+          <li><img src="./resources/images/references/nhg.svg" alt="NHG" loading="lazy"></li>
+          <li><img src="./resources/images/references/nieuwkoop.svg" alt="Nieuwkoop" loading="lazy"></li>
+          <li><img src="./resources/images/references/nrvt.svg" alt="NRVT" loading="lazy"></li>
+          <li><img src="./resources/images/references/nvm.png" alt="NVM" loading="lazy"></li>
+          <li><img src="./resources/images/references/nwwi.svg" alt="NWWI" loading="lazy"></li>
+          <li><img src="./resources/images/references/obvion.svg" alt="Obvion" loading="lazy"></li>
+          <li><img src="./resources/images/references/oude-water.png" alt="Oudewater" loading="lazy"></li>
+          <li><img src="./resources/images/references/quawonen.png" alt="QuaWonen" loading="lazy"></li>
+          <li><img src="./resources/images/references/rabobank.png" alt="Rabobank" loading="lazy"></li>
+          <li><img src="./resources/images/references/regiodeal-loket.jpeg" alt="Regio Deal Bodemdaling Groene Hart" loading="lazy"></li>
+          <li><img src="./resources/images/references/stadgenoot.webp" alt="Stadgenoot" loading="lazy"></li>
+          <li><img src="./resources/images/references/trivire.png" alt="Trivire" loading="lazy"></li>
+          <li><img src="./resources/images/references/utrecht.svg" alt="Utrecht" loading="lazy"></li>
+          <li><img src="./resources/images/references/vastgoedned.svg" alt="VastgoedNED" loading="lazy"></li>
+          <li><img src="./resources/images/references/westland.svg" alt="Westland" loading="lazy"></li>
+          <li><img src="./resources/images/references/woerden.png" alt="Woerden" loading="lazy"></li>
+          <li><img src="./resources/images/references/woonbron.svg" alt="Woonbron" loading="lazy"></li>
+          <li><img src="./resources/images/references/woonkracht10.svg" alt="Woonkracht10" loading="lazy"></li>
+          <li><img src="./resources/images/references/woonstad.jpg" alt="Woonstad" loading="lazy"></li>
+          <li><img src="./resources/images/references/wsw.webp" alt="WSW" loading="lazy"></li>
+          <li><img src="./resources/images/references/zwijndrecht.png" alt="Zwijndrecht" loading="lazy"></li>
+          </ul>
+        </div>
+      </div>
+      <div class="wrapper parties__with">
+        <h3>Partners</h3>
+        <ul>
+          <li><a href="https://kcaf.nl"><img src="./resources/images/kcaf-logo.webp" width="160" height="198" loading="lazy" alt="KCAF"></a><span>Richtlijn en risicoklassen</span></li>
+          <li><a href="https://www.sensar.nl/"><img src="./resources/images/sensar-logo.webp" width="309" height="125" loading="lazy" alt="Sensar"></a><span>Zakking per satelliet</span></li>
+          <li><a href="https://www.skygeo.com/"><img src="./resources/images/skygeo-logo.webp" width="1858" height="558" loading="lazy" alt="SkyGeo"></a><span>Zakking per satelliet</span></li>
+        </ul>
+      </div>
+    </section>
 
-    <section id="top-tasks" class="section | wrapper py-14 grid gap-x-7 gap-y-5 lg:grid-cols-3 lg:py-20">
-      <h2 class="text-center lg:col-span-3 lg:mb-3">Open over wat we doen</h2>
-      <a class="button button-outline-primary button-alternative" href="stand-van-het-land.html">
-        <span class="relative flex">
-          Stand van het land
-          <span class="absolute -right-6">
-            <include src="./resources/svg/arrow-right-icon.svg"></include>
-          </span>
-        </span>
-      </a>
-      <a class="button button-outline-primary button-alternative" href="hoe-het-model-werkt.html">
-        <span class="relative flex">
-          Hoe het model werkt
-          <span class="absolute -right-6">
-            <include src="./resources/svg/arrow-right-icon.svg"></include>
-          </span>
-        </span>
-      </a>
-      <a class="button button-outline-primary button-alternative" href="informatiestandaard.html">
-        <span class="relative flex">
-          Informatiestandaard
-          <span class="absolute -right-6">
-            <include src="./resources/svg/arrow-right-icon.svg"></include>
-          </span>
-        </span>
-      </a>
-      <a class="button button-outline-primary button-alternative" href="begrippen-en-standaarden.html">
-        <span class="relative flex">
-          Begrippen en standaarden
-          <span class="absolute -right-6">
-            <include src="./resources/svg/arrow-right-icon.svg"></include>
-          </span>
-        </span>
-      </a>
-      <a class="button button-outline-primary button-alternative" href="nationaal-herstelregister.html">
-        <span class="relative flex">
-          Nationaal Herstel Register
-          <span class="absolute -right-6">
-            <include src="./resources/svg/arrow-right-icon.svg"></include>
-          </span>
-        </span>
-      </a>
-      <a class="button button-outline-primary button-alternative" href="https://melden.fundermaps.com">
-        <span class="relative flex">
-          Melding doen
-          <span class="absolute -right-6">
-            <include src="./resources/svg/arrow-right-icon.svg"></include>
-          </span>
-        </span>
-      </a>
+    <span id="quotes"></span>
+    <section id="doe-mee" class="close home-gradient home-edge home-edge--2">
+      <div class="wrapper">
+        <h2>Zien wat er onder uw gebied of portefeuille zit?</h2>
+        <p>We lopen samen door de kaart, aan de hand van uw eigen vraag.</p>
+        <div class="home-actions">
+          <a class="button button-primary" href="mailto:info@fundermaps.com?subject=Demo%20FunderMaps">
+              Plan een demo
+              <span class="button-arrow"><include src="./resources/svg/arrow-right-icon.svg"></include></span>
+            </a>
+          <a class="close__mail" href="mailto:info@fundermaps.com">info@fundermaps.com</a>
+        </div>
+        <p id="top-tasks" class="close__more">Weet u zelf meer over een fundering? <a href="https://melden.fundermaps.com">Doe een melding</a>. Meer lezen? Kijk in de <a href="kennisbank.html">kennisbank</a>.</p>
+      </div>
     </section>
   </main>
 
   <include src="./_partials/footer.html"></include>
+
+  <!-- The script (menu, arrows) starts when the page has loaded; a script in a template is not fetched before that. -->
+  <template id="app"><script src="./resources/scripts/app.js" type="module"></script></template>
+  <script>
+    addEventListener("load", () => document.body.append(document.getElementById("app").content.cloneNode(true)))
+  </script>
 </body>
 
 </html>
-
-

@@ -4,7 +4,7 @@
 // @author: lemone.com
 //
 
-$fontpath: "../fonts/";
+$fontpath: "../fonts" !default;
 
 // Font definitions
 
@@ -101,3 +101,22 @@ $fontpath: "../fonts/";
   src: url("#{$fontpath}/figtree/figtree-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+
+// What stands in for these fonts until they are in: Arial, stretched to their size and height, so no line moves when they
+// arrive. Only the letters both fonts have, so a sign that Greycliff lacks still comes from the next font in the list.
+@mixin stand-in($family, $weight, $size, $ascent, $descent, $names...) {
+  @font-face {
+    ascent-override: $ascent;
+    descent-override: $descent;
+    font-family: $family;
+    font-weight: $weight;
+    line-gap-override: 0%;
+    size-adjust: $size;
+    src: $names;
+    unicode-range: U+0020-007E, U+00C0-00FF;
+  }
+}
+
+@include stand-in("Greycliff stand-in", 400, 97.1%, 96.6%, 24.4%, local("Arial"), local("ArialMT"), local("Roboto"), local("Liberation Sans"));
+@include stand-in("Greycliff stand-in", 800, 96.1%, 99.3%, 33.1%, local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Liberation Sans Bold"));
+@include stand-in("Figtree stand-in", 400, 100.5%, 94.5%, 24.9%, local("Arial"), local("ArialMT"), local("Roboto"), local("Liberation Sans"));
