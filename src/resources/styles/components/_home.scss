@@ -616,10 +616,6 @@
     }
   }
 
-  &__only.parties__only {
-    @apply mt-0 text-sm lg:col-start-2;
-  }
-
   &__head {
     @apply mb-5 flex items-center justify-between px-[var(--pad)];
 
