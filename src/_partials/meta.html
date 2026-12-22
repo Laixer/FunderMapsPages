@@ -26,8 +26,8 @@
 
 <link rel="icon" type="image/x-icon" href="resources/images/fundermaps-favicon.ico">
 
-<!-- The home page brings its own styles and script (see index.html). -->
-<if condition="slug">
+<!-- The home page brings its own styles and script (see index.html), and so do the pages in its style (pages.scss). -->
+<if condition="slug && !['demo.html', 'api.html'].includes(slug)">
 <link href="./resources/styles/app.scss" rel="stylesheet" />
 <script src="./resources/scripts/app.js" type="module"></script>
 </if>

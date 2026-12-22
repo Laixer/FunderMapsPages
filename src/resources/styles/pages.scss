@@ -1,0 +1,32 @@
+// The stylesheet of the pages behind the home page (demo, gemeenten, woningcorporaties, funderingsrisico-aankoop-verkoop,
+// api): the shared styles plus the house style (_house.scss) and _page.scss, and of Tailwind only what these pages use. The
+// build puts it inside each page, as home.scss on the home page: one round trip less before the first paint.
+$fontpath: "/src/resources/fonts";
+
+@import url("tailwindcss") source(none);
+
+// Seen from the pages in src/, where this ends up.
+@source "./demo.html";
+@source "./gemeenten.html";
+@source "./woningcorporaties.html";
+@source "./funderingsrisico-aankoop-verkoop.html";
+@source "./api.html";
+@source "./_partials";
+
+@import "theme";
+
+@layer base {
+  @import "base";
+}
+
+@layer components {
+  @import "components/button";
+  @import "components/risk";
+  @import "components/house";
+  @import "components/page";
+  @import "components/menu";
+}
+
+@layer utilities {
+  @import "utilities";
+}

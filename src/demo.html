@@ -3,95 +3,103 @@
 
 <head>
   <include src="./_partials/meta.html" locals='{"title":"Zo ziet FunderMaps eruit als u bent ingelogd — FunderMaps","description":"Een rondleiding door de FunderMaps-kaart: funderingstype en funderingsrisico per pand, de zijbalk met pandinformatie en het funderingsrisicorapport als PDF.","slug":"demo.html","ogType":"website"}'></include>
+  <style type="text/scss">@import "./resources/styles/pages";</style>
   <meta name="robots" content="noindex, nofollow" />
 </head>
 
 <body>
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="./resources/fonts/greycliffcf-extrabold.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="./resources/fonts/figtree/figtree-latin.woff2">
   <include src="./_partials/header.html" locals='{"active":""}'></include>
 
-  <div class="absolute top-0 left-0 right-0 bottom-0 overflow-hidden -z-10">
-    <div class="absolute -top-11 right-[-625px] -z-10 w-[863px] lg:w-[1233px] lg:-top-16 lg:right-[-565px]">
-      <include src="./resources/svg/hero-bg.svg"></include>
-    </div>
-  </div>
+  <main class="home page">
+    <section id="hero" class="page__hero">
+      <div class="wrapper">
+        <span class="eyebrow">Rondleiding</span>
+        <h1>Zo ziet FunderMaps eruit als u bent ingelogd</h1>
+        <p>Een rondleiding door de kaart. U ziet per pand het funderingstype en het funderingsrisico, opent met één klik alle pandinformatie en downloadt het funderingsrisicorapport als PDF.</p>
+      </div>
+    </section>
 
-  <main class="relative overflow-hidden">
-    <section id="hero" class="section section--feature-blue | py-16 lg:py-24">
-      <div class="wrapper lg:grid lg:grid-cols-12">
-        <div class="lg:flex lg:flex-col lg:justify-center lg:col-span-8">
-          <span class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-white/10 text-white font-extrabold text-xs uppercase tracking-widest mb-4">
-            <span class="w-1.5 h-1.5 rounded-full bg-yellow-300"></span>
-            Rondleiding
-          </span>
+    <section id="content" class="band home-edge">
+      <div class="wrapper">
+        <div class="prose">
+          <span class="step">Stap 1</span>
+          <h2>Funderingstype per pand</h2>
+          <p>Zoek op adres of postcode en de kaart zoomt in op de buurt. Elk pand krijgt de kleur van zijn fundering: houten paal, houten paal met oplanger, betonnen paal of ondiepe fundering. De legenda maakt onderscheid tussen een vastgesteld funderingstype (uit onderzoek), een afgeleid type (uit vergelijkbare panden in dezelfde bouwkundige eenheid) en een indicatief type (een modelinschatting).</p>
+        </div>
+        <div><include src="./_partials/screen.html" locals='{"wide":"kaart-type","phone":"telefoon-type","alt":"FunderMaps-kaart van een oude binnenstad in 3D, panden gekleurd naar funderingstype, met links de legenda en de aantallen per type","altPhone":"De kaart op een telefoon: een oude binnenstad in 3D, panden gekleurd naar funderingstype","corners":""}'></include><p class="home-source">Kaartbeeld: OpenFreeMap, © OpenMapTiles, © OpenStreetMap; 3D Basisvoorziening (Kadaster, CC BY 4.0); BGT.</p></div>
+      </div>
+    </section>
 
-          <h1 class="mb-4 lg:mb-5 text-white">Zo ziet FunderMaps eruit als u bent ingelogd</h1>
+    <section class="band band--grey home-edge home-edge--2">
+      <div class="wrapper">
+        <div class="prose">
+          <span class="step">Stap 2</span>
+          <h2>Funderingsrisico in één oogopslag</h2>
+          <p>Kies het onderwerp Risico en zet de laag aan die u wilt zien: droogstand, ontwateringsdiepte, bacteriële aantasting, herstelkosten of de risico’s op basis van onderzoek. Elk pand krijgt een label van A (geen risico) tot en met E (aanzienlijk hoog risico). Zo ziet u direct waar in de buurt de aandacht nodig is.</p>
+        </div>
+        <div><include src="./_partials/screen.html" locals='{"wide":"kaart-risico","phone":"telefoon-risico","alt":"FunderMaps-kaart van een verzonnen buurt, panden gekleurd naar risicoklasse A tot en met E voor droogstand, met links de legenda en de andere risico’s","altPhone":"De kaart op een telefoon: de legenda van droogstand, klasse A tot en met E, boven een verzonnen buurt","corners":"home-frame--plain"}'></include><p class="home-source">Voorbeeldgegevens: de buurt en de cijfers zijn verzonnen.</p></div>
+      </div>
+    </section>
 
-          <p class="text-grey-300">
-            Een rondleiding door een buurt in Dordrecht. U ziet per pand het funderingstype en het funderingsrisico, opent met één klik alle pandinformatie en downloadt het funderingsrisicorapport als PDF.
-          </p>
+    <section class="band band--yellow home-edge">
+      <div class="wrapper">
+        <div class="prose">
+          <span class="step">Stap 3</span>
+          <h2>Alles over één pand in de zijbalk</h2>
+          <p>Klik op een pand en de zijbalk opent. Daar staan de pandgegevens, de locatie, de fundering (type, betrouwbaarheid, indicatieve herstelkosten en pandzakking) en de funderingsrisico’s met hun betrouwbaarheid. Is er onderzoek of herstel bekend, dan bekijkt u dat hier ook. Onderaan downloadt u het rapport.</p>
+        </div>
+        <div class="panels">
+          <figure>
+            <picture><source type="image/avif" srcset="./resources/images/app/pand-overzicht.avif"><img src="./resources/images/app/pand-overzicht.webp" width="764" height="1872" loading="lazy" alt="Zijbalk van een voorbeeldpand: risicoklasse, funderingstype, betrouwbaarheid, pandzakking en bouwjaar, het pand in het kort en de knop PDF downloaden"></picture>
+            <figcaption>Overzicht van het pand, met onderaan “PDF downloaden”</figcaption>
+          </figure>
+          <figure>
+            <picture><source type="image/avif" srcset="./resources/images/app/pand-fundering.avif"><img src="./resources/images/app/pand-fundering.webp" width="764" height="1138" loading="lazy" alt="Zijbalk met funderingstype, betrouwbaarheid, herstelkosten en pandzakking"></picture>
+            <figcaption>Fundering: type, betrouwbaarheid, herstelkosten en pandzakking</figcaption>
+          </figure>
+          <figure>
+            <picture><source type="image/avif" srcset="./resources/images/app/pand-risico.avif"><img src="./resources/images/app/pand-risico.webp" width="764" height="1872" loading="lazy" alt="Zijbalk met de funderingsrisico’s droogstand, ontwateringsdiepte en bacteriële aantasting, elk met betrouwbaarheid en uitleg"></picture>
+            <figcaption>Funderingsrisico: elk risico met label en betrouwbaarheid</figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <section id="content" class="section content | wrapper mt-10 mb-12 lg:mt-14 lg:mb-16 space-y-16">
-      <div class="space-y-5">
-        <span class="text-xs font-extrabold uppercase tracking-widest text-grey-400">Stap 1</span>
-        <h2>Funderingstype per pand</h2>
-        <p class="max-w-3xl">Zoek op adres of postcode en de kaart zoomt in op de buurt. Elk pand krijgt de kleur van zijn fundering: houten paal, houten paal met oplanger, betonnen paal of ondiepe fundering. De legenda maakt onderscheid tussen een vastgesteld funderingstype (uit onderzoek), een afgeleid type (uit vergelijkbare panden in dezelfde bouwkundige eenheid) en een indicatief type (een modelinschatting).</p>
-        <img src="./resources/images/demo/kaart-funderingstype.webp" alt="FunderMaps-kaart van een buurt in Dordrecht, panden gekleurd naar funderingstype, met de legenda links en de pandinformatie rechts" loading="lazy" class="w-full rounded-2xl border border-grey-300 shadow-sm">
-      </div>
-
-      <div class="space-y-5">
-        <span class="text-xs font-extrabold uppercase tracking-widest text-grey-400">Stap 2</span>
-        <h2>Funderingsrisico in één oogopslag</h2>
-        <p class="max-w-3xl">Wissel naar de kaart Risico en zet de laag aan die u wilt zien: droogstand, ontwateringsdiepte, bacteriële aantasting, herstelkosten of de risico’s op basis van onderzoek. Elk pand krijgt een label van A (geen risico) tot en met E (aanzienlijk hoog risico). Zo ziet u direct waar in de buurt de aandacht nodig is.</p>
-        <img src="./resources/images/demo/kaart-risico.webp" alt="FunderMaps-kaart van dezelfde buurt, panden gekleurd naar risicoklasse A tot en met E voor ontwateringsdiepte" loading="lazy" class="w-full rounded-2xl border border-grey-300 shadow-sm">
-      </div>
-
-      <div class="space-y-5">
-        <span class="text-xs font-extrabold uppercase tracking-widest text-grey-400">Stap 3</span>
-        <h2>Alles over één pand in de zijbalk</h2>
-        <p class="max-w-3xl">Klik op een pand en de zijbalk opent. Daar staan de pandgegevens, de locatie, de fundering (type, betrouwbaarheid, indicatieve herstelkosten en pandzakking) en de funderingsrisico’s met hun betrouwbaarheid. Is er onderzoek of herstel bekend, dan bekijkt u dat hier ook. Onderaan downloadt u het rapport.</p>
-        <div class="grid gap-6 sm:grid-cols-3">
-          <figure class="space-y-2">
-            <img src="./resources/images/demo/zijbalk-pand.webp" alt="Zijbalk met pandinformatie en de knop PDF downloaden" loading="lazy" class="w-full rounded-2xl border border-grey-300 shadow-sm">
-            <figcaption class="text-sm text-grey-400 opacity-100">Overzicht van het pand, met onderaan “PDF downloaden”</figcaption>
-          </figure>
-          <figure class="space-y-2">
-            <img src="./resources/images/demo/zijbalk-fundering.webp" alt="Zijbalk met funderingstype, betrouwbaarheid, herstelkosten en pandzakking" loading="lazy" class="w-full rounded-2xl border border-grey-300 shadow-sm">
-            <figcaption class="text-sm text-grey-400 opacity-100">Fundering: type, betrouwbaarheid, herstelkosten en pandzakking</figcaption>
-          </figure>
-          <figure class="space-y-2">
-            <img src="./resources/images/demo/zijbalk-risico.webp" alt="Zijbalk met de funderingsrisico’s droogstand, ontwateringsdiepte en bacteriële aantasting" loading="lazy" class="w-full rounded-2xl border border-grey-300 shadow-sm">
-            <figcaption class="text-sm text-grey-400 opacity-100">Funderingsrisico: elk risico met label en betrouwbaarheid</figcaption>
-          </figure>
+    <section class="band band--blue home-gradient home-edge home-edge--2">
+      <div class="wrapper">
+        <div class="prose">
+          <span class="step">Stap 4</span>
+          <h2>Het funderingsrisico&shy;rapport als PDF</h2>
+          <p>Met “PDF downloaden” maakt FunderMaps direct een funderingsrisicorapport van het pand. Het rapport bundelt de samenvatting, een leeswijzer voor de risicocategorieën en de betrouwbaarheid, de pandgegevens, de locatie en ondergrond, de fundering, bekend herstel en de afzonderlijke funderingsrisico’s. Klaar om te delen of bij een dossier te voegen.</p>
         </div>
-      </div>
-
-      <div class="space-y-5">
-        <span class="text-xs font-extrabold uppercase tracking-widest text-grey-400">Stap 4</span>
-        <h2>Het funderingsrisicorapport als PDF</h2>
-        <p class="max-w-3xl">Met “PDF downloaden” maakt FunderMaps direct een funderingsrisicorapport van het pand. Het rapport bundelt de samenvatting, een leeswijzer voor de risicocategorieën en de betrouwbaarheid, de pandgegevens, de locatie en ondergrond, de fundering, bekend herstel en de afzonderlijke funderingsrisico’s. Klaar om te delen of bij een dossier te voegen.</p>
-        <div class="grid gap-6 grid-cols-2 lg:grid-cols-4">
-          <img src="./resources/images/demo/rapport-1.webp" alt="Rapport, pagina 1: samenvatting" loading="lazy" class="w-full rounded-xl border border-grey-300 shadow-sm">
-          <img src="./resources/images/demo/rapport-2.webp" alt="Rapport, pagina 2: hoe leest u dit rapport" loading="lazy" class="w-full rounded-xl border border-grey-300 shadow-sm">
-          <img src="./resources/images/demo/rapport-3.webp" alt="Rapport, pagina 3: pand en locatie" loading="lazy" class="w-full rounded-xl border border-grey-300 shadow-sm">
-          <img src="./resources/images/demo/rapport-4.webp" alt="Rapport, pagina 4: fundering en funderingsherstel" loading="lazy" class="w-full rounded-xl border border-grey-300 shadow-sm">
+        <div>
+          <div class="sheets">
+            <picture><source type="image/avif" srcset="./resources/images/app/rapport-1.avif"><img src="./resources/images/app/rapport-1.webp" width="800" height="1130" loading="lazy" alt="Rapport, pagina 1: samenvatting en leeswijzer"></picture>
+            <picture><source type="image/avif" srcset="./resources/images/app/rapport-2.avif"><img src="./resources/images/app/rapport-2.webp" width="800" height="1130" loading="lazy" alt="Rapport, pagina 2: pand, locatie en fundering"></picture>
+            <picture><source type="image/avif" srcset="./resources/images/app/rapport-3.avif"><img src="./resources/images/app/rapport-3.webp" width="800" height="1130" loading="lazy" alt="Rapport, pagina 3: funderingstypen in de wijk, funderingsherstel en bouwjaar"></picture>
+            <picture><source type="image/avif" srcset="./resources/images/app/rapport-4.avif"><img src="./resources/images/app/rapport-4.webp" width="800" height="1130" loading="lazy" alt="Rapport, pagina 4: funderingsrisico’s met betrouwbaarheid en vervolgstappen"></picture>
+          </div>
+          <p class="home-source">Adres, pand en gegevens in stap 2, 3 en 4 van deze rondleiding zijn voorbeeldgegevens.</p>
         </div>
-        <p class="text-sm text-grey-400">Adres en pandnummer zijn in deze rondleiding onherkenbaar gemaakt.</p>
-      </div>
-
-      <div class="flex flex-wrap gap-3">
-        <a href="mailto:info@fundermaps.com?subject=Toegang%20FunderMaps" class="button button-primary">
-          Vraag toegang aan
-          <div class="button-arrow"><include src="./resources/svg/arrow-right-icon.svg"></include></div>
-        </a>
-        <a href="https://maps.fundermaps.com" class="button button-outline-primary">Naar de kaart</a>
+        <div class="actions">
+          <a href="mailto:info@fundermaps.com?subject=Toegang%20FunderMaps" class="button button-primary">
+            Vraag toegang aan
+            <span class="button-arrow"><include src="./resources/svg/arrow-right-icon.svg"></include></span>
+          </a>
+          <a href="https://maps.fundermaps.com" class="button home-button-outline">Naar de kaart</a>
+        </div>
       </div>
     </section>
   </main>
 
   <include src="./_partials/footer.html"></include>
+<!-- The script (menu) starts when the page has loaded; a script in a template is not fetched before that. -->
+<template id="app"><script src="./resources/scripts/app.js" type="module"></script></template>
+<script>
+  addEventListener("load", () => document.body.append(document.getElementById("app").content.cloneNode(true)))
+</script>
 </body>
 
 </html>

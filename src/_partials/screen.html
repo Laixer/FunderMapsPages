@@ -1,0 +1,11 @@
+<!-- A screen of the map: the desktop one, and on a phone a phone's. `corners`: the golden corners behind it. -->
+<div class="home-frame {{ corners }}">
+  <picture class="home-frame__screen">
+    <source type="image/avif" srcset="./resources/images/app/{{ wide }}-1180.avif 1180w, ./resources/images/app/{{ wide }}-1770.avif 1770w" sizes="(min-width: 76rem) 73.75rem, 95vw">
+    <img src="./resources/images/app/{{ wide }}-1180.webp" width="1440" height="860" loading="lazy" alt="{{ alt }}">
+  </picture>
+  <picture class="home-phone">
+    <source type="image/avif" srcset="./resources/images/app/{{ phone }}-520.avif 520w, ./resources/images/app/{{ phone }}-780.avif 780w" sizes="82vw">
+    <img src="./resources/images/app/{{ phone }}-780.webp" width="780" height="1120" loading="lazy" alt="{{ altPhone }}">
+  </picture>
+</div>
