@@ -2,7 +2,7 @@
 """Give a standalone documentation page the site header and footer.
 
 The documentation pages (informatiestandaard*, hoe-het-model-werkt*, begrippen-en-standaarden,
-api-documentatie, funderingsrisico-aankoop-verkoop) carry their own inline <style> and were built
+api-documentatie) carry their own inline <style> and were built
 without the site chrome. This script, run on such a page in place:
 
 - scopes every rule of the page's <style> under `.doc` (`body` becomes `.doc`), so the page keeps its

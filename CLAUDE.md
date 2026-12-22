@@ -57,7 +57,7 @@ Flat config in `eslint.config.js`: `@eslint/js` recommended + `eslint-config-pre
 - **Language**: page copy is Dutch; code identifiers and comments are English.
 
 ## Home page (`index.html`)
-Styles in `components/_home.scss`: the house style (blue to navy with contour lines, Greycliff headings, Figtree text, viewfinder,
+Styles in `components/_house.scss` and `_home.scss`: the house style (blue to navy with contour lines, Greycliff headings, Figtree text, viewfinder,
 golden corners); sections meet in a soft edge (`home-edge`), like ground layers. One building runs through the page: the story follows
 it in five steps, and the hero's picture returns at "De richting". The labels there are placed in shares of the picture, for two crops:
 wide, and `straat-smal` below 40rem. They carry a meaning: green = today per building, white = on the map today, dashed = the direction,
@@ -68,6 +68,17 @@ does not hold the home styles). The hero's picture is preloaded: keep the phone 
 same. The fonts are asked for in the body, since a preload in the head holds up the first paint. The script starts after `load`, from a
 `<template>`. The shapes of the first screen are data URLs in `components/_shapes.scss`.
 `data-illustration` keeps made-up examples out of llms-full.txt.
+
+## The pages behind the home page
+`demo.html`, `gemeenten.html`, `woningcorporaties.html`, `funderingsrisico-aankoop-verkoop.html` and `api.html` have the home page's
+house style, quieter: `styles/pages.scss` (inside each page, as on the home page) with `components/_house.scss` (shared with the home
+page: surface, soft edge, links, the application's screen, the closing section) and `components/_page.scss` (`<main class="home page">`,
+a row of `band`s, cards, steps, letters). Light only. A new page of this kind: its own `<style>` and script line, a `@source` line in
+`pages.scss`, and its slug in the condition in `_partials/meta.html`.
+**Pictures** (`images/app/`, `_partials/screen.html`): real screens of the products. `kaart-type*` and `telefoon-type*` are the public
+map as a guest sees it, without street and place names. The risk map, the building panel and the report show a town, an address and
+figures that are made up, and the page says so ("Voorbeeldgegevens"). Never a signed-in screen with real data. The three risk colours
+D, C and B carry dark letters: white does not have enough contrast on them.
 
 ## Stand van het Land (`stand-van-het-land.html`)
 

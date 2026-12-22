@@ -221,6 +221,12 @@ Weet u zelf meer over een fundering? Doe een melding. Meer lezen? Kijk in de ken
 
 URL: https://fundermaps.com/woningcorporaties.html
 
+FunderMaps · voor woningcorporaties
+
+## Funderingsrisico in uw woningbezit: van inzicht naar regie
+
+Welke complexen staan op een kwetsbare fundering, waar is onderzoek nodig en wat kan wachten? FunderMaps, de Nationale Database Funderingen, geeft u per pand een risicoklasse en helpt u de stap te zetten naar een onderbouwde aanpak: in uw portefeuillestrategie, bij onderhoud en verduurzaming, en bij verkoop.
+
 In het kort
 
 ### Eén beeld van de fundering onder uw bezit
@@ -246,6 +252,7 @@ Onderbouwd
 Onderzoeken, hersteldata en risicoklassen staan bij het pand. Bij verkoop, onderhoud of een vraag van een huurder ligt de onderbouwing klaar.
 
 De kaart: elk pand gekleurd naar risicoklasse, met de gegevens per pand ernaast.
+Voorbeeldgegevens: de panden, het adres en de cijfers zijn verzonnen.
 
 Wat u krijgt
 
@@ -361,7 +368,8 @@ Zo werkt u ermee
 
 ### Op de kaart en in uw eigen systemen
 
-De kaart: elk pand gekleurd naar funderingstype, met de gegevens per pand ernaast.
+De kaart: elk pand gekleurd naar funderingstype, met de legenda ernaast.
+Kaartbeeld: OpenFreeMap, © OpenMapTiles, © OpenStreetMap; 3D Basisvoorziening (Kadaster, CC BY 4.0); BGT.
 
 #### De kaart
 
@@ -381,13 +389,23 @@ Kennismaken
 
 In een kennismaking laten wij zien wat er over uw bezit bekend is en welke aanpak daarbij past.
 
-Plan een kennismaking →
+Plan een kennismaking
+
+FunderMaps · Nationale Database Funderingen · december 2026.
+
+fundermaps.com · Voor gemeenten · Stand van het land · Hoe het model werkt · Funderingsrisico bij aankoop en verkoop · Nationaal Herstelregister
 
 ---
 
 # FunderMaps voor gemeenten: de GemeenteScan
 
 URL: https://fundermaps.com/gemeenten.html
+
+FunderMaps · voor gemeenten
+
+## De fundering onder uw gemeente, per pand vastgesteld
+
+Met de GemeenteScan stelt FunderMaps, de Nationale Database Funderingen, voor elk pand in uw gemeente het funderingstype gedetailleerd en met hoge betrouwbaarheid vast. De funderingsrisico's worden inzichtelijk, zodat beheer en ontwikkeling de juiste randvoorwaarden meekrijgen.
 
 In het kort
 
@@ -413,7 +431,8 @@ Randvoorwaarden
 
 Het funderingsrisico wordt een vast gegeven in uw plannen voor de openbare ruimte, het grondwater en nieuwe ontwikkelingen.
 
-De kaart: elk pand gekleurd naar funderingstype, met de gegevens per pand ernaast.
+De kaart: elk pand gekleurd naar funderingstype, met de legenda ernaast.
+Kaartbeeld: OpenFreeMap, © OpenMapTiles, © OpenStreetMap; 3D Basisvoorziening (Kadaster, CC BY 4.0); BGT.
 
 Wat u krijgt
 
@@ -533,6 +552,7 @@ Zo werkt u ermee
 ### Op de kaart en in uw eigen systemen
 
 De kaart: elk pand gekleurd naar risicoklasse, met de gegevens per pand ernaast.
+Voorbeeldgegevens: de panden, het adres en de cijfers zijn verzonnen.
 
 #### De kaart
 
@@ -552,13 +572,23 @@ Kennismaken
 
 In een kennismaking laten wij zien wat er over uw gemeente bekend is en wat een GemeenteScan daaraan toevoegt.
 
-Plan een kennismaking →
+Plan een kennismaking
+
+FunderMaps · Nationale Database Funderingen · december 2026.
+
+fundermaps.com · Voor woningcorporaties · Stand van het land · Hoe het model werkt · Nationaal Herstelregister
 
 ---
 
 # Funderingsrisico bij aankoop, verkoop en taxatie
 
 URL: https://fundermaps.com/funderingsrisico-aankoop-verkoop.html
+
+FunderMaps · aankoop, verkoop en taxatie
+
+## Funderingsrisico bij aankoop, verkoop en taxatie
+
+Bij het kopen, verkopen, taxeren en financieren van een woning hoort een funderingsrisicoklasse van A tot en met E. Op deze pagina leest u wat die klasse betekent, wanneer een verkennend funderingsonderzoek (QuickScan) nodig is en hoe een onderzoek de klasse bijstelt. Voor huiseigenaren en voor professionals.
 
 In het kort
 
@@ -664,7 +694,7 @@ Laag geen vervolg · Midden monitoring of maatwerk uit het verkennend onderzoek 
 
 erkende bureaus voor verkennend onderzoek
 
-Verkennend onderzoek aanvragen →
+Verkennend onderzoek aanvragen
 
 STAP 3
 
@@ -705,8 +735,10 @@ Direct Slecht
 
 erkende funderingsonderzoeksbureaus
 
-Fase 1 aanvragen →
-Fase 2 aanvragen →
+Fase 1 aanvragen
+
+Fase 2 aanvragen
+
 Aanvraag bij erkende bureaus in uw regio.
 
 Stap 1, 2 en 3 in samenhang
@@ -714,6 +746,8 @@ Stap 1, 2 en 3 in samenhang
 ### Wat een verkennend of uitgebreid funderingsonderzoek met het funderingsrisicorapport doet
 
 Het funderingsrisicorapport (FRR) bepaalt óf een verkennend funderingsonderzoek nodig is. Ligt er eenmaal onderzoek, dan is dát leidend: het certificaat ligt op het FRR, en het FRR wordt op basis van de uitkomst bijgesteld. Dat geldt voor het verkennend funderingsonderzoek (stap 2) en op dezelfde manier voor het uitgebreide funderingsonderzoek Fase 1 en/of 2 (stap 3).
+
+Voorbeeldgegevens: het pand en de cijfers zijn verzonnen.
 
 Stap 1
 
@@ -828,7 +862,7 @@ Drie signalen zijn een reden om een verkennend funderingsonderzoek te laten doen
 
 - Scheve vloeren of een zichtbaar scheef huis
 
-Verkennend onderzoek aanvragen →
+Verkennend onderzoek aanvragen
 
 Waar vindt u de risicoklasse? De klasse komt uit FunderMaps en is zichtbaar voor makelaars en taxateurs. Bij een taxatie levert het NWWI het funderingsrisicorapport automatisch mee. Er is geen openbare website waar u de klasse per adres kunt opzoeken.
 
@@ -1021,6 +1055,12 @@ NHG spreekt van een “erkende deskundige” en sluit aan bij een certificerings
 - KCAF/PAO Praktijkcursus funderingsonderzoek
 
 - PAOTM Aanpak funderingsproblematiek
+
+FunderMaps · Nationale Database Funderingen · november 2026.
+
+Bronnen: KCAF, richtlijn Funderingen onder gebouwen (22 november 2022) en het Addendum QuickScan; NRVT, model taxatierapport woonruimte per 1 april 2026; NHG, toetskader funderingsrisico (gepubliceerd 26 oktober 2026) en Voorwaarden en Normen 2027. Het stappenschema is geen officieel NHG-document. Kosten en doorlooptijden zijn indicatief.
+
+fundermaps.com · Informatiestandaard · Hoe het model werkt · Nationaal Herstelregister
 
 ---
 

@@ -1,0 +1,680 @@
+// The pages behind the home page: its house style (_house.scss), quieter, since these are pages to read. A page is a row of
+// bands that meet in a soft edge; <main class="home page">. White cards, the yellow band as the warm surface, one or two
+// blue ones. The class names inside a band are those of the pages themselves (stage, map, terms, rel).
+
+.page {
+  // Outcome of the verkennend funderingsonderzoek, and the quality from the uitgebreid funderingsonderzoek.
+  --low: #28b57c;
+  --mid: #f29d12;
+  --high: #cf2f3c;
+  --q1: #8fdc4f;
+  --q2: #cddc4f;
+  --q3: #c8b44a;
+  --q4: #935326;
+  --q5: #7a2a2a;
+
+  h1 {
+    font-size: clamp(2.125rem, 1.5rem + 2.7vw, 4rem);
+    line-height: 1.05;
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.75rem);
+    line-height: 1.1;
+  }
+
+  h3 {
+    font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  }
+
+  // A long Dutch word breaks rather than runs off a small phone: at its &shy;, else wherever the line ends.
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: break-word;
+  }
+
+  // A link in the text, wherever it stands.
+  li a,
+  td a {
+    @apply inline text-green-400;
+  }
+
+  // An address too long for the line breaks inside it.
+  p a,
+  li a {
+    overflow-wrap: anywhere;
+  }
+
+  ul,
+  ol {
+    @apply grid gap-1.5 pl-5;
+  }
+
+  ul {
+    @apply list-disc;
+  }
+
+  ol {
+    @apply list-decimal;
+  }
+
+  li {
+    @apply leading-relaxed;
+  }
+
+  li::marker {
+    @apply text-blue-300;
+  }
+
+  strong {
+    @apply font-extrabold text-blue-900;
+  }
+
+  .small {
+    @apply text-sm leading-relaxed;
+  }
+
+  .actions {
+    @apply flex flex-wrap gap-3;
+  }
+
+  // ---- the opening ----
+  &__hero {
+    @apply relative isolate;
+
+    background: linear-gradient(200deg, var(--color-blue-900), #134a75 55%, #0a6693);
+    padding-bottom: calc(clamp(1.25rem, 4vw, 3.75rem) + 3rem);
+    padding-top: 3rem;
+
+    @media (min-width: 64rem) {
+      padding-bottom: 8rem;
+      padding-top: 5rem;
+    }
+
+    &::before {
+      @apply pointer-events-none absolute inset-0 -z-10;
+
+      background: url("#{$contour}") right -11rem top -7rem / 58rem no-repeat;
+      content: "";
+      opacity: 0.14;
+
+      @media (max-width: 40rem) {
+        background-position: right -13rem top -5rem;
+        background-size: 34rem;
+      }
+    }
+
+    h1 {
+      @apply max-w-4xl text-white;
+    }
+
+    p {
+      @apply mt-5 max-w-3xl text-lg text-white;
+    }
+
+    // Where the page goes.
+    nav {
+      @apply mt-7 flex flex-wrap gap-2.5;
+    }
+
+    nav a {
+      @apply inline-flex min-h-11 items-center rounded-full border border-white/50 bg-blue-900/20 px-4 text-sm font-semibold text-white no-underline;
+
+      &:hover {
+        @apply border-white bg-white/10;
+      }
+    }
+  }
+
+  .eyebrow {
+    @apply mb-3 block text-xs font-extrabold tracking-widest text-blue-300 uppercase;
+  }
+
+  &__hero .eyebrow {
+    @apply mb-4 flex w-fit items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-white;
+
+    &::before {
+      @apply h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-300;
+
+      content: "";
+    }
+  }
+
+  // Where you are in the tour.
+  .step {
+    @apply mb-4 block w-fit rounded-full bg-blue-900 px-4 py-1.5 font-sans text-base leading-6 font-extrabold tracking-normal text-white;
+  }
+
+  .band--blue .step {
+    @apply bg-white text-blue-900;
+  }
+
+  // ---- a band ----
+  .band {
+    @apply bg-white pt-14 lg:pt-20;
+
+    padding-bottom: calc(clamp(1.25rem, 4vw, 3.75rem) + 3rem);
+
+    @media (min-width: 64rem) {
+      padding-bottom: 8.5rem;
+    }
+
+    // Everything in it stands one step apart.
+    > .wrapper {
+      @apply grid gap-8 lg:gap-10;
+
+      > * {
+        @apply min-w-0;
+      }
+    }
+
+    &--grey {
+      @apply bg-grey-100;
+    }
+
+    &--yellow {
+      @apply bg-yellow-300 text-blue-900;
+
+      .eyebrow {
+        @apply text-blue-900;
+      }
+    }
+
+    &--blue {
+      background: linear-gradient(165deg, var(--color-blue-300), #14507d 38%, var(--color-blue-900));
+
+      > .wrapper > .prose,
+      > .wrapper > .home-source {
+        @apply text-white;
+      }
+
+      > .wrapper > .prose strong,
+      .eyebrow {
+        @apply text-white;
+      }
+
+      > .wrapper .prose a {
+        @apply text-white;
+      }
+
+      > .wrapper .prose li::marker {
+        @apply text-yellow-300;
+      }
+
+      .card .eyebrow {
+        @apply text-blue-300;
+      }
+    }
+  }
+
+  .prose {
+    @apply max-w-3xl;
+
+    p,
+    ul,
+    pre {
+      @apply mt-4;
+    }
+
+    p {
+      @apply text-lg;
+    }
+
+    .small,
+    .home-source {
+      @apply text-sm;
+    }
+  }
+
+  .home-source {
+    @apply mt-4 text-sm;
+  }
+
+  figcaption {
+    @apply mt-5 px-0 opacity-100;
+
+    + .home-source {
+      @apply mt-1;
+    }
+  }
+
+  // The golden corners need room above the picture.
+  .grid3 + .shotfig {
+    @apply mt-4 lg:mt-8;
+  }
+
+  // ---- cards ----
+  .grid2,
+  .grid3 {
+    @apply grid gap-5 lg:gap-6;
+  }
+
+  .grid2 {
+    @apply lg:grid-cols-2;
+  }
+
+  .grid3 {
+    @apply md:grid-cols-3;
+
+    @media (max-width: 63.99rem) {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    }
+  }
+
+  .card {
+    @apply grid min-w-0 content-start gap-3 rounded-2xl border border-grey-200 bg-white p-6 text-grey-400 shadow-card lg:p-7;
+  }
+
+  .card .button {
+    @apply w-fit;
+  }
+
+  .band--blue .card,
+  .band--yellow .card {
+    @apply border-transparent;
+  }
+
+  .icon {
+    @apply mb-1 block h-14 w-14;
+
+    svg {
+      @apply h-full w-full;
+    }
+  }
+
+  // Whom a product is for: at the foot of its card, on one line with the card beside it.
+  .card__for {
+    @apply mt-auto border-t border-grey-200 pt-3 text-sm;
+  }
+
+  .card--product {
+    grid-template-rows: auto auto auto 1fr;
+  }
+
+  .pill {
+    @apply inline-block w-fit rounded-full bg-blue-100 px-3 py-1 font-sans text-xs leading-5 font-extrabold tracking-wide text-blue-900;
+
+    &.ok {
+      @apply bg-green-100 text-green-400;
+    }
+
+    &.note {
+      @apply bg-yellow-300;
+    }
+  }
+
+  // What to know before you go on.
+  .callout {
+    @apply grid gap-3 rounded-2xl border border-yellow-300 bg-yellow-100 p-6 text-blue-900 lg:p-8;
+  }
+
+  .check {
+    @apply list-none gap-2.5 pl-0;
+
+    li {
+      @apply relative pl-8;
+
+      &::before {
+        @apply absolute top-1 left-0 h-5 w-5 rounded-full;
+
+        background: #28cc8b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23191e3c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 10.500l2.700 2.700L14 7.500'/%3E%3C/svg%3E");
+        content: "";
+      }
+    }
+  }
+
+  // ---- letters and outcomes ----
+  .badges {
+    @apply flex flex-wrap items-center gap-1.5;
+  }
+
+  .cls {
+    @apply inline-flex h-8 min-w-8 items-center justify-center rounded-lg px-1.5 font-sans text-base leading-none font-extrabold text-blue-900;
+
+    @each $c, $letter in (a: A, b: B, c: C, d: D, e: E) {
+      &.#{$c} {
+        background: var(--svl-risk-#{$letter});
+      }
+    }
+
+    &.a,
+    &.e {
+      @apply text-white;
+    }
+  }
+
+  .stage__next p .cls {
+    @apply h-6 min-w-6 rounded-md text-sm;
+  }
+
+  .out {
+    @apply inline-block rounded-full px-3 py-1 text-sm leading-5 font-extrabold whitespace-nowrap text-blue-900;
+
+    @each $o in low, mid, high, q1, q2, q3, q4, q5 {
+      &.#{$o} {
+        background: var(--#{$o});
+      }
+    }
+
+    &.high,
+    &.q4,
+    &.q5 {
+      @apply text-white;
+    }
+  }
+
+  .rel {
+    @apply inline-block rounded-full border border-blue-300 px-3 py-0.5 text-sm font-semibold;
+
+    &.ind {
+      @apply bg-white text-blue-900;
+    }
+
+    &.der {
+      @apply bg-blue-300 text-white;
+    }
+
+    &.est {
+      @apply border-blue-900 bg-blue-900 text-white;
+    }
+  }
+
+  // ---- the plan in three steps ----
+  .plan {
+    @apply grid gap-5 lg:grid-cols-3 lg:gap-6;
+  }
+
+  .stage {
+    @apply grid min-w-0 content-start gap-4 rounded-2xl bg-white p-6 text-grey-400 shadow-card-hover lg:p-7;
+
+    h4 {
+      @apply mt-2 font-sans text-base leading-tight tracking-normal;
+    }
+
+    &__head {
+      @apply flex items-center gap-4;
+
+      p {
+        @apply mt-1 text-sm leading-snug;
+      }
+    }
+
+    &__no {
+      @apply grid h-14 w-14 shrink-0 content-center justify-items-center rounded-full bg-blue-900 font-sans font-extrabold tracking-wider text-white;
+
+      font-size: 0.625rem;
+      line-height: 1.1;
+
+      b {
+        @apply block text-xl leading-none tracking-normal;
+      }
+    }
+
+    &__facts {
+      @apply grid grid-cols-2 gap-4 border-y border-grey-200 py-3;
+
+      span {
+        @apply block text-sm leading-snug;
+      }
+
+      strong {
+        @apply font-sans tracking-normal;
+      }
+    }
+
+    &__next,
+    &__where {
+      @apply grid gap-2 rounded-xl p-4 text-blue-900;
+
+      h4 {
+        @apply mt-0;
+      }
+
+      p,
+      li {
+        @apply text-base leading-relaxed;
+      }
+    }
+
+    &__next {
+      @apply bg-yellow-100;
+    }
+
+    &__where {
+      @apply bg-green-100;
+    }
+
+    .button {
+      @apply w-fit;
+    }
+  }
+
+  .terms {
+    @apply grid gap-2;
+
+    > div {
+      @apply grid grid-cols-[7rem_1fr] items-center gap-3 text-sm;
+    }
+
+    .out {
+      @apply text-center;
+    }
+  }
+
+  // From the outcome of a research to the letter.
+  .map {
+    @apply grid gap-2;
+
+    &__row {
+      @apply grid items-center gap-x-3 gap-y-2 rounded-xl border border-grey-200 px-4 py-2.5;
+
+      grid-template-columns: 8.5rem 1.2rem 5rem 1fr;
+
+      .out {
+        @apply text-center;
+      }
+
+      @media (max-width: 34rem) {
+        grid-template-columns: 8.5rem 1fr;
+
+        .arrow {
+          @apply hidden;
+        }
+
+        .what {
+          grid-column: 1 / -1;
+        }
+      }
+    }
+  }
+
+  // ---- tables and questions ----
+  .scroll {
+    @apply overflow-x-auto;
+  }
+
+  table {
+    @apply w-full border-collapse;
+  }
+
+  th,
+  td {
+    @apply border-b border-grey-200 py-3 pr-4 text-left align-top leading-relaxed last:pr-0;
+  }
+
+  tr:last-child td {
+    @apply border-b-0;
+  }
+
+  // An address in a cell breaks; letters in a cell stay side by side.
+  td:last-child {
+    overflow-wrap: anywhere;
+  }
+
+  td .badges {
+    @apply flex-nowrap;
+  }
+
+  thead th {
+    @apply font-sans text-sm font-extrabold text-blue-900;
+  }
+
+  details {
+    @apply border-t-2 border-blue-900/15;
+
+    &:last-child {
+      @apply border-b-2;
+    }
+
+    p {
+      @apply max-w-3xl pb-5;
+    }
+  }
+
+  summary {
+    @apply flex min-h-14 cursor-pointer list-none items-center justify-between gap-5 py-3 font-sans text-lg leading-snug font-extrabold tracking-normal text-blue-900;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      @include home-arrow(0.85rem);
+
+      @apply text-green-400;
+
+      transform: rotate(135deg);
+    }
+  }
+
+  details[open] summary::after {
+    transform: rotate(-45deg);
+  }
+
+  // ---- rows on the yellow band, as "En dan besluit u" on the home page ----
+  .rows > div {
+    @apply grid gap-x-10 gap-y-2 border-t-2 border-blue-900/20 py-5 lg:grid-cols-[22rem_1fr] lg:py-6;
+
+    p {
+      @apply lg:text-lg;
+    }
+  }
+
+  // ---- the application's screens ----
+  .home-frame {
+    @apply isolate;
+
+    &::before,
+    &::after {
+      z-index: -1;
+    }
+
+    // The corners stand behind one screen of a page.
+    &--plain::before,
+    &--plain::after {
+      @apply hidden;
+    }
+
+    // The part of a phone's screen that is shown is the whole picture here.
+    .home-phone {
+      aspect-ratio: 780 / 1120;
+    }
+  }
+
+  .panels {
+    @apply grid gap-8 sm:grid-cols-3 sm:gap-5 lg:gap-10;
+
+    @media (max-width: 39.99rem) {
+      @apply mx-auto w-full max-w-xs;
+    }
+
+    img {
+      @apply block h-auto w-full rounded-2xl shadow-card-hover;
+    }
+
+    figcaption {
+      @apply mt-3 text-sm leading-snug;
+    }
+  }
+
+  // Beside a page's own text the top of each panel is enough on a phone.
+  .panels--short img {
+    @media (max-width: 39.99rem) {
+      @apply object-cover object-top;
+
+      aspect-ratio: 764 / 1000;
+    }
+  }
+
+  // The report's pages: white sheets, so they stand on the blue.
+  .sheets {
+    @apply grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6;
+
+    img {
+      @apply block h-auto w-full rounded-md bg-white shadow-card-hover;
+    }
+
+    &--two {
+      @apply lg:grid-cols-2;
+    }
+  }
+
+  .beside {
+    @apply grid items-center gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-16;
+
+    &--even {
+      @apply items-start lg:grid-cols-[1fr_1.25fr] lg:gap-12;
+    }
+  }
+
+  .code {
+    @apply overflow-x-auto rounded-2xl border border-white/20 bg-blue-900 p-5 font-mono text-[0.8125rem] leading-relaxed text-white lg:p-7;
+  }
+
+  // The page's own last lines: its date, its sources, where else to go.
+  .notes {
+    @apply grid gap-3 border-t border-grey-300 pt-6;
+  }
+
+  // ---- the closing section ----
+  .close {
+    @apply pt-20 pb-16 lg:pt-28 lg:pb-20;
+
+    h2 {
+      font-size: clamp(2rem, 1.5rem + 2.1vw, 3.25rem);
+      line-height: 1.08;
+    }
+
+    .eyebrow,
+    strong,
+    code {
+      @apply text-white;
+    }
+
+    code {
+      @apply bg-white/10;
+    }
+
+    p {
+      @apply max-w-3xl text-lg;
+    }
+
+    .small {
+      @apply text-base;
+    }
+
+    .actions,
+    .prose > .button {
+      @apply mt-8;
+    }
+
+    .notes {
+      @apply mt-14 border-white/25;
+
+      p {
+        @apply mt-0 text-base;
+      }
+    }
+  }
+}
