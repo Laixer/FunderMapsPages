@@ -32,10 +32,10 @@ h2 {
   @apply text-3xl lg:leading-[1.1];
 
   .content & + :not([hidden]) {
-    --content-spacing-top: 0.75rem; // stylelint-disable-line number-leading-zero, number-no-trailing-zeros
+    --content-spacing-top: 0.75rem;
 
     @media (min-width: 48rem) {
-      --content-spacing-top: 1.25rem; // stylelint-disable-line number-leading-zero, number-no-trailing-zeros
+      --content-spacing-top: 1.25rem;
     }
   }
 }
@@ -44,7 +44,7 @@ h3 {
   @apply text-2xl lg:leading-[1.1];
 
   .content & + :not([hidden]) {
-    --content-spacing-top: 0.75rem; // stylelint-disable-line number-leading-zero, number-no-trailing-zeros
+    --content-spacing-top: 0.75rem;
   }
 }
 
@@ -52,7 +52,7 @@ h4 {
   @apply text-xl lg:leading-[1.1];
 
   .content & + :not([hidden]) {
-    --content-spacing-top: 0.75rem; // stylelint-disable-line number-leading-zero, number-no-trailing-zeros
+    --content-spacing-top: 0.75rem;
   }
 }
 
@@ -60,7 +60,7 @@ h5 {
   @apply text-lg lg:leading-[1.1];
 
   .content & + :not([hidden]) {
-    --content-spacing-top: 0.5rem; // stylelint-disable-line number-leading-zero, number-no-trailing-zeros
+    --content-spacing-top: 0.5rem;
   }
 }
 
@@ -68,7 +68,7 @@ h6 {
   @apply text-base;
 
   .content & + :not([hidden]) {
-    --content-spacing-top: 0.5rem; // stylelint-disable-line number-leading-zero, number-no-trailing-zeros
+    --content-spacing-top: 0.5rem;
   }
 }
 
