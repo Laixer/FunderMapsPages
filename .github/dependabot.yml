@@ -23,14 +23,6 @@ updates:
         patterns:
           - "@parcel/*"
           - "parcel"
-      tooling:
-        patterns:
-          - "@eslint/*"
-          - "eslint"
-          - "eslint-*"
-          - "stylelint"
-          - "stylelint-*"
-          - "globals"
       runtime:
         patterns:
           - "alpinejs"
