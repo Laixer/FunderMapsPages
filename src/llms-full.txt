@@ -586,12 +586,12 @@ FunderMaps · voor WOZ-waarderingsbureaus
 
 ## Weegt de fundering mee in uw WOZ-waarde?
 
-Funderingsproblemen kunnen de waarde van een woning raken. FunderMaps, de Nationale Database Funderingen, laat per pand zien wat er over de fundering bekend is, zodat u dat kunt meewegen en onderbouwen.
+Funderingsproblemen kunnen de waarde van een woning raken. FunderMaps, de Nationale Database Funderingen, laat per pand zien wat er over de fundering bekend is, en of dat uit onderzoek komt of een schatting is.
 Waarom nu
 
-### De waarde moet beter onderbouwd worden
+### Het taxatieverslag laat meer zien
 
-Vanaf de waardering voor 2027 geldt voor het taxatieverslag een minimale set gegevens. Kenmerken zoals onderhoud en kwaliteit horen erin als ze bij de waardering zijn gebruikt. Eigenaren kijken mee, en bij twijfel over de fundering wilt u kunnen laten zien wat u hebt meegewogen.
+Vanaf belastingjaar 2027 geldt voor het taxatieverslag van woningen een minimale set gegevens. Kenmerken zoals onderhoud en kwaliteit horen erin, met de beoordeling, als ze bij de waardering zijn gebruikt. De fundering is geen verplicht kenmerk. Weegt u die mee, dan moet de eigenaar dat kunnen zien.
 
 Per pand
 
@@ -603,13 +603,13 @@ Uit onderzoek en archief, of afgeleid door het model, altijd met de betrouwbaarh
 
 #### Risico-indicatie
 
-Klasse A tot en met E, met droogstand, ontwateringsdiepte, bacteriële aantasting en zakking.
+Klasse A tot en met E, met droogstand, ontwateringsdiepte en bacteriële aantasting. Zakking staat erbij waar die is gemeten.
 
 #### Onderzoek en herstel
 
-Bekende funderingsonderzoeken, uitgevoerd herstel en indicatie van herstelkosten.
+Funderingsonderzoek, verkennend funderingsonderzoek (VFO) en herstel, voor zover bij ons bekend, en bij een verhoogd risico een indicatie van de herstelkosten.
 
-Een indicatie, geen vaststelling Onderzoek is altijd leidend. Een risico-indicatie is geen vastgestelde schade en geen taxatie.
+Een indicatie, geen vaststelling Onderzoek is altijd leidend. Een risicoklasse is geen taxatie en op zichzelf geen bewijs van schade, ook klasse D en E niet. Kijk altijd waar de klasse op rust en hoe oud het onderzoek is.
 
 Waar u het gebruikt
 
@@ -617,7 +617,7 @@ Waar u het gebruikt
 
 #### Bij bezwaar
 
-Zoek het pand op en toets of het bezwaar past bij wat bekend is over de fundering.
+Zoek op of er onderzoek of herstel van het pand bekend is. Ook een verkennend onderzoek kan meetellen: op 10 juni 2026 hield het gerechtshof Den Haag een lagere WOZ-waarde in stand voor een woning met zo’n onderzoek (ECLI:NL:GHDHA:2026:2044). Staat er niets, dan zegt dat niets over het bezwaar: kijk dan naar het rapport van de eigenaar.
 
 #### Bij controle vooraf
 
@@ -625,7 +625,7 @@ Zie welke panden in uw werkgebied onderzoek of herstel kennen, los van de panden
 
 #### In de marktanalyse
 
-Neem de fundering als kenmerk mee en onderzoek samen met ons wat het in de verkoopprijzen doet.
+Er is nog weinig bekend over wat een funderingsprobleem met de verkoopprijs doet. Dat onderzoeken wij graag samen met u.
 
 Zo werkt u ermee
 
