@@ -18,6 +18,11 @@ updates:
       interval: "weekly"
       day: "monday"
     open-pull-requests-limit: 5
+    # Parcel 2.16 looks for posthtml ^0.16.5 in this project and stops the build when it finds a newer one. Lift this when
+    # Parcel moves.
+    ignore:
+      - dependency-name: "posthtml"
+        versions: [">=0.17.0"]
     groups:
       parcel:
         patterns:
