@@ -11,6 +11,7 @@ PAGES = [
     ("Home", "index.html", ""),
     ("FunderMaps voor woningcorporaties", "woningcorporaties.html", "woningcorporaties.html"),
     ("FunderMaps voor gemeenten: de GemeenteScan", "gemeenten.html", "gemeenten.html"),
+    ("FunderMaps voor WOZ-waarderingsbureaus", "waarderingsbureaus.html", "waarderingsbureaus.html"),
     ("Funderingsrisico bij aankoop, verkoop en taxatie", "funderingsrisico-aankoop-verkoop.html", "funderingsrisico-aankoop-verkoop.html"),
     ("Stand van het land", "stand-van-het-land.html", "stand-van-het-land.html"),
     ("Hoe FunderMaps het funderingsrisico bepaalt", "hoe-het-model-werkt.html", "hoe-het-model-werkt.html"),

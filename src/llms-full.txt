@@ -578,6 +578,76 @@ fundermaps.com · Voor woningcorporaties · Stand van het land · Hoe het model 
 
 ---
 
+# FunderMaps voor WOZ-waarderingsbureaus
+
+URL: https://fundermaps.com/waarderingsbureaus.html
+
+FunderMaps · voor WOZ-waarderingsbureaus
+
+## Weegt de fundering mee in uw WOZ-waarde?
+
+Funderingsproblemen kunnen de waarde van een woning raken. FunderMaps, de Nationale Database Funderingen, laat per pand zien wat er over de fundering bekend is, zodat u dat kunt meewegen en onderbouwen.
+Waarom nu
+
+### De waarde moet beter onderbouwd worden
+
+Vanaf de waardering voor 2027 geldt voor het taxatieverslag een minimale set gegevens. Kenmerken zoals onderhoud en kwaliteit horen erin als ze bij de waardering zijn gebruikt. Eigenaren kijken mee, en bij twijfel over de fundering wilt u kunnen laten zien wat u hebt meegewogen.
+
+Per pand
+
+### Wat u per pand ziet
+
+#### Funderingstype
+
+Uit onderzoek en archief, of afgeleid door het model, altijd met de betrouwbaarheid.
+
+#### Risico-indicatie
+
+Klasse A tot en met E, met droogstand, ontwateringsdiepte, bacteriële aantasting en zakking.
+
+#### Onderzoek en herstel
+
+Bekende funderingsonderzoeken, uitgevoerd herstel en indicatie van herstelkosten.
+
+Een indicatie, geen vaststelling Onderzoek is altijd leidend. Een risico-indicatie is geen vastgestelde schade en geen taxatie.
+
+Waar u het gebruikt
+
+### Van marktanalyse tot bezwaar
+
+#### Bij bezwaar
+
+Zoek het pand op en toets of het bezwaar past bij wat bekend is over de fundering.
+
+#### Bij controle vooraf
+
+Zie welke panden in uw werkgebied onderzoek of herstel kennen, los van de panden met alleen een indicatie.
+
+#### In de marktanalyse
+
+Neem de fundering als kenmerk mee en onderzoek samen met ons wat het in de verkoopprijzen doet.
+
+Zo werkt u ermee
+
+### Op de kaart of in uw taxatiesysteem
+
+#### De kaart
+
+Elk pand met zijn gegevens, direct te bekijken bij een bezwaar.
+
+#### De API
+
+Haal de gegevens per pand op in uw eigen systeem. Zie de API.
+
+Kennismaken
+
+### Zien wat er over uw werkgebied bekend is?
+
+Wij laten het u zien aan de hand van uw eigen panden.
+Plan een kennismaking
+
+---
+
 # Funderingsrisico bij aankoop, verkoop en taxatie
 
 URL: https://fundermaps.com/funderingsrisico-aankoop-verkoop.html

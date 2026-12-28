@@ -73,6 +73,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://fundermaps.com/waarderingsbureaus.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://fundermaps.com/kennisbank.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
