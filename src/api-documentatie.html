@@ -289,7 +289,7 @@ Staging      https://ws-staging.fundermaps.com/v4/...
 <h3 id="v4productrisk-and-v4productlight"><code>/v4/product/risk</code> and <code>/v4/product/light</code></h3>
 <p><strong><code>/v4/product/risk/{id}</code></strong> — a subset of <code>analysis</code> for valuation chains and dashboards. Returns: <code>buildingId</code>, <code>foundationType</code>, <code>foundationTypeReliability</code>, <code>restorationCosts</code>, <code>restorationCostsResidence</code>, <code>inquiryType</code>, <code>drystandRisk</code>, <code>drystandReliability</code>, <code>bioInfectionRisk</code>, <code>bioInfectionReliability</code>, <code>dewateringDepthRisk</code>, <code>dewateringDepthReliability</code>, <code>unclassifiedRisk</code>, <code>recoveryType</code>.</p>
 <p>Field names and semantics are identical to the corresponding fields in <code>analysis</code> — note that the reliability fields are <code>drystandReliability</code>, <code>bioInfectionReliability</code> and <code>dewateringDepthReliability</code> (not <code>…RiskReliability</code>).</p>
-<p><strong><code>/v4/product/light/{id}</code></strong> — minimal response for fast integrations. Collapses the three component risks plus <code>unclassifiedRisk</code> into a single derived <code>overallRisk</code> + <code>overallRiskReliability</code>. <strong>The worst class wins:</strong> <code>overallRisk</code> is the highest risk class among the four, the same class the map shows for the building, and <code>overallRiskReliability</code> is the reliability of the component that supplied it (the most reliable one when several share that class). <code>unclassifiedRisk</code> has no reliability field of its own; here it counts with the reliability of its source: <code>established</code> when it comes from research, a QuickScan or a recovery on the building itself, <code>cluster</code> when it is carried over from the same block (§6). If a <code>recoveryType</code> is set on the building (i.e. the foundation has been restored), <code>overallRisk</code> is forced to <code>a</code> with <code>established</code> reliability. Earlier releases ranked the components by reliability first, so a more reliable lower class could hide a less reliable higher one; for about 4,000 of 11.3M buildings the answer is now a higher class than before. Returns: <code>overallRisk</code>, <code>overallRiskReliability</code> — nothing else (<code>restorationCosts</code> and <code>drystandRisk</code> were removed from the response).</p>
+<p><strong><code>/v4/product/light/{id}</code></strong> — minimal response for fast integrations. Collapses the three component risks plus <code>unclassifiedRisk</code> into a single derived <code>overallRisk</code> + <code>overallRiskReliability</code>. <strong>The worst class wins:</strong> <code>overallRisk</code> is the highest risk class among the four, the same class the map shows for the building, and <code>overallRiskReliability</code> is the reliability of the component that supplied it (the most reliable one when several share that class). <code>unclassifiedRisk</code> has no reliability field of its own; here it counts with the reliability the model gives it: <code>established</code>, <code>cluster</code> or <code>indicative</code> (§6). Model 2026.3 gave none; there its source decided: <code>established</code> when it came from research, a QuickScan or a recovery on the building itself, <code>cluster</code> when it was carried over from the same block. If a <code>recoveryType</code> is set on the building (i.e. the foundation has been restored), <code>overallRisk</code> is forced to <code>a</code> with <code>established</code> reliability. Earlier releases ranked the components by reliability first, so a more reliable lower class could hide a less reliable higher one; for about 4,000 of 11.3M buildings the answer is now a higher class than before. Returns: <code>overallRisk</code>, <code>overallRiskReliability</code> — nothing else (<code>restorationCosts</code> and <code>drystandRisk</code> were removed from the response).</p>
 <h3 id="research-outcome-endpoints">Research outcome endpoints</h3>
 <p>Where <code>analysis</code> returns the <strong>model-based</strong> risk assessment, these two endpoints return the summarized outcome of <strong>actually performed research</strong> on the building, where available. They complement <code>analysis</code>; they do not replace it.</p>
 <p><strong><code>/v4/product/facade_scan/{id}</code></strong> — the most recent facade scan (QuickScan) for the building, provided its report is <strong>less than 3 years old</strong>. Returns: <code>buildingId</code>, <code>inquiryId</code>, <code>inquiryType</code> (<code>facade_scan</code>), <code>documentDate</code> (<code>YYYY-MM-DD</code>), <code>validUntil</code> (<code>documentDate</code> + 3 years), <code>facadeScanRisk</code> (<code>a</code>–<code>e</code>), <code>settlementSpeed</code>, <code>skewedParallelFacade</code>, <code>skewedPerpendicularFacade</code>, <code>facadeCrack</code>, <code>contractor</code>, <code>resource</code> (optional, see below).</p>
@@ -580,7 +580,7 @@ Staging      https://ws-staging.fundermaps.com/v4/...
 <tr>
 <td><code>restorationCosts</code></td>
 <td>number</td>
-<td>43%</td>
+<td>38%</td>
 <td>Euro estimate for the whole building</td>
 </tr>
 <tr>
@@ -610,13 +610,13 @@ Staging      https://ws-staging.fundermaps.com/v4/...
 <tr>
 <td><code>groundLevel</code></td>
 <td>number</td>
-<td>5%</td>
+<td>6%</td>
 <td></td>
 </tr>
 <tr>
 <td><code>soil</code></td>
 <td>string</td>
-<td>10%</td>
+<td>11%</td>
 <td>Soil region code, see <a href="#soil-region-codes">Soil region codes</a></td>
 </tr>
 <tr>
@@ -640,13 +640,13 @@ Staging      https://ws-staging.fundermaps.com/v4/...
 <tr>
 <td><code>drystand</code></td>
 <td>number</td>
-<td>96%</td>
+<td>93%</td>
 <td></td>
 </tr>
 <tr>
 <td><code>drystandRisk</code></td>
 <td><code>foundationRisk</code></td>
-<td>53%</td>
+<td>54%</td>
 <td></td>
 </tr>
 <tr>
@@ -658,7 +658,7 @@ Staging      https://ws-staging.fundermaps.com/v4/...
 <tr>
 <td><code>bioInfectionRisk</code></td>
 <td><code>foundationRisk</code></td>
-<td>97%</td>
+<td>93%</td>
 <td></td>
 </tr>
 <tr>
@@ -670,13 +670,13 @@ Staging      https://ws-staging.fundermaps.com/v4/...
 <tr>
 <td><code>dewateringDepth</code></td>
 <td>number</td>
-<td>47%</td>
+<td>50%</td>
 <td></td>
 </tr>
 <tr>
 <td><code>dewateringDepthRisk</code></td>
 <td><code>foundationRisk</code></td>
-<td>4%</td>
+<td>7%</td>
 <td></td>
 </tr>
 <tr>
@@ -688,7 +688,7 @@ Staging      https://ws-staging.fundermaps.com/v4/...
 <tr>
 <td><code>unclassifiedRisk</code></td>
 <td><code>foundationRisk</code></td>
-<td>99%</td>
+<td>&gt;99%</td>
 <td>See §6</td>
 </tr>
 <tr>
@@ -855,14 +855,16 @@ Staging      https://ws-staging.fundermaps.com/v4/...
 <p>New codes may be added over time; treat any unlisted <code>code</code> on an error status generically based on the HTTP status.</p>
 <h3 id="rate-limits">Rate limits</h3>
 <p>Usage limits are set per organization and product, and shared by all of its API keys, as a number of billable events per calendar day or month (UTC). When a limit applies, every response to that product carries <code>X-RateLimit-Limit</code>, <code>X-RateLimit-Remaining</code> and <code>X-RateLimit-Reset</code> (seconds until the window resets); an exhausted limit returns <code>429 rate_limit_exceeded</code> with <code>Retry-After</code>. Repeated requests for the same building within 24 hours do not consume additional events.</p>
-<h2 id="6-every-known-building-carries-a-risk-indication">6. Every known building carries a risk indication</h2>
-<p>Since July 2026, the model guarantees that every building known to the model carries <strong>at least one</strong> risk indication. When none of the component risks (<code>drystandRisk</code>, <code>bioInfectionRisk</code>, <code>dewateringDepthRisk</code>) could be computed and no report-derived class exists — typically buildings outside groundwater-model coverage or with an undetermined foundation type — the model fills in a construction-year-based estimate.</p>
+<h2 id="6-every-known-building-carries-a-risk-indication">6. Nearly every known building carries a risk indication</h2>
+<p>When none of the component risks (<code>drystandRisk</code>, <code>bioInfectionRisk</code>, <code>dewateringDepthRisk</code>) could be computed and no report-derived class exists — typically buildings outside groundwater-model coverage — the model fills in a construction-year-based estimate. So nearly every building known to the model carries <strong>at least one</strong> risk indication.</p>
 <p>Where that estimate appears depends on the model version:</p>
 <ul>
-<li><strong>Model 2026.3</strong> (current): in <code>dewateringDepthRisk</code>, with <code>dewateringDepthReliability</code> = <code>indicative</code>. <code>unclassifiedRisk</code> then stays <code>null</code>; it only carries a class derived from research (a report or QuickScan on the building, or a report in the same block).</li>
-<li><strong>Model 2024.1</strong> (previous): in <code>unclassifiedRisk</code>; the component risks stay <code>null</code>.</li>
+<li><strong>Model 2027.1</strong> (current): in <code>dewateringDepthRisk</code>, with <code>dewateringDepthReliability</code> = <code>indicative</code>. It is not given when the foundation type is known from research on the building (<code>foundationTypeReliability</code> = <code>established</code>).</li>
+<li><strong>Model 2026.3</strong> (previous): in <code>dewateringDepthRisk</code> as well, also when the foundation type is <code>established</code>.</li>
+<li><strong>Model 2024.1</strong>: in <code>unclassifiedRisk</code>; the component risks stay <code>null</code>.</li>
 </ul>
-<p>The estimate itself is the same in both versions:</p>
+<p>From model 2026.3 on, <code>unclassifiedRisk</code> only carries a class derived from research or repair, on the building or in the same block; otherwise it is <code>null</code>. In model 2027.1, when a recorded repair or research on the building that is still valid decides, the class is in <code>unclassifiedRisk</code> and the three component risks are <code>null</code>. In model 2026.3 a component risk could carry a class next to it.</p>
+<p>The estimate itself is the same in every version:</p>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -881,11 +883,11 @@ Staging      https://ws-staging.fundermaps.com/v4/...
 </tbody></table></div>
 <p>Notes for interpreting responses:</p>
 <ul>
-<li>This fallback is <strong>indicative</strong>: it is a heuristic, not a computed or inspected result. It applies to roughly 0.4% of buildings nationally.</li>
+<li>This fallback is <strong>indicative</strong>: it is a heuristic, not a computed or inspected result. It applies to roughly 4% of buildings nationally (0.4% in model 2026.3).</li>
 <li>Apart from where the estimate lands (see above), the component risk fields stay <code>null</code> in this case. More generally, a <code>null</code> component risk is <strong>structural, not missing data</strong>: each component only applies to certain foundation types (e.g. <code>drystandRisk</code> to wood foundations, <code>dewateringDepthRisk</code> to no-pile foundations). Do not infer data quality from individual <code>null</code> components.</li>
 <li>Report-derived values always take precedence over the fallback.</li>
 <li>Consequently, the <code>no_data_available</code> error (§5) is rare in practice and mainly occurs for buildings not yet present in the current model snapshot, such as very recent BAG additions.</li>
-<li><strong>Do not assert on this.</strong> The fallback is derived from the construction year, so a building whose construction year is itself unknown gets no fallback and returns <code>null</code> for all four risk fields. In the current snapshot no building out of 11.3M is in that state, but it can occur, so treat &quot;all risks null&quot; as a case your code handles rather than an impossible state.</li>
+<li><strong>Do not assert on this.</strong> A building without any computed or report-derived class gets no fallback when its foundation type is known from research, or when its construction year is unknown. It then returns <code>null</code> for all four risk fields, and <code>light</code> returns <code>null</code> for <code>overallRisk</code> and <code>overallRiskReliability</code>. In the current snapshot fewer than 400 of 11.4M buildings are in that state, so treat &quot;all risks null&quot; as a case your code handles.</li>
 </ul>
 <h2 id="7-health-check">7. Health check</h2>
 <p><code>GET /v4/health</code> reports whether the webservice can currently serve product requests. It is <strong>unauthenticated</strong>, never billed, and intended for availability monitors.</p>
@@ -934,12 +936,12 @@ Staging      https://ws-staging.fundermaps.com/v4/...
 </thead>
 <tbody><tr>
 <td><code>modelVersion</code></td>
-<td><code>&quot;model-2026.3&quot;</code></td>
+<td><code>&quot;model-2027.1&quot;</code></td>
 <td>The FunderMaps model that produced the answer. Changes only when a new model goes live.</td>
 </tr>
 <tr>
 <td><code>calculatedAt</code></td>
-<td><code>&quot;2026-10-06T19:59:49.011Z&quot;</code></td>
+<td><code>&quot;2027-01-07T05:13:49.011Z&quot;</code></td>
 <td>When that model run finished (ISO 8601, UTC). The model is recalculated daily.</td>
 </tr>
 </tbody></table></div>
@@ -1236,7 +1238,7 @@ Staging      https://ws-staging.fundermaps.com/v4/...
 <p>The words FunderMaps itself uses for these values, in its reports, its mails and the Studio. Showing your users the same words keeps a valuation, a report and a melding saying the same thing. This is a recommendation, not part of the contract: the values above are the contract.</p>
 <ul>
 <li><strong>foundationType</strong>: <code>wood</code> houten palen · <code>wood_amsterdam</code> houten palen (Amsterdamse fundering) · <code>wood_rotterdam</code> houten palen (Rotterdamse fundering) · <code>wood_rotterdam_amsterdam</code> houten palen (Rotterdamse/Amsterdamse fundering) · <code>wood_rotterdam_arch</code> houten palen (Rotterdamse fundering met spaarboog) · <code>wood_amsterdam_arch</code> houten palen (Amsterdamse fundering met spaarboog) · <code>wood_charger</code> houten palen met betonoplanger · <code>concrete</code> betonnen palen · <code>steel_pile</code> stalen buispalen · <code>weighted_pile</code> verzwaarde-puntpalen · <code>no_pile</code> ondiepe fundering (op staal) · <code>no_pile_masonry</code> ondiepe fundering, gemetseld · <code>no_pile_strips</code> ondiepe fundering, stroken · <code>no_pile_bearing_floor</code> ondiepe fundering, plaatfundering · <code>no_pile_concrete_floor</code> ondiepe fundering, betonvloer · <code>no_pile_slit</code> ondiepe fundering, slieten · <code>combined</code> gecombineerde fundering · <code>other</code> overig</li>
-<li><strong>reliability</strong>: <code>established</code> vastgesteld · <code>cluster</code> afgeleid · <code>supercluster</code> afgeleid · <code>indicative</code> indicatief</li>
+<li><strong>reliability</strong>: <code>established</code> vastgesteld · <code>cluster</code> afgeleid · <code>supercluster</code> afgeleid (not given by model 2027.1) · <code>indicative</code> indicatief</li>
 <li><strong>foundationRisk</strong>: <code>a</code> A (geen risico) · <code>b</code> B (laag risico) · <code>c</code> C (verhoogd risico) · <code>d</code> D (hoog risico) · <code>e</code> E (aanzienlijk hoog risico)</li>
 <li><strong>facadeScanRisk</strong>: <code>a</code> A · <code>b</code> B · <code>c</code> C · <code>d</code> D · <code>e</code> E (in words: A/B laag, C midden, D/E hoog)</li>
 <li><strong>overallQuality</strong>: <code>good</code> goed · <code>mediocre_good</code> matig tot goed · <code>tolerable</code> redelijk · <code>mediocre</code> matig · <code>mediocre_bad</code> matig tot slecht · <code>bad</code> slecht</li>

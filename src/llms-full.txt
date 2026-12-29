@@ -275,7 +275,7 @@ De risicoklasse is geen losse score. Zij volgt uit gegevens die u per pand kunt 
 - Een indicatie van de herstelkosten bij panden met een verhoogd risico
 
 Een indicatie, geen vaststelling
-Waar geen onderzoek bekend is, geeft het model een onderbouwde inschatting op basis van bouwjaar, ondergrond en gegevens uit de omgeving. Onderzoek is altijd leidend: zodra een onderzoek is aangeleverd, bepaalt dat de risicoklasse van het pand. Hoe het model werkt leest u op Hoe het model werkt.
+Waar geen onderzoek bekend is, geeft het model een onderbouwde inschatting op basis van bouwjaar, ondergrond en gegevens uit de omgeving. Onderzoek is altijd leidend: zodra een geldig onderzoek is aangeleverd, bepaalt dat de risicoklasse van het pand. Hoe het model werkt leest u op Hoe het model werkt.
 
 De aanpak
 
@@ -455,7 +455,7 @@ De GemeenteScan is opgebouwd uit gegevens per pand. U kunt ze inzien tot op het 
 - Meldingen van bewoners, op de kaart en geteld per buurt, wijk en gemeente
 
 Een indicatie, geen vaststelling
-Waar geen onderzoek bekend is, geeft het model een onderbouwde inschatting op basis van bouwjaar, ondergrond en gegevens uit de omgeving. Onderzoek is altijd leidend: zodra een onderzoek is aangeleverd, bepaalt dat de risicoklasse van het pand. Hoe het model werkt leest u op Hoe het model werkt. Hoe uw gemeente er nu voor staat, ziet u in de Stand van het land.
+Waar geen onderzoek bekend is, geeft het model een onderbouwde inschatting op basis van bouwjaar, ondergrond en gegevens uit de omgeving. Onderzoek is altijd leidend: zodra een geldig onderzoek is aangeleverd, bepaalt dat de risicoklasse van het pand. Hoe het model werkt leest u op Hoe het model werkt. Hoe uw gemeente er nu voor staat, ziet u in de Stand van het land.
 
 De aanpak
 
@@ -1144,7 +1144,7 @@ Een actueel overzicht van de funderingsproblematiek in Nederland, rechtstreeks u
 
 De actuele cijfers staan op de pagina Stand van het land: https://fundermaps.com/stand-van-het-land.html
 
-De funderingstypen en risicoklassen op deze pagina komen uit het huidige FunderMaps-model, risicomodelversie 2026.3. Wat er ten opzichte van de vorige versie is veranderd, staat op Hoe FunderMaps het funderingsrisico bepaalt. Eerdere cijfers op deze pagina rekenden met versie 2024.1; de beschrijving daarvan blijft beschikbaar op modelversie 2024.1.
+De funderingstypen en risicoklassen op deze pagina komen uit het huidige FunderMaps-model, risicomodelversie 2027.1. Wat er ten opzichte van de vorige versie is veranderd, staat op Hoe FunderMaps het funderingsrisico bepaalt. Eerdere cijfers op deze pagina rekenden met versie 2026.3; de beschrijving daarvan blijft beschikbaar op modelversie 2026.3.
 
 Toon de cijfers voor
 
@@ -1264,6 +1264,282 @@ Vragen over de cijfers, of wilt u ze voor uw eigen gebied? Mail info@fundermaps.
 
 URL: https://fundermaps.com/hoe-het-model-werkt.html
 
+Modelversie 2027.1
+
+### Wat is er nieuw ten opzichte van 2026.3
+
+Versie 2027.1 schat het funderingstype met een vernieuwd model en haalt meer uit het onderzoek dat er van een pand ligt. De belangrijkste veranderingen:
+
+- Een vernieuwd funderingstypemodel. Is een pand niet onderzocht, dan schat dit model het funderingstype uit onderzochte panden die erop lijken.
+
+- Per gegeven de beste bron. Liggen er meerdere rapporten van een pand, dan komt elk gegeven uit het beste rapport waarin het staat. Eerder gaf één rapport de doorslag.
+
+- Eén vaste volgorde. Eerst telt herstel, dan geldig onderzoek, dan de berekening. De eerste stap die een uitkomst geeft, bepaalt de klasse.
+
+- Verlopen onderzoek begrenst de berekening. Het geeft zelf geen klasse meer, maar de uitkomst wordt niet lichter of zwaarder dan bij dat onderzoek past.
+
+- Gemeten waarden gaan voor. Een grondwaterstand, houtniveau of funderingsniveau uit een rapport komt in de plaats van de kaart of de aanname. Gemeten scheefstand telt mee als signaal van schade.
+
+- Bacteriële aantasting wordt geschat uit de kans op grenen palen, de leeftijd van het pand en de pandzakking. De paallengte bepaalt de klasse niet meer.
+
+- Onderzoek in het bouwblok telt voor de buren zolang het geldig is, en alleen voor panden uit dezelfde bouwperiode met hetzelfde soort fundering.
+
+- Het betrouwbaarheidslabel is nooit hoger dan dat van het zwakste gegeven in de berekening.
+
+Lees meer in het artikel Risicomodel 2027.1: wat is er veranderd. De beschrijving van de vorige versie blijft beschikbaar: modelversie 2026.3.
+
+De basis
+
+### De grootste verzameling funderingsgegevens van Nederland
+
+Een model is zo goed als de gegevens waarop het rust. FunderMaps rust op onderzoek aan funderingen zelf: rapporten, archiefstukken en geregistreerd herstel, per pand of adres vastgelegd. Dat is het verschil met ieder model dat alleen op open data rekent.
+
+ruim 500.000
+
+#### waarnemingen
+
+Funderingsgegevens per pand of adres uit funderingsonderzoek, archiefonderzoek, Verkennend Funderingsonderzoek, notities en herstel.
+
+ruim 1,3 miljoen
+
+#### vastgelegde waarden
+
+Alle ingevulde gegevens in die waarnemingen samen: funderingstype, niveaus, maten, kwaliteit, schade en herstel.
+
+ruim 215.000
+
+#### onderzochte panden
+
+Panden waarvan het funderingstype uit eigen onderzoek of archief bekend is.
+
+Peildatum 18 oktober 2026. De actuele getallen staan op de Stand van het land.
+
+In drie stappen
+
+### Van pand naar risicoklasse
+
+Stap 1
+
+#### Welke fundering?
+
+Het funderingstype komt uit onderzoek aan het pand zelf. Is dat er niet, dan wordt het afgeleid van onderzoek in dezelfde funderingseenheid, zoals het bouwblok. Is ook dat er niet, dan schat het funderingstypemodel het uit onderzochte panden die op het pand lijken.
+
+Stap 2
+
+#### Vier funderingsrisico's
+
+Er zijn vier funderingsrisico's: drie die het model berekent, en het risico op basis van onderzoek. Elk heeft een eigen betrouwbaarheid. Het zwaarste bepaalt de risicoklasse.
+
+Stap 3
+
+#### Wat altijd voorgaat
+
+Geregistreerd funderingsherstel gaat voor alles. Daarna telt onderzoek aan het pand zolang het geldig is: een Verkennend Funderingsonderzoek (voorheen QuickScan / Fase 0) drie jaar, een funderingsonderzoek vijf jaar. Pas daarna telt de berekening. Bepaalt herstel of geldig onderzoek de klasse, dan staan de drie berekende risico's leeg.
+
+Het risico
+
+### De vier funderingsrisico's
+
+De rekenmethode kent vier funderingsrisico's. Per risico staat hieronder wat het is, waar het speelt en wat de berekening gebruikt. Is er geldig onderzoek aan het pand, dan gaat de uitkomst daarvan voor; anders wordt het risico berekend uit de gegevens van het pand. De gemeten pandzakking uit satellietdata weegt bij de eerste drie risico's mee als aanwijzing: een pand dat sneller zakt dan verwacht, krijgt een hogere klasse. Voor droogstand en ontwateringsdiepte wordt die zakking beoordeeld over het hele bouwblok, zodat één afwijkende meting niet de klasse bepaalt. Ligt die zakking vlak bij de grens tussen twee klassen, dan telt de zwaarste.
+
+Bij geldig onderzoek telt de beoordeling uit het rapport: de resterende handhavingstermijn (die telt af vanaf de rapportdatum), het kwaliteitsoordeel over de fundering en het herstel-advies. Ook aangetroffen aantasting van de houten palen (schimmel of bacteriën) wordt meegenomen. Heeft een pand zelf geen geldig onderzoek, dan telt geldig onderzoek in hetzelfde bouwblok mee, voor panden uit dezelfde bouwperiode met hetzelfde soort fundering.
+
+#### Droogstand (paalrot)
+
+Houten palen of langshout komen boven de grondwaterstand uit. Het hout komt in contact met zuurstof en schimmels tasten het aan.
+
+Waar: overal waar op houten palen is gebouwd; landelijk berekend. In de berekening: het funderingstype (houten palen, of houten palen met betonoplanger), het houtniveau tegenover de grondwaterstand (gemeten in een rapport, anders uit de kaart en een aanname), de pandzakking van het bouwblok als signaal, en aangetroffen schimmelaantasting.
+
+#### Ontwateringsdiepte
+
+Bij ondiepe funderingen (op staal, zonder palen) de afstand tussen de onderkant van de fundering en het grondwater. Staat het grondwater hoog, dan ontstaat optrekkend vocht en kan het pand gaan zakken.
+
+Waar: overal waar ondiep is gefundeerd; landelijk berekend. In de berekening: het funderingstype, het funderingsniveau tegenover de grondwaterstand (gemeten in een rapport, anders uit de kaart en een aanname) en de pandzakking van het bouwblok als signaal. Is er geen van de vier risico's te bepalen, dan geeft het bouwjaar hier een indicatieve klasse. Dat gebeurt niet als het funderingstype uit onderzoek aan het pand bekend is. Verschilzakking valt hieronder: panden die duidelijk sneller zakken dan hun buren en dan de bodem om hen heen. Dit wordt berekend waar satellietdata is.
+
+#### Bacteriële aantasting (palenpest)
+
+Bacteriën tasten houten palen aan, ook onder water. Het hout verliest langzaam zijn draagkracht. Grenen is gevoeliger dan vuren.
+
+Waar: vooral in Noord- en West-Nederland, waar korte palen in een ondiepe zandlaag staan. Waar langere palen tot in een diepere zandlaag zijn gebruikt, zoals in Rotterdam, komt het minder voor. In de berekening: het funderingstype, de kans op grenen palen in de gemeente (uit onderzochte panden), de leeftijd van het pand, een verhoogde pandzakkingssnelheid als signaal, en aangetroffen bacteriële aantasting.
+
+#### Risico op basis van onderzoek
+
+De klasse die volgt uit herstel of geldig onderzoek aan het pand, of uit onderzoek of herstel in het bouwblok. Dit risico wordt niet geschat. Elders heet het ook overig risico.
+
+Hieronder vallen ook oorzaken die het model niet berekent: Negatieve kleef: zakkende grondlagen die de paal meetrekken, vooral in de regio Rijnmond en de Drechtsteden. En verder overbelasting, constructiefouten en trillingen, zoals het onderzoek ze vaststelt.
+
+#### Verschilzakking
+
+Panden binnen één bouwblok die ongelijk zakken, of een pand dat duidelijk sneller zakt dan zijn buren. Het rekent mee onder ontwateringsdiepte, waar satellietdata is.
+
+#### De risicoklassen
+
+De klassen volgen de termen van het KCAF (Kenniscentrum Aanpak Funderingsproblematiek).
+
+A Geen risico
+
+B Licht risico
+
+C Aandachtspunt of onzekerheid
+
+D Hoog risico
+
+E Vastgesteld probleem
+
+Wat voorgaat
+
+### De hiërarchie van bewijs
+
+Niet elk gegeven telt even zwaar. Liggen er voor een pand meerdere bronnen, dan gaat het sterkste bewijs voor:
+
+- Onderzoek ter plaatse, zoals een funderingsonderzoek met inspectieput: de fundering is gezien en gemeten.
+
+- Archiefstukken, zoals bouwtekeningen en bestekken: de fundering is gedocumenteerd.
+
+- Afleiding van vergelijkbare panden: onderzochte panden uit dezelfde buurt en bouwperiode.
+
+- Schatting op basis van kenmerken van het pand.
+
+Van elk gegeven telt het beste rapport waarin het staat. Zo kan het funderingstype uit een bouwtekening komen en de grondwaterstand uit een later onderzoek. Een afgekeurd rapport telt niet mee.
+
+Voor de risicoklasse geldt daarnaast deze volgorde. De eerste stap die een uitkomst geeft, bepaalt de klasse:
+
+- Geregistreerd herstel aan de fundering van het pand.
+
+- Geldig onderzoek aan het pand. Een Verkennend Funderingsonderzoek telt drie jaar, een funderingsonderzoek, inspectieput of second opinion vijf jaar. Van een Verkennend Funderingsonderzoek en een funderingsonderzoek die allebei geldig zijn, gaat het nieuwste voor. Noemt een funderingsonderzoek de fundering slecht, dan blijft dat gelden tot er herstel is.
+
+- De berekening, met onderzoek of herstel in het bouwblok ernaast: de zwaarste telt. Verlopen onderzoek aan het pand begrenst de berekening. Vond het een probleem, dan is er een ondergrens; vond het niets, dan kan er een bovengrens zijn.
+
+Het betrouwbaarheidslabel bij elke risicoklasse volgt de bron van die klasse: vastgesteld (onderzoek, Verkennend Funderingsonderzoek of herstel aan dit pand), afgeleid (het bouwblok of vergelijkbare panden) of indicatief (een schatting, of een klasse die verlopen onderzoek heeft begrensd). Het label is nooit hoger dan dat van het zwakste gegeven waarop de klasse rust.
+
+Het funderingstype
+
+### Het funderingstype bepalen
+
+Is een pand niet zelf onderzocht, dan leidt het model de fundering af uit onderzochte panden. Het neemt de eerste stap waarvoor gegevens zijn.
+
+Eigen onderzoek Onderzoek of een archiefstuk aan het pand zelf. Het funderingstype is dan vastgesteld.
+
+Funderingseenheid Panden dicht bij elkaar uit dezelfde bouwperiode, zoals een bouwblok, die naar verwachting op dezelfde manier zijn gefundeerd. Is een pand in de eenheid onderzocht, dan geldt die uitkomst voor de rest: afgeleid.
+
+Funderingstypemodel Ligt er in de eenheid geen onderzoek, dan schat het vernieuwde model het funderingstype uit onderzochte panden die op het pand lijken. De uitkomst is indicatief.
+
+Overige panden Heeft het funderingstypemodel geen bruikbare uitkomst, zoals bij een nieuw pand, dan kijkt het model naar een grotere groep panden uit dezelfde bouwperiode, en anders naar bouwjaar, hoogte, grondsoort en het aantal adressen.
+
+#### Het vernieuwde funderingstypemodel
+
+Het model weegt onderzochte panden die op het pand lijken, uit dezelfde buurt, bouwperiode en gebouwfamilie en met een vergelijkbare hoogte en ondergrond, en berekent per pand een kans per funderingsfamilie (houten palen, betonpalen of ondiep). Voor een pand uit 1980 of later nemen we een geschatte houten paal niet over. Het model is getoetst op ruim 47.000 onderzochte panden waarvan de uitkomst was achtergehouden, gescheiden per rapport en per gemeente, zodat het niet kon leren van het antwoord.
+
+Waarom data het verschil maakt
+
+### Zonder onderzoek in de buurt raadt elk model
+
+In sommige gebieden verschilt de fundering sterk van die in de buurgemeenten. Een stad kan grotendeels op houten palen staan terwijl de gemeenten eromheen dat bijna niet hebben. Geen bouwjaar, hoogte of bodemkaart laat dat zien. Alleen lokaal onderzoek brengt het aan het licht.
+
+Komt er in zo'n gebied onderzoek bij, dan wordt de schatting voor de hele buurt beter. Het model blijft hetzelfde. De data maakt het verschil.
+
+Daarom staat bij elk pand hoe betrouwbaar de uitkomst is, en daarom vragen we professionals om onderzoek en herstel terug te melden.
+
+De bronnen
+
+### Drie soorten data
+
+Open data vertelt veel over een pand, maar niet wat eronder zit. Dat staat alleen in onderzoek aan de fundering zelf, en dat onderzoek heeft FunderMaps verzameld.
+
+Onze data
+
+#### Onderzocht, gekoppeld en gewogen
+
+- Ruim 500.000 waarnemingen met samen ruim 1,3 miljoen vastgelegde waarden
+
+- Ruim 215.000 onderzochte panden: funderingsonderzoek, inspectieputten, archiefonderzoek
+
+- Het Nationaal Herstel Register
+
+- Terugmeldingen van professionals, elke dag nieuwe
+
+Jaren verzameld met gemeenten, het KCAF en onderzoeksbureaus. Elk stuk is per pand gekoppeld en gewogen volgens de hiërarchie van bewijs.
+
+Open data
+
+#### Vrij beschikbaar, voor iedereen
+
+- BAG: bouwjaar, adressen en pandcontour
+
+- 3D BAG en AHN: hoogte van pand en maaiveld
+
+- CBS: wijken en buurten
+
+Zegt veel over het pand, niets over de fundering. Een bouwjaar is een aanwijzing, geen bewijs.
+
+Commerciële data
+
+#### Van gespecialiseerde leveranciers en bureaus
+
+- Grondwaterstand per pand
+
+- Pandzakking uit satellietdata: hoe snel het pand zelf zakt, niet alleen de bodem in het gebied
+
+- Verkennend Funderingsonderzoek: de beoordeling van het pand door gespecialiseerde bureaus, met een risicoklasse per pand
+
+Onder licentie gebruikt en niet gedeeld.
+
+Openheid
+
+### Wat open is, en wat niet
+
+Open
+
+#### De rekenmethode
+
+Hoe een risicoklasse tot stand komt, staat op deze pagina. De begrippen en gegevens staan in de Informatiestandaard funderingsgegevens.
+
+Van FunderMaps
+
+#### De brondata
+
+Ruim 500.000 waarnemingen, het herstelregister en de terugmeldingen. Verzameld, gekoppeld en gewogen. Deze gegevens zijn niet te downloaden; ze zijn de reden dat de uitkomst klopt.
+
+Onder licentie
+
+#### Commerciële data
+
+Grondwaterstand, pandzakking uit satellietdata en Verkennend Funderingsonderzoek. FunderMaps gebruikt deze gegevens, maar deelt ze niet.
+
+Verwijzingen
+
+### Verder lezen
+
+- Stand van het land: de funderingen van Nederland in cijfers
+
+- Informatiestandaard funderingsgegevens: de begrippen, eenheden en waardelijsten
+
+- Begrippen, standaarden en catalogus: welke begrippen en datasets FunderMaps gebruikt
+
+- Kennisbank: alle uitleg over de gegevens van FunderMaps
+
+- Nationaal Herstel Register
+
+- Modelversie 2026.3 en modelversie 2024.1: de beschrijving van de eerdere versies, ter naslag
+
+Wat u kunt doen
+
+### Heeft u een funderingsonderzoek, herstel of archiefstuk?
+
+Meld het via melden.fundermaps.com. Elke melding wordt beoordeeld. Verandert het risico, dan wordt het pand opnieuw doorgerekend. Zo wordt de uitkomst voor het pand en de buurt beter.
+
+Heeft u een vraag over de risico-indicatie of de gegevens van een pand? Stel die via melden.fundermaps.com. Algemene vragen over deze methode kunt u mailen naar info@fundermaps.com; vragen over de gegevens van een pand beantwoorden wij niet per mail.
+
+#### Let op
+
+De uitkomst van FunderMaps is een indicatie van het funderingsrisico op basis van de beschikbare gegevens. Het is geen vervanging van funderingsonderzoek aan het pand. Voor zekerheid over de fundering van een pand is onderzoek ter plaatse nodig.
+
+---
+
+# Hoe FunderMaps het funderingsrisico bepaalt (modelversie 2026.3)
+
+URL: https://fundermaps.com/hoe-het-model-werkt-2026-3.html
+
 Modelversie 2026.3
 
 ### Wat is er nieuw ten opzichte van 2024.1
@@ -1286,7 +1562,7 @@ Met versie 2026.3 rust de risicoklasse van een pand vaker op feitelijke onderzoe
 
 - Het funderingstype wordt bepaald zoals in 2024.1.
 
-Lees meer in het artikel Risicomodel 2026.3: wat is er veranderd (bovenaan de artikelen). De beschrijving van de vorige versie blijft beschikbaar: modelversie 2024.1.
+Lees meer in het artikel Risicomodel 2026.3: wat is er veranderd. De beschrijving van de versie daarvoor blijft beschikbaar: modelversie 2024.1.
 
 De basis
 
@@ -1416,12 +1692,6 @@ Ruimere omgeving Ligt er in de eenheid geen onderzoek, dan kijkt het model naar 
 
 Zonder onderzoek in de buurt Dan schat het model de fundering uit de kenmerken van het pand zelf: bouwjaar, hoogte, grondsoort en het aantal adressen. De uitkomst is dan indicatief.
 
-#### Volgende stap: een vernieuwd funderingstypemodel
-
-FunderMaps werkt aan een vernieuwd funderingstypemodel. Het weegt onderzochte panden die op het pand lijken, uit dezelfde buurt, bouwperiode en gebouwfamilie en met een vergelijkbare hoogte en ondergrond, en geeft per pand een kans per funderingsfamilie (houten palen, betonpalen of ondiep) met de hoeveelheid bewijs daaronder. Het is getoetst op ruim 47.000 onderzochte panden waarvan de uitkomst was achtergehouden, gescheiden per rapport en per gemeente, zodat het model niet kon leren van het antwoord.
-
-Zodra het vernieuwde model in een modelversie is opgenomen, staat dat op deze pagina.
-
 Waarom data het verschil maakt
 
 ### Zonder onderzoek in de buurt raadt elk model
@@ -1512,7 +1782,7 @@ Verwijzingen
 
 - Nationaal Herstel Register
 
-- Modelversie 2024.1: de beschrijving van de vorige versie, ter naslag
+- Modelversie 2024.1: de beschrijving van de versie daarvoor, ter naslag
 
 Wat u kunt doen
 
@@ -2537,7 +2807,7 @@ Unrecognized or unresolvable IDs return a 404 with a structured error body — s
 
 Field names and semantics are identical to the corresponding fields in analysis — note that the reliability fields are drystandReliability, bioInfectionReliability and dewateringDepthReliability (not …RiskReliability).
 
-/v4/product/light/{id} — minimal response for fast integrations. Collapses the three component risks plus unclassifiedRisk into a single derived overallRisk + overallRiskReliability. The worst class wins: overallRisk is the highest risk class among the four, the same class the map shows for the building, and overallRiskReliability is the reliability of the component that supplied it (the most reliable one when several share that class). unclassifiedRisk has no reliability field of its own; here it counts with the reliability of its source: established when it comes from research, a QuickScan or a recovery on the building itself, cluster when it is carried over from the same block (§6). If a recoveryType is set on the building (i.e. the foundation has been restored), overallRisk is forced to a with established reliability. Earlier releases ranked the components by reliability first, so a more reliable lower class could hide a less reliable higher one; for about 4,000 of 11.3M buildings the answer is now a higher class than before. Returns: overallRisk, overallRiskReliability — nothing else (restorationCosts and drystandRisk were removed from the response).
+/v4/product/light/{id} — minimal response for fast integrations. Collapses the three component risks plus unclassifiedRisk into a single derived overallRisk + overallRiskReliability. The worst class wins: overallRisk is the highest risk class among the four, the same class the map shows for the building, and overallRiskReliability is the reliability of the component that supplied it (the most reliable one when several share that class). unclassifiedRisk has no reliability field of its own; here it counts with the reliability the model gives it: established, cluster or indicative (§6). Model 2026.3 gave none; there its source decided: established when it came from research, a QuickScan or a recovery on the building itself, cluster when it was carried over from the same block. If a recoveryType is set on the building (i.e. the foundation has been restored), overallRisk is forced to a with established reliability. Earlier releases ranked the components by reliability first, so a more reliable lower class could hide a less reliable higher one; for about 4,000 of 11.3M buildings the answer is now a higher class than before. Returns: overallRisk, overallRiskReliability — nothing else (restorationCosts and drystandRisk were removed from the response).
 
 #### Research outcome endpoints
 
@@ -2792,7 +3062,7 @@ never
 
 restorationCosts
 number
-43%
+38%
 Euro estimate for the whole building
 
 restorationCostsResidence
@@ -2816,11 +3086,11 @@ number
 
 groundLevel
 number
-5%
+6%
 
 soil
 string
-10%
+11%
 Soil region code, see Soil region codes
 
 surfaceArea
@@ -2840,11 +3110,11 @@ Type of the report backing this building, where one exists
 
 drystand
 number
-96%
+93%
 
 drystandRisk
 foundationRisk
-53%
+54%
 
 drystandReliability
 reliability
@@ -2852,7 +3122,7 @@ never
 
 bioInfectionRisk
 foundationRisk
-97%
+93%
 
 bioInfectionReliability
 reliability
@@ -2860,11 +3130,11 @@ never
 
 dewateringDepth
 number
-47%
+50%
 
 dewateringDepthRisk
 foundationRisk
-4%
+7%
 
 dewateringDepthReliability
 reliability
@@ -2872,7 +3142,7 @@ never
 
 unclassifiedRisk
 foundationRisk
-99%
+>99%
 See §6
 
 recoveryType
@@ -3030,17 +3300,21 @@ New codes may be added over time; treat any unlisted code on an error status gen
 
 Usage limits are set per organization and product, and shared by all of its API keys, as a number of billable events per calendar day or month (UTC). When a limit applies, every response to that product carries X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset (seconds until the window resets); an exhausted limit returns 429 rate_limit_exceeded with Retry-After. Repeated requests for the same building within 24 hours do not consume additional events.
 
-### 6. Every known building carries a risk indication
+### 6. Nearly every known building carries a risk indication
 
-Since July 2026, the model guarantees that every building known to the model carries at least one risk indication. When none of the component risks (drystandRisk, bioInfectionRisk, dewateringDepthRisk) could be computed and no report-derived class exists — typically buildings outside groundwater-model coverage or with an undetermined foundation type — the model fills in a construction-year-based estimate.
+When none of the component risks (drystandRisk, bioInfectionRisk, dewateringDepthRisk) could be computed and no report-derived class exists — typically buildings outside groundwater-model coverage — the model fills in a construction-year-based estimate. So nearly every building known to the model carries at least one risk indication.
 
 Where that estimate appears depends on the model version:
 
-- Model 2026.3 (current): in dewateringDepthRisk, with dewateringDepthReliability = indicative. unclassifiedRisk then stays null; it only carries a class derived from research (a report or QuickScan on the building, or a report in the same block).
+- Model 2027.1 (current): in dewateringDepthRisk, with dewateringDepthReliability = indicative. It is not given when the foundation type is known from research on the building (foundationTypeReliability = established).
 
-- Model 2024.1 (previous): in unclassifiedRisk; the component risks stay null.
+- Model 2026.3 (previous): in dewateringDepthRisk as well, also when the foundation type is established.
 
-The estimate itself is the same in both versions:
+- Model 2024.1: in unclassifiedRisk; the component risks stay null.
+
+From model 2026.3 on, unclassifiedRisk only carries a class derived from research or repair, on the building or in the same block; otherwise it is null. In model 2027.1, when a recorded repair or research on the building that is still valid decides, the class is in unclassifiedRisk and the three component risks are null. In model 2026.3 a component risk could carry a class next to it.
+
+The estimate itself is the same in every version:
 
 Construction year
 Estimate
@@ -3053,7 +3327,7 @@ b
 
 Notes for interpreting responses:
 
-- This fallback is indicative: it is a heuristic, not a computed or inspected result. It applies to roughly 0.4% of buildings nationally.
+- This fallback is indicative: it is a heuristic, not a computed or inspected result. It applies to roughly 4% of buildings nationally (0.4% in model 2026.3).
 
 - Apart from where the estimate lands (see above), the component risk fields stay null in this case. More generally, a null component risk is structural, not missing data: each component only applies to certain foundation types (e.g. drystandRisk to wood foundations, dewateringDepthRisk to no-pile foundations). Do not infer data quality from individual null components.
 
@@ -3061,7 +3335,7 @@ Notes for interpreting responses:
 
 - Consequently, the no_data_available error (§5) is rare in practice and mainly occurs for buildings not yet present in the current model snapshot, such as very recent BAG additions.
 
-- Do not assert on this. The fallback is derived from the construction year, so a building whose construction year is itself unknown gets no fallback and returns null for all four risk fields. In the current snapshot no building out of 11.3M is in that state, but it can occur, so treat "all risks null" as a case your code handles rather than an impossible state.
+- Do not assert on this. A building without any computed or report-derived class gets no fallback when its foundation type is known from research, or when its construction year is unknown. It then returns null for all four risk fields, and light returns null for overallRisk and overallRiskReliability. In the current snapshot fewer than 400 of 11.4M buildings are in that state, so treat "all risks null" as a case your code handles.
 
 ### 7. Health check
 
@@ -3104,11 +3378,11 @@ Example
 Meaning
 
 modelVersion
-"model-2026.3"
+"model-2027.1"
 The FunderMaps model that produced the answer. Changes only when a new model goes live.
 
 calculatedAt
-"2026-10-06T19:59:49.011Z"
+"2027-01-07T05:13:49.011Z"
 When that model run finished (ISO 8601, UTC). The model is recalculated daily.
 
 - Both fields are added to the body of every 200 product response (/v4/product/*), next to the existing fields. They are the same for every building within one model run.
@@ -3390,7 +3664,7 @@ The words FunderMaps itself uses for these values, in its reports, its mails and
 
 - foundationType: wood houten palen · wood_amsterdam houten palen (Amsterdamse fundering) · wood_rotterdam houten palen (Rotterdamse fundering) · wood_rotterdam_amsterdam houten palen (Rotterdamse/Amsterdamse fundering) · wood_rotterdam_arch houten palen (Rotterdamse fundering met spaarboog) · wood_amsterdam_arch houten palen (Amsterdamse fundering met spaarboog) · wood_charger houten palen met betonoplanger · concrete betonnen palen · steel_pile stalen buispalen · weighted_pile verzwaarde-puntpalen · no_pile ondiepe fundering (op staal) · no_pile_masonry ondiepe fundering, gemetseld · no_pile_strips ondiepe fundering, stroken · no_pile_bearing_floor ondiepe fundering, plaatfundering · no_pile_concrete_floor ondiepe fundering, betonvloer · no_pile_slit ondiepe fundering, slieten · combined gecombineerde fundering · other overig
 
-- reliability: established vastgesteld · cluster afgeleid · supercluster afgeleid · indicative indicatief
+- reliability: established vastgesteld · cluster afgeleid · supercluster afgeleid (not given by model 2027.1) · indicative indicatief
 
 - foundationRisk: a A (geen risico) · b B (laag risico) · c C (verhoogd risico) · d D (hoog risico) · e E (aanzienlijk hoog risico)
 

@@ -163,7 +163,7 @@ html { -webkit-text-size-adjust: 100%; }
 <div class="doc">
 <header class="hero">
   <div class="wrap">
-    <span class="eyebrow">FunderMaps · voor vastgoedprofessionals · modelversie 2026.3</span>
+    <span class="eyebrow">FunderMaps · voor vastgoedprofessionals · modelversie 2027.1</span>
     <h1>Hoe FunderMaps het funderingsrisico bepaalt</h1>
     <p>Deze pagina is bedoeld voor taxateurs, hypotheekverstrekkers, makelaars, gemeenten, woningcorporaties, onderzoeksbureaus en herstelbedrijven. U leest hier hoe een risicoklasse tot stand komt, op welke gegevens die rust en hoe zeker de uitkomst is. Zo kunt u een klasse begrijpen en aan uw klant uitleggen.</p>
     <p class="thesis">De rekenmethode is open. <strong>De data maakt het verschil.</strong></p>
@@ -173,22 +173,22 @@ html { -webkit-text-size-adjust: 100%; }
 <main class="wrap">
 
   <section>
-    <span class="eyebrow" id="nieuw">Modelversie 2026.3</span>
-    <h2>Wat is er nieuw ten opzichte van 2024.1</h2>
-    <p class="prose">Met versie 2026.3 rust de risicoklasse van een pand vaker op feitelijke onderzoeks- en meetgegevens, en minder op algemene aannames. De belangrijkste veranderingen:</p>
+    <span class="eyebrow" id="nieuw">Modelversie 2027.1</span>
+    <h2>Wat is er nieuw ten opzichte van 2026.3</h2>
+    <p class="prose">Versie 2027.1 schat het funderingstype met een vernieuwd model en haalt meer uit het onderzoek dat er van een pand ligt. De belangrijkste veranderingen:</p>
     <div class="card">
       <ul style="margin:0;padding-left:1.1rem;display:grid;gap:8px">
-        <li><strong>Rapporten breder benut.</strong> Ook als een rapport geen schadeoorzaak noemt, gebruikt het model de handhavingstermijn, het kwaliteitsoordeel over de fundering en het herstel-advies.</li>
-        <li><strong>De handhavingstermijn telt af</strong> vanaf de rapportdatum. Het model kijkt naar de resterende tijd.</li>
-        <li><strong>Aangetroffen aantasting</strong> van de houten palen (schimmel of bacteriën) wordt meegenomen.</li>
-        <li><strong>Funderingsonderzoek in het bouwblok</strong> telt mee voor de buren die zelf geen onderzoek hebben. Een Verkennend Funderingsonderzoek beoordeelt de gevels van één pand en geldt alleen voor dat pand.</li>
-        <li><strong>Verkennend Funderingsonderzoek (QuickScan)</strong> telt drie jaar. Een funderingsonderzoek van maximaal vijf jaar oud gaat ervoor. Een uitgevoerd funderingsherstel gaat voor alles.</li>
-        <li><strong>Pandzakking uit satellietdata</strong> wordt voor droogstand en ontwateringsdiepte beoordeeld over het hele bouwblok in plaats van per pand.</li>
-        <li><strong>Het betrouwbaarheidslabel volgt de bron</strong> van de klasse. Een schatting op basis van alleen het bouwjaar geldt nog uitsluitend als indicatieve klasse voor ontwateringsdiepte.</li>
-        <li><strong>Het funderingstype</strong> wordt bepaald zoals in 2024.1.</li>
+        <li><strong>Een vernieuwd funderingstypemodel.</strong> Is een pand niet onderzocht, dan schat dit model het funderingstype uit onderzochte panden die erop lijken.</li>
+        <li><strong>Per gegeven de beste bron.</strong> Liggen er meerdere rapporten van een pand, dan komt elk gegeven uit het beste rapport waarin het staat. Eerder gaf één rapport de doorslag.</li>
+        <li><strong>Eén vaste volgorde.</strong> Eerst telt herstel, dan geldig onderzoek, dan de berekening. De eerste stap die een uitkomst geeft, bepaalt de klasse.</li>
+        <li><strong>Verlopen onderzoek begrenst de berekening.</strong> Het geeft zelf geen klasse meer, maar de uitkomst wordt niet lichter of zwaarder dan bij dat onderzoek past.</li>
+        <li><strong>Gemeten waarden gaan voor.</strong> Een grondwaterstand, houtniveau of funderingsniveau uit een rapport komt in de plaats van de kaart of de aanname. Gemeten scheefstand telt mee als signaal van schade.</li>
+        <li><strong>Bacteriële aantasting</strong> wordt geschat uit de kans op grenen palen, de leeftijd van het pand en de pandzakking. De paallengte bepaalt de klasse niet meer.</li>
+        <li><strong>Onderzoek in het bouwblok</strong> telt voor de buren zolang het geldig is, en alleen voor panden uit dezelfde bouwperiode met hetzelfde soort fundering.</li>
+        <li><strong>Het betrouwbaarheidslabel</strong> is nooit hoger dan dat van het zwakste gegeven in de berekening.</li>
       </ul>
     </div>
-    <p class="muted small">Lees meer in het artikel <a href="https://fundermaps.com/artikelen.html">Risicomodel 2026.3: wat is er veranderd</a> (bovenaan de artikelen). De beschrijving van de vorige versie blijft beschikbaar: <a href="https://fundermaps.com/hoe-het-model-werkt-2024-1.html">modelversie 2024.1</a>.</p>
+    <p class="muted small">Lees meer in het artikel <a href="https://fundermaps.com/artikelen.html">Risicomodel 2027.1: wat is er veranderd</a>. De beschrijving van de vorige versie blijft beschikbaar: <a href="https://fundermaps.com/hoe-het-model-werkt-2026-3.html">modelversie 2026.3</a>.</p>
   </section>
 
   <section>
@@ -210,17 +210,17 @@ html { -webkit-text-size-adjust: 100%; }
       <div class="card step">
         <span class="n">Stap 1</span>
         <h3>Welke fundering?</h3>
-        <p>Het funderingstype komt uit onderzoek aan het pand zelf. Is dat er niet, dan wordt het afgeleid van vergelijkbare onderzochte panden in de buurt. Is ook dat er niet, dan wordt het geschat op basis van kenmerken van het pand, zoals bouwjaar, hoogte en ondergrond.</p>
+        <p>Het funderingstype komt uit onderzoek aan het pand zelf. Is dat er niet, dan wordt het afgeleid van onderzoek in dezelfde funderingseenheid, zoals het bouwblok. Is ook dat er niet, dan schat het funderingstypemodel het uit onderzochte panden die op het pand lijken.</p>
       </div>
       <div class="card step">
         <span class="n">Stap 2</span>
         <h3>Vier funderingsrisico's</h3>
-        <p>Voor elk pand worden vier funderingsrisico's bepaald, elk met een eigen betrouwbaarheid. Het zwaarste van de vier bepaalt de risicoklasse.</p>
+        <p>Er zijn vier funderingsrisico's: drie die het model berekent, en het risico op basis van onderzoek. Elk heeft een eigen betrouwbaarheid. Het zwaarste bepaalt de risicoklasse.</p>
       </div>
       <div class="card step">
         <span class="n">Stap 3</span>
         <h3>Wat altijd voorgaat</h3>
-        <p>Een uitgevoerd funderingsherstel gaat voor alles. Een Verkennend Funderingsonderzoek (voorheen QuickScan / Fase 0) gaat boven de modelschatting zolang het geldig is: drie jaar. Een funderingsonderzoek van maximaal vijf jaar oud gaat daar weer voor. Verder telt de hiërarchie van bewijs: wat ter plaatse is vastgesteld, gaat voor wat is afgeleid of geschat.</p>
+        <p>Geregistreerd funderingsherstel gaat voor alles. Daarna telt onderzoek aan het pand zolang het geldig is: een Verkennend Funderingsonderzoek (voorheen QuickScan / Fase 0) drie jaar, een funderingsonderzoek vijf jaar. Pas daarna telt de berekening. Bepaalt herstel of geldig onderzoek de klasse, dan staan de drie berekende risico's leeg.</p>
       </div>
     </div>
   </section>
@@ -228,32 +228,32 @@ html { -webkit-text-size-adjust: 100%; }
   <section>
     <span class="eyebrow" id="risicos">Het risico</span>
     <h2>De vier funderingsrisico's</h2>
-    <p class="prose">De rekenmethode kent vier funderingsrisico's. Per risico staat hieronder wat het is, waar het speelt en wat de berekening gebruikt. Is er onderzoek aan het pand, dan gaat de uitkomst daarvan voor; zonder onderzoek wordt het risico geschat uit de kenmerken van het pand. De gemeten pandzakking uit satellietdata weegt bij de eerste drie risico's mee als aanwijzing: een pand dat sneller zakt dan verwacht, krijgt een hogere klasse. Voor droogstand en ontwateringsdiepte wordt die zakking beoordeeld over het hele bouwblok, zodat één afwijkende meting niet de klasse bepaalt.</p>
-    <p class="prose">Bij onderzoek telt de beoordeling uit het rapport: de resterende handhavingstermijn (die telt af vanaf de rapportdatum), het kwaliteitsoordeel over de fundering en het herstel-advies. Ook aangetroffen aantasting van de houten palen (schimmel of bacteriën) wordt meegenomen. Heeft een pand zelf geen onderzoek, dan telt onderzoek aan een pand in hetzelfde bouwblok mee.</p>
+    <p class="prose">De rekenmethode kent vier funderingsrisico's. Per risico staat hieronder wat het is, waar het speelt en wat de berekening gebruikt. Is er geldig onderzoek aan het pand, dan gaat de uitkomst daarvan voor; anders wordt het risico berekend uit de gegevens van het pand. De gemeten pandzakking uit satellietdata weegt bij de eerste drie risico's mee als aanwijzing: een pand dat sneller zakt dan verwacht, krijgt een hogere klasse. Voor droogstand en ontwateringsdiepte wordt die zakking beoordeeld over het hele bouwblok, zodat één afwijkende meting niet de klasse bepaalt. Ligt die zakking vlak bij de grens tussen twee klassen, dan telt de zwaarste.</p>
+    <p class="prose">Bij geldig onderzoek telt de beoordeling uit het rapport: de resterende handhavingstermijn (die telt af vanaf de rapportdatum), het kwaliteitsoordeel over de fundering en het herstel-advies. Ook aangetroffen aantasting van de houten palen (schimmel of bacteriën) wordt meegenomen. Heeft een pand zelf geen geldig onderzoek, dan telt geldig onderzoek in hetzelfde bouwblok mee, voor panden uit dezelfde bouwperiode met hetzelfde soort fundering.</p>
     <div class="risks">
       <div class="card">
         <img src="./resources/images/schimmel.webp" alt="Schimmelaantasting van een houten paal door droogstand" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px">
         <h3>Droogstand (paalrot)</h3>
         <p>Houten palen of langshout komen boven de grondwaterstand uit. Het hout komt in contact met zuurstof en schimmels tasten het aan.</p>
-        <p class="uses"><strong>Waar:</strong> overal waar op houten palen is gebouwd; landelijk berekend.<br><strong>In de berekening:</strong> het funderingstype (houten palen, of houten palen met betonoplanger), de grondwaterstand bij het pand, de pandzakking van het bouwblok als signaal, en bij onderzoek het houtniveau tegenover de grondwaterstand, de beoordeling uit het rapport en aangetroffen schimmelaantasting.</p>
+        <p class="uses"><strong>Waar:</strong> overal waar op houten palen is gebouwd; landelijk berekend.<br><strong>In de berekening:</strong> het funderingstype (houten palen, of houten palen met betonoplanger), het houtniveau tegenover de grondwaterstand (gemeten in een rapport, anders uit de kaart en een aanname), de pandzakking van het bouwblok als signaal, en aangetroffen schimmelaantasting.</p>
       </div>
       <div class="card">
         <img src="./resources/images/optrekkendvocht.webp" alt="Optrekkend vocht bij een ondiepe fundering" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px">
         <h3>Ontwateringsdiepte</h3>
         <p>Bij ondiepe funderingen (op staal, zonder palen) de afstand tussen de onderkant van de fundering en het grondwater. Staat het grondwater hoog, dan ontstaat optrekkend vocht en kan het pand gaan zakken.</p>
-        <p class="uses"><strong>Waar:</strong> overal waar ondiep is gefundeerd; landelijk berekend.<br><strong>In de berekening:</strong> het funderingstype, de funderingsdiepte tegenover de grondwaterstand bij het pand, de pandzakking van het bouwblok als signaal, en bij onderzoek de beoordeling uit het rapport. Is er voor een pand verder geen enkel gegeven, dan geeft het bouwjaar hier een indicatieve klasse.<br><strong>Verschilzakking</strong> valt hieronder: panden die duidelijk sneller zakken dan hun buren en dan de bodem om hen heen. Dit wordt berekend waar satellietdata is.</p>
+        <p class="uses"><strong>Waar:</strong> overal waar ondiep is gefundeerd; landelijk berekend.<br><strong>In de berekening:</strong> het funderingstype, het funderingsniveau tegenover de grondwaterstand (gemeten in een rapport, anders uit de kaart en een aanname) en de pandzakking van het bouwblok als signaal. Is er geen van de vier risico's te bepalen, dan geeft het bouwjaar hier een indicatieve klasse. Dat gebeurt niet als het funderingstype uit onderzoek aan het pand bekend is.<br><strong>Verschilzakking</strong> valt hieronder: panden die duidelijk sneller zakken dan hun buren en dan de bodem om hen heen. Dit wordt berekend waar satellietdata is.</p>
       </div>
       <div class="card">
         <img src="./resources/images/bacterie.webp" alt="Bacteriële aantasting van een houten paal" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px">
         <h3>Bacteriële aantasting (palenpest)</h3>
         <p>Bacteriën tasten houten palen aan, ook onder water. Het hout verliest langzaam zijn draagkracht. Grenen is gevoeliger dan vuren.</p>
-        <p class="uses"><strong>Waar:</strong> vooral in Noord- en West-Nederland, waar korte palen in een ondiepe zandlaag staan. Waar langere palen tot in een diepere zandlaag zijn gebruikt, zoals in Rotterdam, komt het minder voor.<br><strong>In de berekening:</strong> het funderingstype, de paallengte (hoe korter, hoe hoger het risico), een verhoogde pandzakkingssnelheid als signaal, en bij onderzoek de beoordeling uit het rapport en aangetroffen bacteriële aantasting.</p>
+        <p class="uses"><strong>Waar:</strong> vooral in Noord- en West-Nederland, waar korte palen in een ondiepe zandlaag staan. Waar langere palen tot in een diepere zandlaag zijn gebruikt, zoals in Rotterdam, komt het minder voor.<br><strong>In de berekening:</strong> het funderingstype, de kans op grenen palen in de gemeente (uit onderzochte panden), de leeftijd van het pand, een verhoogde pandzakkingssnelheid als signaal, en aangetroffen bacteriële aantasting.</p>
       </div>
       <div class="card">
         <img src="./resources/images/negatievekleef.webp" alt="Negatieve kleef: zakkende grondlagen trekken de paal mee" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px">
-        <h3>Overig risico</h3>
-        <p>Risico's die uit onderzoek aan het pand zijn vastgesteld en niet onder de andere drie vallen. Dit risico wordt niet geschat; het bestaat alleen waar onderzoek ligt.</p>
-        <p class="uses"><strong>Hieronder vallen onder meer:</strong><br><strong>Negatieve kleef</strong>: zakkende grondlagen die de paal meetrekken, vooral in de regio Rijnmond en de Drechtsteden.<br>En verder overbelasting, constructiefouten en trillingen, zoals het onderzoek ze vaststelt.</p>
+        <h3>Risico op basis van onderzoek</h3>
+        <p>De klasse die volgt uit herstel of geldig onderzoek aan het pand, of uit onderzoek of herstel in het bouwblok. Dit risico wordt niet geschat. Elders heet het ook <em>overig risico</em>.</p>
+        <p class="uses"><strong>Hieronder vallen ook oorzaken die het model niet berekent:</strong><br><strong>Negatieve kleef</strong>: zakkende grondlagen die de paal meetrekken, vooral in de regio Rijnmond en de Drechtsteden.<br>En verder overbelasting, constructiefouten en trillingen, zoals het onderzoek ze vaststelt.</p>
       </div>
     </div>
     <div class="card" style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));align-items:center">
@@ -284,7 +284,14 @@ html { -webkit-text-size-adjust: 100%; }
         <li><strong>Afleiding van vergelijkbare panden</strong>: onderzochte panden uit dezelfde buurt en bouwperiode.</li>
         <li><strong>Schatting</strong> op basis van kenmerken van het pand.</li>
       </ol>
-      <p>Een uitgevoerd funderingsherstel gaat altijd voor. Een geldig Verkennend Funderingsonderzoek gaat boven de modelschatting. Het betrouwbaarheidslabel bij elke risicoklasse volgt de bron van die klasse: <em>vastgesteld</em> (onderzoek, Verkennend Funderingsonderzoek of herstel aan dit pand), <em>afgeleid</em> (het bouwblok of vergelijkbare panden) of <em>indicatief</em> (een schatting).</p>
+      <p>Van elk gegeven telt het beste rapport waarin het staat. Zo kan het funderingstype uit een bouwtekening komen en de grondwaterstand uit een later onderzoek. Een afgekeurd rapport telt niet mee.</p>
+      <p>Voor de risicoklasse geldt daarnaast deze volgorde. De eerste stap die een uitkomst geeft, bepaalt de klasse:</p>
+      <ol class="ladder">
+        <li><strong>Geregistreerd herstel</strong> aan de fundering van het pand.</li>
+        <li><strong>Geldig onderzoek</strong> aan het pand. Een Verkennend Funderingsonderzoek telt drie jaar, een funderingsonderzoek, inspectieput of second opinion vijf jaar. Van een Verkennend Funderingsonderzoek en een funderingsonderzoek die allebei geldig zijn, gaat het nieuwste voor. Noemt een funderingsonderzoek de fundering slecht, dan blijft dat gelden tot er herstel is.</li>
+        <li><strong>De berekening</strong>, met onderzoek of herstel in het bouwblok ernaast: de zwaarste telt. Verlopen onderzoek aan het pand begrenst de berekening. Vond het een probleem, dan is er een ondergrens; vond het niets, dan kan er een bovengrens zijn.</li>
+      </ol>
+      <p>Het betrouwbaarheidslabel bij elke risicoklasse volgt de bron van die klasse: <em>vastgesteld</em> (onderzoek, Verkennend Funderingsonderzoek of herstel aan dit pand), <em>afgeleid</em> (het bouwblok of vergelijkbare panden) of <em>indicatief</em> (een schatting, of een klasse die verlopen onderzoek heeft begrensd). Het label is nooit hoger dan dat van het zwakste gegeven waarop de klasse rust.</p>
     </div>
   </section>
 
@@ -293,18 +300,17 @@ html { -webkit-text-size-adjust: 100%; }
     <h2>Het funderingstype bepalen</h2>
     <img src="./resources/images/funderingstype.webp" alt="Schematisch overzicht van de funderingstypen in Nederland" loading="lazy" style="width:100%;height:auto;border-radius:14px;background:#fff">
     <div class="prose" style="display:grid;gap:14px">
-      <p>Is een pand niet zelf onderzocht, dan leidt het model de fundering af uit onderzochte panden in de omgeving. Het neemt de eerste stap waarvoor gegevens zijn. In modelversie 2026.3 gebeurt dit op dezelfde manier als in 2024.1; de veranderingen in deze versie zitten in de risicoregels.</p>
+      <p>Is een pand niet zelf onderzocht, dan leidt het model de fundering af uit onderzochte panden. Het neemt de eerste stap waarvoor gegevens zijn.</p>
     </div>
     <div class="steps">
       <div class="card step"><span class="n">Eigen onderzoek</span><p>Onderzoek of een archiefstuk aan het pand zelf. Het funderingstype is dan <em>vastgesteld</em>.</p></div>
       <div class="card step"><span class="n">Funderingseenheid</span><p>Panden dicht bij elkaar uit dezelfde bouwperiode, zoals een bouwblok, die naar verwachting op dezelfde manier zijn gefundeerd. Is een pand in de eenheid onderzocht, dan geldt die uitkomst voor de rest: <em>afgeleid</em>.</p></div>
-      <div class="card step"><span class="n">Ruimere omgeving</span><p>Ligt er in de eenheid geen onderzoek, dan kijkt het model naar een grotere groep vergelijkbare panden in de omgeving. Ook die uitkomst is <em>afgeleid</em>.</p></div>
-      <div class="card step"><span class="n">Zonder onderzoek in de buurt</span><p>Dan schat het model de fundering uit de kenmerken van het pand zelf: bouwjaar, hoogte, grondsoort en het aantal adressen. De uitkomst is dan <em>indicatief</em>.</p></div>
+      <div class="card step"><span class="n">Funderingstypemodel</span><p>Ligt er in de eenheid geen onderzoek, dan schat het vernieuwde model het funderingstype uit onderzochte panden die op het pand lijken. De uitkomst is <em>indicatief</em>.</p></div>
+      <div class="card step"><span class="n">Overige panden</span><p>Heeft het funderingstypemodel geen bruikbare uitkomst, zoals bij een nieuw pand, dan kijkt het model naar een grotere groep panden uit dezelfde bouwperiode, en anders naar bouwjaar, hoogte, grondsoort en het aantal adressen.</p></div>
     </div>
     <div class="card" style="display:grid;gap:10px">
-      <h3>Volgende stap: een vernieuwd funderingstypemodel</h3>
-      <p class="muted">FunderMaps werkt aan een vernieuwd funderingstypemodel. Het weegt onderzochte panden die op het pand lijken, uit dezelfde buurt, bouwperiode en gebouwfamilie en met een vergelijkbare hoogte en ondergrond, en geeft per pand een kans per funderingsfamilie (houten palen, betonpalen of ondiep) met de hoeveelheid bewijs daaronder. Het is getoetst op ruim 47.000 onderzochte panden waarvan de uitkomst was achtergehouden, gescheiden per rapport en per gemeente, zodat het model niet kon leren van het antwoord.</p>
-      <p class="muted">Zodra het vernieuwde model in een modelversie is opgenomen, staat dat op deze pagina.</p>
+      <h3>Het vernieuwde funderingstypemodel</h3>
+      <p class="muted">Het model weegt onderzochte panden die op het pand lijken, uit dezelfde buurt, bouwperiode en gebouwfamilie en met een vergelijkbare hoogte en ondergrond, en berekent per pand een kans per funderingsfamilie (houten palen, betonpalen of ondiep). Voor een pand uit 1980 of later nemen we een geschatte houten paal niet over. Het model is getoetst op ruim 47.000 onderzochte panden waarvan de uitkomst was achtergehouden, gescheiden per rapport en per gemeente, zodat het niet kon leren van het antwoord.</p>
     </div>
   </section>
 
@@ -388,7 +394,7 @@ html { -webkit-text-size-adjust: 100%; }
       <li><a href="https://fundermaps.com/begrippen-en-standaarden.html">Begrippen, standaarden en catalogus</a>: welke begrippen en datasets FunderMaps gebruikt</li>
       <li><a href="https://fundermaps.com/kennisbank.html">Kennisbank</a>: alle uitleg over de gegevens van FunderMaps</li>
       <li><a href="https://fundermaps.com/nationaal-herstelregister.html">Nationaal Herstel Register</a></li>
-      <li><a href="https://fundermaps.com/hoe-het-model-werkt-2024-1.html">Modelversie 2024.1</a>: de beschrijving van de vorige versie, ter naslag</li>
+      <li><a href="https://fundermaps.com/hoe-het-model-werkt-2026-3.html">Modelversie 2026.3</a> en <a href="https://fundermaps.com/hoe-het-model-werkt-2024-1.html">modelversie 2024.1</a>: de beschrijving van de eerdere versies, ter naslag</li>
     </ul>
   </section>
 
@@ -406,7 +412,7 @@ html { -webkit-text-size-adjust: 100%; }
 </main>
 
 <footer class="wrap">
-  <p>FunderMaps · Nationale Database Funderingen. Aantallen: productiedatabase FunderMaps, peildatum 18 oktober 2026: 527.008 waarnemingen, 1.390.690 vastgelegde waarden en 219.690 onderzochte panden; dezelfde bron als de Stand van het land (fundermaps.com/stand-van-het-land.html). Toetsing: onderzochte panden achtergehouden en gescheiden per rapport en per gemeente; het model rekende zonder deze panden en is vergeleken met de onderzoeksuitkomst. Risicoklassen volgens de termen van het KCAF. Modelversie 2026.3; de vorige versie, 2024.1, staat op fundermaps.com/hoe-het-model-werkt-2024-1.html.</p>
+  <p>FunderMaps · Nationale Database Funderingen. Aantallen: productiedatabase FunderMaps, peildatum 18 oktober 2026: 527.008 waarnemingen, 1.390.690 vastgelegde waarden en 219.690 onderzochte panden; dezelfde bron als de Stand van het land (fundermaps.com/stand-van-het-land.html). Toetsing: onderzochte panden achtergehouden en gescheiden per rapport en per gemeente; het model rekende zonder deze panden en is vergeleken met de onderzoeksuitkomst. Risicoklassen volgens de termen van het KCAF. Modelversie 2027.1; de vorige versie, 2026.3, staat op fundermaps.com/hoe-het-model-werkt-2026-3.html.</p>
 </footer>
 
 </div>

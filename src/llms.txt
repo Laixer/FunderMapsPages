@@ -1,6 +1,6 @@
 # FunderMaps
 
-> FunderMaps is the National Foundations Database of the Netherlands (Nationale Database Funderingen): foundation types, repair history, building subsidence and foundation risk for all ~11 million buildings in the Netherlands, built on foundation surveys and archive records together with municipalities, housing corporations and survey firms. A risk model (version 2026.3) gives every building a foundation type, four foundation risks and a risk class A–E with its reliability. Municipalities, housing corporations, estate agents and valuers, lenders and survey firms use the results through the map, the API and PDF reports.
+> FunderMaps is the National Foundations Database of the Netherlands (Nationale Database Funderingen): foundation types, repair history, building subsidence and foundation risk for all ~11 million buildings in the Netherlands, built on foundation surveys and archive records together with municipalities, housing corporations and survey firms. A risk model (version 2027.1) gives every building a foundation type, four foundation risks and a risk class A–E with its reliability. Municipalities, housing corporations, estate agents and valuers, lenders and survey firms use the results through the map, the API and PDF reports.
 
 What works today and what is direction:
 
@@ -27,8 +27,9 @@ This site is the Dutch-language public website of FunderMaps. The product itself
 
 ## Model and standards
 
-- [Hoe FunderMaps het funderingsrisico bepaalt](https://fundermaps.com/hoe-het-model-werkt.html): How the FunderMaps model determines foundation type and risk class A–E, the four foundation risks, the hierarchy of evidence and the data behind it (model version 2026.3).
-- [Modelversie 2024.1](https://fundermaps.com/hoe-het-model-werkt-2024-1.html): The description of the previous risk model, 2024.1, kept for reference.
+- [Hoe FunderMaps het funderingsrisico bepaalt](https://fundermaps.com/hoe-het-model-werkt.html): How the FunderMaps model determines foundation type and risk class A–E, the four foundation risks, the hierarchy of evidence and the data behind it (model version 2027.1).
+- [Modelversie 2026.3](https://fundermaps.com/hoe-het-model-werkt-2026-3.html): The description of the previous risk model, 2026.3, kept for reference.
+- [Modelversie 2024.1](https://fundermaps.com/hoe-het-model-werkt-2024-1.html): The description of the risk model before that, 2024.1, kept for reference.
 - [Funderingstypen en -risico's](https://fundermaps.com/media-library.html): Visual reference of foundation types (Rotterdamse fundering, betonpaal, kespen, ondiepe fundering, etc.) and their typical risks.
 - [Informatiestandaard funderingsgegevens](https://fundermaps.com/informatiestandaard.html): The FunderMaps information standard for foundation data, version 1.2: terms, units, value lists and map colours (CC BY 4.0). Each version also keeps its own fixed URL.
 - [Begrippen, standaarden en catalogus](https://fundermaps.com/begrippen-en-standaarden.html): How FunderMaps defines its terms (NL-SBB), information model (MIM 1.2), data catalogue (DCAT-AP-NL 3.0) and calculation rules, and which datasets it uses.
